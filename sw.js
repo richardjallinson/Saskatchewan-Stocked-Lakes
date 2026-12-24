@@ -1,0 +1,184 @@
+/* Manitoba Stocked Lakes — service worker
+   Shell is precached. Large datasets are cached on first use so the initial
+   load isn't blocked on ~12 MB. Live government API calls always go to the
+   network. MANITOBA: the Ontario regulations and advisory files are no longer
+   shipped -- Manitoba publishes neither as data, so the app links out. */
+
+const VERSION = "sk-v1a";
+const SHELL = `sksl-shell-${VERSION}`;
+/* Deliberately NOT versioned. The data cache used to be sksl-data-${VERSION},
+   and activate deletes every cache that is not current — so every app update
+   threw away ~4 MB of cached lake data and the next launch re-downloaded all
+   of it. Twenty-odd versions in, that was the recurring fifteen-second start.
+   The app code changes constantly; the datasets change rarely. They get
+   different lifetimes now. */
+const DATA  = "sksl-data";
+/* Map basemap tiles, also unversioned like DATA. OSM raster and NRCan
+   Toporama imagery changes on the order of months, nothing like the live
+   regulatory/stocking data this app is careful to always re-fetch -- so
+   caching them costs nothing in staleness and buys back the fact that,
+   before this, EVERY tile was re-downloaded from the network on EVERY
+   view, even the same spot seen a minute earlier. That is why Topo and
+   Depth felt slow, especially full screen where more tiles are on
+   screen at once. Capped below so it can't grow without bound. */
+const TILES = "sksl-tiles";
+const TILE_CACHE_MAX = 800;
+/* Tiles a user deliberately saved for a lake, kept apart from TILES because
+   TILES is trimmed to a cap and would quietly evict the very tiles someone
+   saved for a trip. Nothing here is ever evicted automatically -- it goes
+   when the user removes that lake's saved area, and not before. */
+/* MANITOBA (mtb-v1n): the "sksl-offline" cache is retired along with the
+   Save for offline button. The line below deletes any such cache left on a
+   device from an earlier version, then nothing in this file names it again. */
+const RETIRED_CACHES = ["sksl-offline"];
+
+const SHELL_FILES = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./vendor/leaflet/leaflet.css",
+  "./vendor/leaflet/leaflet.js",
+  "./icons/header-mark.png",
+  // The header and search-card lake plates. In the shell, not DATA_FILES:
+  // they are chrome, and a header that loads its background only after the
+  // first online visit would defeat the point of bundling them.
+  "./img/header-lake.webp",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./privacy.html",
+  "./privacy.js"
+];
+
+// Big local datasets: cached the first time they're requested, not on install.
+const DATA_FILES = ["saskatchewan-waterbodies.json",
+                    "saskatchewan-places.json", "saskatchewan-stocking.json",
+                    "species-art/manifest.json"];
+
+// Species plates are small and cached on first sight, the same as the datasets.
+// An angler at the lake with no signal should still see the fish.
+const isPlate = (url) => /\/species-art\/.+\.webp$/.test(url);
+
+self.addEventListener("install", e => {
+  e.waitUntil(
+    caches.open(SHELL)
+      /* cache:"reload" matters more than it looks.
+         addAll() goes through the browser's ordinary HTTP cache by default, so
+         if Safari still held app.js or splash.jpg from an earlier release it
+         would happily copy that stale file into the brand-new shell cache. The
+         version number would say v3j and the contents would be v3g. That is
+         how an old splash picture kept reappearing after an update — and it
+         means the old JavaScript was being served too. */
+      .then(c => c.addAll(SHELL_FILES.map(u => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(k => k !== SHELL && k !== DATA && k !== TILES).concat(RETIRED_CACHES.filter(k=>keys.includes(k))).map(k => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+// OSM raster tiles (Map) and NRCan Toporama WMS images
+// (Topo). Matched by host + path shape rather than an exact file list,
+// since Toporama's query string carries the bbox and changes every pan.
+function isTileRequest(url) {
+  if (url.hostname === "tile.openstreetmap.org" && /\/\d+\/\d+\/\d+\.png$/.test(url.pathname)) return true;
+  if (url.hostname === "maps.geogratis.gc.ca" && url.pathname.indexOf("/wms/toporama_en") !== -1) return true;
+  return false;
+}
+
+// Cache API has no expiry of its own. Trimmed after every write rather than
+// on a schedule -- keys() order is insertion order in the engines this app
+// ships on, so this evicts the oldest tiles first, same idea as an LRU.
+async function trimTileCache(c) {
+  const keys = await c.keys();
+  const excess = keys.length - TILE_CACHE_MAX;
+  if (excess <= 0) return;
+  for (let i = 0; i < excess; i++) await c.delete(keys[i]);
+}
+
+/* MANITOBA (mtb-v1n): the message listener that used to live here --
+   saveArea / removeArea, the far side of the "Save for offline" button's
+   postMessage bridge -- is removed. The button relied on
+   navigator.serviceWorker.controller, which does not behave the same way
+   inside the native app's WKWebView wrapper as it does in a browser tab: it
+   worked in web testing and failed silently on the App Store build. Ontario
+   has the identical bug; removed here since it is a real defect, not a
+   Manitoba difference. */
+
+self.addEventListener("fetch", e => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+
+  const url = new URL(req.url);
+
+  // Basemap tiles: cache-first, refreshed in the background. The one
+  // cross-origin exception to "network only" below -- see the note by
+  // isTileRequest for why tiles are safe to keep and everything else isn't.
+  if (isTileRequest(url)) {
+    e.respondWith((async () => {
+      const c = await caches.open(TILES);
+      const hit = await c.match(req);
+      const network = fetch(req).then(res => {
+        if (res.ok) { c.put(req, res.clone()); trimTileCache(c); }
+        return res;
+      }).catch(() => hit);
+      return hit || network;
+    })());
+    return;
+  }
+
+  const sameOrigin = url.origin === self.location.origin;
+
+  // Live government APIs (regulations, contour queries, weather alerts):
+  // network only, never cached.
+  if (!sameOrigin) return;
+
+  // Navigations: network first so a new release is picked up immediately.
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
+
+  // Large datasets and species plates: stale-while-revalidate. The cached
+  // copy answers immediately — that is the fast start — and a background
+  // fetch refreshes it, so a new stocking snapshot is at most one launch
+  // behind. The dataAge line in the app shows which snapshot is on screen,
+  // and Settings has a manual "Check for new stockings" for the impatient.
+  if (DATA_FILES.some(f => url.pathname.endsWith(f)) || isPlate(url.pathname)) {
+    e.respondWith(
+      caches.open(DATA).then(async c => {
+        const hit = await c.match(req);
+        const refresh = fetch(req).then(res => {
+          if (res.ok) c.put(req, res.clone());
+          return res;
+        }).catch(() => hit);
+        return hit || refresh;
+      })
+    );
+    return;
+  }
+
+  // Shell assets: cache first, refresh in the background.
+  e.respondWith(
+    caches.match(req).then(hit => {
+      const network = fetch(req).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => hit);
+      return hit || network;
+    })
+  );
+});
