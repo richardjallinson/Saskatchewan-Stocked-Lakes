@@ -4,6 +4,13 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1d — 2026-12-23
+
+### Changed — the trout is in the header too
+- The small province mark at the top right of the header is now cut from
+  Richard's picture, so it shows the trout like the opening screen does.
+  It is also three times sharper than the placeholder was.
+
 ## sk-v1c — 2026-12-23
 
 ### Changed — Richard's opening picture
@@ -13,7 +20,6 @@ marker and must always match.
 - App icons are cut from the same picture (the province and trout, no words).
 - The screen behind the picture is now the picture's own navy, so no edge
   shows around it.
-- The small province mark in the header is unchanged.
 
 ## sk-v1b — 2026-12-23
 

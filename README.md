@@ -4,7 +4,7 @@ A Saskatchewan edition of Ontario and Manitoba Stocked Lakes, built from
 Manitoba's `mtb-v1r`. This is a web prototype for testing on a phone. It has
 no Xcode project and has not been run on a device.
 
-Version **sk-v1c**. See `CHANGELOG.md` for what is and is not in it.
+Version **sk-v1d**. See `CHANGELOG.md` for what is and is not in it.
 
 ## Data
 
