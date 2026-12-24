@@ -4,6 +4,47 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1f — 2026-12-23
+
+### Changed — the town list is the whole province
+- `saskatchewan-places.json` now holds 1,492 communities, up from 50 typed by
+  hand: all 16 cities, 146 towns, 310 villages and 213 hamlets, plus 807
+  unincorporated places and localities.
+- Source: the Canadian Geographical Names Data Base (Natural Resources
+  Canada, Open Government Licence - Canada), downloaded by Richard. Built by
+  `tools/build-sk-places.py`. GeoNames is not used; its name is gone from the
+  rights note, and the sources line now credits Natural Resources Canada.
+- Left out: rescinded names, railway points and sidings, city neighbourhoods
+  and industrial parks.
+- The names database has no populations. `pop` is a size class used only for
+  ranking: real rounded figures for the original 50, a class value by kind of
+  place for the rest. It is never shown.
+- 44 localities share their exact name with a water (Pike Lake, Jan Lake).
+  Typing that name still finds the water, not a search around the locality.
+  Incorporated places (Meadow Lake, Candle Lake, Big River) still work as
+  towns.
+- A water's "About 12 km N of …" line names a city, town, village or hamlet
+  when one is within 120 km, and a locality only where nothing else is.
+- This replaces the first placeholder on the sk-v1a list.
+
+## sk-v1e — 2026-12-23 — first iPhone build
+
+### Added — an Xcode project
+- `Saskatchewan Stocked Lakes.xcodeproj`, generated the way Ontario's 1.3.2
+  project was. Version 1.0, Build 1.
+- Bundle ID `com.richardallinson.Saskatchewan-Stocked-Lakes`.
+- URL scheme `skstockedlakes` (Ontario `stockedlakes`, Manitoba
+  `mbstockedlakes`). It is part of where the app keeps saved lakes and trips:
+  never change it after a public release.
+- Name under the icon: "Sask Lakes".
+- Swift files are Manitoba's mtb-v1r four, with the scheme, colours and
+  wording changed. The web files sit in a plain `www` folder, as in Ontario's
+  generated project.
+
+### Fixed
+- Privacy link: inside the app it now opens the public copy in Safari. On the
+  website it is unchanged.
+
 ## sk-v1d — 2026-12-23
 
 ### Changed — the trout is in the header too

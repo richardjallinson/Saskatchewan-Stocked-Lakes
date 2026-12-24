@@ -187,7 +187,7 @@ const I18N={
   chk_phonePower:"Phone and power bank",
   chk_floatPlan:"Tell someone where you are going",
   chk_garbageBag:"Bag for your garbage",
-  rightsNote:"App, design and text. The government, OpenStreetMap and GeoNames data it uses stay under their own licences.",
+  rightsNote:"App, design and text. The government and OpenStreetMap data it uses stay under their own licences.",
   plateAboutNote:"They are shown to help you picture the fish, not to identify one. Several Saskatchewan species are easily confused and their limits differ \u2014 check the official rule before keeping anything.",
   noLakeWithSpecies:"No lake within {r} km has {sp} on record. Try a wider distance — or the species may simply not have been surveyed nearby.",
   noLakesWithin:"No lakes found within {r} km.",
@@ -336,7 +336,7 @@ const I18N={
   eatingGuide:"Eating fish caught in Saskatchewan",eatingGuideSub:"Provincial angling information",
   ecWeather:"Environment Canada weather",ecWeatherSub:"Forecasts and marine warnings",
   openData:"Saskatchewan GeoHub",openDataSub:"The datasets behind this app",
-  footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Weather alerts: Environment and Climate Change Canada.",
+  footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Place names: Natural Resources Canada. Weather alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Saskatchewan application. Always confirm the current regulations before you fish.",
   noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",emptyHidden:"Not shown: {n} with no stocking, species or special rule on record.",emptyShow:"Show",emptyShown:"Included: {n} with no stocking, species or special rule on record.",emptyHide:"Hide",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Saskatchewan lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
@@ -532,7 +532,7 @@ const I18N={
   chk_phonePower:"Téléphone et batterie externe",
   chk_floatPlan:"Dire à quelqu’un où vous allez",
   chk_garbageBag:"Sac pour vos déchets",
-  rightsNote:"Application, conception et textes. Les donn\u00e9es gouvernementales, OpenStreetMap et GeoNames qu'elle utilise demeurent sous leurs propres licences.",
+  rightsNote:"Application, conception et textes. Les donn\u00e9es gouvernementales et OpenStreetMap qu'elle utilise demeurent sous leurs propres licences.",
   plateAboutNote:"Elles vous aident \u00e0 visualiser le poisson, mais ne servent pas \u00e0 l'identifier. Plusieurs esp\u00e8ces de la Saskatchewan se confondent facilement et leurs limites diff\u00e8rent \u2014 v\u00e9rifiez la r\u00e8gle officielle avant de garder une prise.",
   noLakeWithSpecies:"Aucun lac dans un rayon de {r}\u00a0km n'a de {sp} au registre. Essayez une distance plus grande \u2014 ou l'esp\u00e8ce n'a simplement pas fait l'objet d'un relev\u00e9 \u00e0 proximit\u00e9.",
   noLakesWithin:"Aucun lac trouv\u00e9 dans un rayon de {r}\u00a0km.",
@@ -680,7 +680,7 @@ const I18N={
   eatingGuide:"Consommation du poisson p\u00each\u00e9 en Saskatchewan",eatingGuideSub:"Information provinciale sur la pêche",
   ecWeather:"M\u00e9t\u00e9o d'Environnement Canada",ecWeatherSub:"Pr\u00e9visions et avertissements maritimes",
   openData:"GeoHub de la Saskatchewan",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
-  footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Alertes météo : Environnement et Changement climatique Canada.",
+  footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Toponymes : Ressources naturelles Canada. Alertes météo : Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de la Saskatchewan. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
   noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",emptyHidden:"Non affichés : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyShow:"Afficher",emptyShown:"Inclus : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyHide:"Masquer",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de la Saskatchewan",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
@@ -743,7 +743,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1d";
+const APP_VERSION="sk-v1f";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
@@ -756,7 +756,11 @@ const SK_LICENCE="https://www.saskatchewan.ca/residents/parks-culture-heritage-a
 /* PROTOTYPE: relative, so the test site opens its own copy. The App Store
    build needs the hosted address here (a relative link opens inside the app
    with no way back). */
-const PRIVACY_URL="privacy.html";
+/* sk-v1e: on the website the policy is the page next door. Inside the iPhone
+   app a relative link is a link to the app's own scheme, which a new-window
+   tap cannot open -- the link did nothing. There it points at the public copy,
+   which the app hands to Safari like every other outside link. */
+const PRIVACY_URL=location.protocol.indexOf("http")===0?"privacy.html":"https://richardjallinson.github.io/Saskatchewan-Stocked-Lakes/privacy.html";
 const SURVEY_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/18/query";
 const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/16/query";
 const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
@@ -2278,10 +2282,13 @@ async function loadWaterbodies(){
    Two optional files, both built once a year on a machine with a network and
    committed like the waterbody index:
 
-   manitoba-places.json  tools/build-mb-gazetteer.py — Manitoba towns from
-                         GeoNames (CC-BY). Lets the sheet say "12 km N of
-                         Apsley" instead of leaving a coordinate to speak for
-                         itself.
+   saskatchewan-places.json  tools/build-sk-places.py — Saskatchewan
+                         communities from the Canadian Geographical Names
+                         Data Base (Natural Resources Canada, Open Government
+                         Licence - Canada). Lets the sheet say "12 km N of
+                         Big River" instead of leaving a coordinate to speak
+                         for itself. Its "pop" is a size class, not a census
+                         count: see the tool.
    manitoba-nearby.json  tools/build-mb-nearby.py — campgrounds, motels, lodges
                          and cabins from OpenStreetMap (ODbL). The lake sheet
                          lists anything within NEARBY_KM.
@@ -2365,14 +2372,20 @@ function whereLine(l){
 }
 function whereTown(l){
  if(!gazetteer.length||!Number.isFinite(l.lat))return "";
- let best=null,bestScore=Infinity;
+ /* sk-v1f: the list now includes 800-odd localities, many of them a name on
+    a map and little else. "5.6 km NE of Oxarat" helps nobody, so a water is
+    described from a city, town, village or hamlet whenever one is within
+    range, and from a locality only where nothing else is (the far north). */
+ let best=null,bestScore=Infinity,minor=null,minorKm=Infinity;
  for(const p of gazetteer){
   if(Math.abs(p.lat-l.lat)>1.2||Math.abs(p.lon-l.lon)>1.7)continue; // cheap prefilter
   const km=distance(l.lat,l.lon,p.lat,p.lon);
   if(km>120)continue;
+  if((p.pop||0)<50){if(km<minorKm){minorKm=km;minor={p,km}}continue}
   const score=km/Math.log10(Math.max(p.pop||0,10));
   if(score<bestScore){bestScore=score;best={p,km}}
  }
+ if(!best)best=minor;
  if(!best)return "";
  const n=best.km<10?best.km.toFixed(1):Math.round(best.km);
  const dir=bearingLabel(best.p.lat,best.p.lon,l.lat,l.lon);
@@ -2588,7 +2601,7 @@ let filtersDirty=false;
 let searched=false;
 
 /* A search can be centred on a town instead of on the person. The bundled
-   GeoNames gazetteer has Manitoba places with coordinates, so "Brandon"
+   gazetteer has Saskatchewan places with coordinates, so "Nipawin"
    is answerable entirely offline: the query becomes the centre, the radius
    applies from there, and distances are measured from there. Exact-name match
    only — "Rice" must keep finding Rice Lake, not the hamlet of Rice Point. */
@@ -2598,6 +2611,9 @@ function placeByName(q){
  const n=norm(q);if(!n)return null;
  let best=null;
  for(const p of gazetteer){
+  /* sk-v1f: "w" marks a locality that shares its exact name with a water
+     (Pike Lake, Jan Lake). The name must keep finding the water. */
+  if(p.w)continue;
   if(norm(p.name)===n&&(!best||(p.pop||0)>(best.pop||0)))best=p;
  }
  return best;
