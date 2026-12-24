@@ -50,9 +50,9 @@ const I18N={
   clearFiltersOff:"Clear filters — nothing is set",
   capSettings:"Settings",
   capHelp:"Help",
-  accUnnamed:"unnamed site",
-  nearestAccess:"Nearest fishing access",
-  accPoint:"Access point",
+  accUnnamed:"not named on the map",
+  nearestAccess:"Boat launches nearby",
+  accPoint:"Boat launch",
   accParking:"parking",
   accAccessible:"accessible",
   accFee:"user fee",
@@ -60,7 +60,7 @@ const I18N={
   accVerified:"last verified {year}",
   accessNoneNearby:"No access point within {km} km appears in Saskatchewan's index. That means no record for this area, not that there is nowhere to launch.",
   accessNotBuilt:"Access-point data has not been built into this copy of the app yet.",
-  accessNote:"Saskatchewan Waterbody Entry Points. Sites change — check locally before towing a boat.",
+  accessNote:"Locations © OpenStreetMap contributors (ODbL). Mapped by volunteers and far from complete: a lake with none listed may still have a launch. Check locally before towing a boat.",
   offlineNote:"Don’t completely close the app if you are expecting low or no cell reception — it keeps everything you need for the lake ready to go.",
   splashWarning:"Saskatchewan Stocked Lakes. Loading lakes…",
   loadingSub:"Fetching Saskatchewan's stocking records and lake index. Search will be ready in a moment.",
@@ -395,9 +395,9 @@ const I18N={
   clearFiltersOff:"Effacer les filtres — aucun filtre actif",
   capSettings:"Réglages",
   capHelp:"Aide",
-  accUnnamed:"site sans nom",
-  nearestAccess:"Accès de pêche le plus proche",
-  accPoint:"Point d’accès",
+  accUnnamed:"sans nom sur la carte",
+  nearestAccess:"Mises à l’eau à proximité",
+  accPoint:"Mise à l’eau",
   accParking:"stationnement",
   accAccessible:"accessible",
   accFee:"frais d’utilisation",
@@ -405,7 +405,7 @@ const I18N={
   accVerified:"vérifié en {year}",
   accessNoneNearby:"Aucun point d’accès à moins de {km} km ne figure dans l’index de la Saskatchewan. Cela signifie qu’il n’y a aucune donnée pour ce secteur, non qu’il n’y a nulle part où mettre à l’eau.",
   accessNotBuilt:"Les données des points d’accès ne sont pas encore intégrées à cette version de l’application.",
-  accessNote:"Données des points d’accès de pêche de la Saskatchewan. Les sites changent — vérifiez sur place avant de remorquer un bateau.",
+  accessNote:"Emplacements © les contributeurs d’OpenStreetMap (ODbL). Cartographiés par des bénévoles et loin d’être complets : un lac sans mise à l’eau indiquée peut tout de même en avoir une. Vérifiez sur place avant de remorquer un bateau.",
   offlineNote:"Ne fermez pas complètement l’application si vous vous attendez à une réception faible ou nulle — elle garde tout ce qu’il vous faut pour le lac à portée de main.",
   splashWarning:"Saskatchewan Stocked Lakes. Chargement des lacs…",
   loadingSub:"Récupération des données d’ensemencement et de l’index des lacs de la Saskatchewan. La recherche sera prête dans un instant.",
@@ -743,7 +743,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1f";
+const APP_VERSION="sk-v1g";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
@@ -2289,14 +2289,18 @@ async function loadWaterbodies(){
                          Big River" instead of leaving a coordinate to speak
                          for itself. Its "pop" is a size class, not a census
                          count: see the tool.
-   manitoba-nearby.json  tools/build-mb-nearby.py — campgrounds, motels, lodges
+   saskatchewan-nearby.json / saskatchewan-access.json  tools/build-sk-nearby.py
+                         — campgrounds, motels, lodges, and boat launches
                          and cabins from OpenStreetMap (ODbL). The lake sheet
                          lists anything within NEARBY_KM.
 
    Both are optional, and both fail the same way the waterbody index does:
    silently. Missing files mean the cards simply do not render.
 --------------------------------------------------------------------------- */
-const NEARBY_KM=10;
+/* sk-v1g: 25, not Manitoba's 10. Saskatchewan's distances are longer and its
+   OpenStreetMap coverage thinner: at 10 km only 193 of the 640 stocked waters
+   had anywhere to stay listed; at 25 km, 437 do. */
+const NEARBY_KM=25;
 let gazetteer=[],nearbyStays=[],nearbyLoaded=false;
 /* Fishing access points, bundled by tools/build-access.py.
 
@@ -2312,10 +2316,20 @@ async function loadTripData(){
   const r=await fetch("saskatchewan-places.json");
   if(r.ok){const j=await r.json();gazetteer=j.places||[]}
  }catch(e){ /* not built; the sheet just has no "where is this" line */ }
- /* SASKATCHEWAN: no lodging file and no access-point file are shipped, so
-    neither is requested. The province's fisheries service has no boat-launch
-    layer. Both cards stay off the lake sheet rather than show an empty list,
-    which would read as "nothing near here". */
+ /* SASKATCHEWAN (sk-v1g): both files come from OpenStreetMap, built by
+    tools/build-sk-nearby.py. The province's fisheries service has no
+    boat-launch layer, so launches are whatever volunteers have mapped: 107
+    for the whole province. That is why both cards show only when they have
+    something to list -- with coverage this thin, "nothing within 15 km" on
+    nine sheets in ten would read as "nowhere to launch", which is false. */
+ try{
+  const r=await fetch("saskatchewan-nearby.json");
+  if(r.ok){const j=await r.json();nearbyStays=j.stays||[];nearbyLoaded=true}
+ }catch(e){}
+ try{
+  const r=await fetch("saskatchewan-access.json");
+  if(r.ok){const j=await r.json();accessPoints=j.access||[];accessLoaded=true}
+ }catch(e){}
 }
 
 /* ---------------------------------------------------------------------------
@@ -2424,6 +2438,7 @@ function accessCard(l){
   .filter(a=>a.km<=ACCESS_KM)
   .sort((a,b)=>a.km-b.km)
   .slice(0,6);
+ if(!within.length)return "";   // sk-v1g: see loadTripData
  const rows=within.length
   ?within.map(a=>{
     const facts=accessFacts(a);
@@ -2449,11 +2464,12 @@ function accessCard(l){
 function nearbyStaysCard(l){
  if(!nearbyLoaded)return "";
  const within=nearbyStays
-  .filter(s=>Math.abs(s.lat-l.lat)<0.15&&Math.abs(s.lon-l.lon)<0.22) // cheap prefilter
+  .filter(s=>Math.abs(s.lat-l.lat)<0.25&&Math.abs(s.lon-l.lon)<0.5) // cheap prefilter, sized for 25 km at 60 N
   .map(s=>({...s,km:distance(l.lat,l.lon,s.lat,s.lon)}))
   .filter(s=>s.km<=NEARBY_KM)
   .sort((a,b)=>a.km-b.km)
   .slice(0,8);
+ if(!within.length)return "";   // sk-v1g: see loadTripData
  const rows=within.length
   ?within.map(s=>`<div class="accessrow"><div><b>${stayIcon(s.kind)} ${esc(s.name)}</b><span>${esc(s.kind)} • ${s.km.toFixed(1)} km ${bearingLabel(l.lat,l.lon,s.lat,s.lon)}</span></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">Directions</a></div>`).join("")
   :`<p class="setNote">Nothing within ${NEARBY_KM} km appears in the bundled index. That means no data for this area, not that there is nowhere to stay.</p>`;

@@ -4,6 +4,30 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1g — 2026-12-24
+
+### Added — boat launches and places to stay on the lake sheet
+- **Places to stay within 25 km**: 604 named campgrounds, RV parks, hotels,
+  motels, cabins, B&Bs, backcountry huts and resorts
+  (`saskatchewan-nearby.json`).
+- **Boat launches within 15 km**: 107 mapped launches, 9 of them canoe or
+  kayak only (`saskatchewan-access.json`).
+- Source for both: OpenStreetMap (ODbL), downloaded by Richard 2026-12-24.
+  Built by `tools/build-sk-nearby.py`. OpenStreetMap was already credited for
+  the street map.
+- Each row has a Directions link, as in Manitoba.
+
+### How complete it is
+- Launches are thin. Saskatchewan publishes no launch list, so these are
+  what volunteers have mapped: a launch is listed within 15 km of 199 of the
+  2,095 waters with a record (112 of the 640 stocked waters).
+- Places to stay reach further: something is listed within 25 km of 437 of
+  the 640 stocked waters. The radius is 25 km, not Manitoba's 10.
+- Because of that, each card appears only on a sheet where it has something
+  to list. The launch card says plainly that a lake with none listed may
+  still have one.
+- A few places just across the Manitoba and Alberta lines are included.
+
 ## sk-v1f — 2026-12-23
 
 ### Changed — the town list is the whole province

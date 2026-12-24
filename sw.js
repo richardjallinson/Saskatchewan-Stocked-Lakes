@@ -4,7 +4,7 @@
    network. MANITOBA: the Ontario regulations and advisory files are no longer
    shipped -- Manitoba publishes neither as data, so the app links out. */
 
-const VERSION = "sk-v1f";
+const VERSION = "sk-v1g";
 const SHELL = `sksl-shell-${VERSION}`;
 /* Deliberately NOT versioned. The data cache used to be sksl-data-${VERSION},
    and activate deletes every cache that is not current — so every app update
@@ -54,6 +54,7 @@ const SHELL_FILES = [
 // Big local datasets: cached the first time they're requested, not on install.
 const DATA_FILES = ["saskatchewan-waterbodies.json",
                     "saskatchewan-places.json", "saskatchewan-stocking.json",
+                    "saskatchewan-nearby.json", "saskatchewan-access.json",
                     "species-art/manifest.json"];
 
 // Species plates are small and cached on first sight, the same as the datasets.
