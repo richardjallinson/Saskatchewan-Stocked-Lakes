@@ -4,6 +4,30 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1b — 2026-12-23
+
+First change after Richard tried sk-v1a on his phone.
+
+### Changed — waters with nothing on record are left out of lists by default
+- 5,194 of the 7,289 waters have only a name and a point: never
+  stocked, no species in the fish atlas, no special regulation. A search near
+  Saskatoon was mostly cards reading "Not stocked, No species recorded".
+- A list (and the map pins drawn from it) now holds only waters with stocking,
+  species or a special regulation on record: 2,095 province-wide.
+- A line above the results says how many were left out, with a **Show**
+  button; with them shown it says how many are included, with **Hide**. The
+  choice is remembered (`sksl-show-empty`).
+- Not hidden, ever: anything matched by a typed search, and anything saved in
+  My Lakes.
+- The search prompt still says 7,289: all of them can be found by name.
+
+### Not changed
+- "Salmon" (one stocking record, Eagle Creek Pond) is how the province's
+  record reads; it names no species. Left as is.
+- Tabs showing behind the clock is Safari drawing the page under the status
+  bar. The status-bar strip from mtb-v1r is in `styles.css` and applies in
+  the app build.
+
 ## sk-v1a — 2026-12-23 — web prototype
 
 Built from Manitoba Stocked Lakes `mtb-v1r` (web folder only). Not on a

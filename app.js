@@ -338,7 +338,7 @@ const I18N={
   openData:"Saskatchewan GeoHub",openDataSub:"The datasets behind this app",
   footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Weather alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Saskatchewan application. Always confirm the current regulations before you fish.",
-  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
+  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",emptyHidden:"Not shown: {n} with no stocking, species or special rule on record.",emptyShow:"Show",emptyShown:"Included: {n} with no stocking, species or special rule on record.",emptyHide:"Hide",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Saskatchewan lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
   myFishingTrips:"My Fishing Trips",tripsCount:"trips",
   settings:"Settings",helpAbout:"Help and about",withinKm:"Within {n} km",
@@ -682,7 +682,7 @@ const I18N={
   openData:"GeoHub de la Saskatchewan",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
   footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Alertes météo : Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de la Saskatchewan. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
-  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
+  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",emptyHidden:"Non affichés : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyShow:"Afficher",emptyShown:"Inclus : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyHide:"Masquer",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de la Saskatchewan",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
   myFishingTrips:"Mes sorties de p\u00eache",tripsCount:"sorties",
   settings:"Param\u00e8tres",helpAbout:"Aide et \u00e0 propos",withinKm:"Dans un rayon de {n}\u00a0km",
@@ -743,7 +743,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1a";
+const APP_VERSION="sk-v1b";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
@@ -2199,6 +2199,36 @@ let waterbodies=[],waterbodiesLoaded=false;
 let waterbodiesState="loading";
 /* Lakes the text and distance matched but the species or year wheel removed. */
 let suppressedByWheels=0;
+/* SASKATCHEWAN (sk-v1b). About 5,200 of the 7,289 waters in the province's
+   inventory have nothing on record but a name and a point: never stocked, no
+   species in the fish atlas, no special regulation. On a phone they buried
+   the useful waters -- a search near Saskatoon was mostly cards reading "Not
+   stocked, No species recorded". They are left out of a list by default.
+
+   Three things keep that honest:
+   - a typed search still finds them, so a water somebody knows by name is
+     never missing;
+   - My Lakes never hides a saved water;
+   - the list says how many were left out and offers them back in one tap.
+   The choice is remembered. */
+let showEmptyWaters=false,hiddenEmpty=0;
+try{showEmptyWaters=localStorage.getItem("sksl-show-empty")==="1"}catch(e){}
+function hasRecord(l){return !!(l.stocked||(l.present||[]).length||l.specialReg)}
+function setShowEmpty(on){
+ showEmptyWaters=!!on;
+ try{localStorage.setItem("sksl-show-empty",showEmptyWaters?"1":"0")}catch(e){}
+ apply();
+}
+function emptyWatersNote(){
+ if(currentView==="favorites"||currentView==="trips")return "";
+ const line=(msg,n,btn)=>`<div class="record indexNote emptyNote"><span>${t(msg).replace("{n}",num(n))}</span><button type="button" id="toggleEmpty">${t(btn)}</button></div>`;
+ if(hiddenEmpty)return line("emptyHidden",hiddenEmpty,"emptyShow");
+ if(showEmptyWaters){
+  const n=shown.reduce((c,l)=>c+(hasRecord(l)?0:1),0);
+  if(n)return line("emptyShown",n,"emptyHide");
+ }
+ return "";
+}
 
 /* The 2.2 MB lake index used to be requested only after the stocking file had
    arrived and been built into lakes. Until it landed the app held about 2,100
@@ -3001,6 +3031,8 @@ function apply(){
     in v2y, when the species wheel started persisting across launches: you
     can now arrive at a search carrying a filter you set yesterday. */
  suppressedByWheels=0;
+ hiddenEmpty=0;
+ const hideEmpty=currentView!=="favorites"&&!showEmptyWaters&&!q;
  shown=lakes.filter(l=>{
   if(currentView==="favorites"&&!favoriteKeys.has(l.key))return false;
   // My Lakes is exempt from the distance filter. #radius is shared with
@@ -3016,6 +3048,7 @@ function apply(){
   const okSpecies=!sp||l.species.includes(sp)||anglerSpecies(l.present).includes(sp);
   const okYear=!yr||l.records.some(r=>String(r.Stocking_Year)===yr);
   if(!okSpecies||!okYear){suppressedByWheels++;return false}
+  if(hideEmpty&&!hasRecord(l)){hiddenEmpty++;return false}
   return true;
  });
 
@@ -3134,6 +3167,8 @@ function render(){
   const plate=plateFor(namedSpecies,"findPlate");
   if(plate)$("results").insertAdjacentHTML("afterbegin",plate);
  }
+ $("results").insertAdjacentHTML("afterbegin",emptyWatersNote());
+ const te=$("toggleEmpty");if(te)te.onclick=()=>setShowEmpty(!showEmptyWaters);
  $("results").insertAdjacentHTML("afterbegin",locationPrompt());
  document.querySelectorAll(".record[data-i]").forEach(el=>el.onclick=e=>{if(e.target.closest(".star"))return;const l=shown[+el.dataset.i];map.setView([l.lat,l.lon],11);detail(l)});
  document.querySelectorAll(".star").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFav(b.dataset.fav)});

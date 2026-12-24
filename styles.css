@@ -1159,6 +1159,11 @@ body.filtering .searchAlt{display:flex}
    and sits above the results rather than under them. */
 .indexNote{background:#FFF9E8;border:1px solid #E6D3A3;color:#6B5510;
  font-size:12.5px;line-height:1.5;font-weight:700;padding:12px 14px;cursor:default}
+/* sk-v1b: the "not shown / included" line above a result list. */
+.emptyNote{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ background:#EEF4F9;border:1px solid #CBD9E6;color:#3A4D63;font-weight:600}
+.emptyNote button{flex:none;border:1px solid #13263C;background:#fff;color:#13263C;
+ border-radius:10px;padding:8px 14px;font:inherit;font-weight:800;font-size:12.5px;min-height:36px}
 .searchPrompt .stillLoading{font-size:12px;color:#6B5510;font-weight:700;margin-top:4px}
 
 /* "N lakes match your search, but the Brook Trout filter is hiding them."
