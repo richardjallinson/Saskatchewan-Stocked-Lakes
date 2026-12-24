@@ -4,6 +4,17 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1c — 2026-12-23
+
+### Changed — Richard's opening picture
+- The opening picture is now Richard's artwork: the province outline with the
+  lake and a leaping trout, "Saskatchewan Stocked Lakes" beneath. The word
+  "Prototype" is gone from it.
+- App icons are cut from the same picture (the province and trout, no words).
+- The screen behind the picture is now the picture's own navy, so no edge
+  shows around it.
+- The small province mark in the header is unchanged.
+
 ## sk-v1b — 2026-12-23
 
 First change after Richard tried sk-v1a on his phone.
