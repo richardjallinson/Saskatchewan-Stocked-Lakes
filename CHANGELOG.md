@@ -4,6 +4,15 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1h — 2026-12-25 — Build 2
+
+### Changed — the app icon carries the name
+- The icon now reads SASKATCHEWAN / STOCKED LAKES under the province and
+  trout, with the small red maple leaf between, matching Manitoba's icon.
+  The sk-v1c icon was the picture alone.
+- Nothing else in the app changed. Version stays 1.0; the build number is 2,
+  because an icon lives in the app itself and needs a new upload.
+
 ## sk-v1g — 2026-12-24
 
 ### Added — boat launches and places to stay on the lake sheet

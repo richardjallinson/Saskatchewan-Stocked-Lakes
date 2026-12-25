@@ -743,7 +743,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1g";
+const APP_VERSION="sk-v1h";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
