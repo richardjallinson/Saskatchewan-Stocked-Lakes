@@ -1521,3 +1521,87 @@ body.spotCreating .leaflet-container{cursor:crosshair}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);
  background:#13263CEB;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
  z-index:8000;pointer-events:none}
+
+/* ---- Camping (v7r) ----
+   Explore has two halves. body.campMode hides the lake half and shows
+   #campingView; without it the Camping section is hidden. Both rules only
+   ever hide, so the [hidden] attribute setView() manages still wins. */
+.modeSwitch{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px}
+.modeSwitch[hidden]{display:none}
+/* The label sits in its own span: translateStaticUI() rewrites the text of
+   whatever carries data-i18n, which would wipe an icon inside the same element. */
+.modeSwitch button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:0;background:#fff;color:#007AFF;color:-apple-system-blue;min-height:42px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.modeSwitch button+button{border-left:1px solid var(--line)}
+/* The chosen half is lime, the same as the EN / FR language button. */
+.modeSwitch button.active{background:var(--accent);color:var(--green);font-weight:800}
+.modeSwitch button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:-2px}
+body:not(.campMode) #campingView{display:none}
+body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:none!important}
+/* Camping reuses the lake search's own classes (.hero, .searchrow,
+   .searchAlt, .searchHint, .filters, .fpill, .sortField), so it inherits
+   their look. Only spacing is set here. */
+.campHero{margin:0 0 12px}
+.campHero .searchrow{margin-top:12px}
+.campFilters{margin-bottom:10px}
+/* Camping has two pills, not four, and "Lakes within 60 km" is too long for
+   half a phone's width, so on a phone they stack. Side by side from 700px. */
+.filters.campFilters:not(.wideline){grid-template-columns:1fr}
+@media(min-width:700px){.filters.campFilters:not(.wideline){grid-template-columns:1fr 1fr}}
+.campNote.parkFeeNote{margin:0 2px 14px}
+/* Lake sheet: one camping section with two sub-headings. The distance sits
+   in a small label at the right, so a heading never breaks as "within 35 / km". */
+.lakeCamping .campSubhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:800;color:var(--green);letter-spacing:0}
+.lakeCamping .campSubhead small{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lakeCamping .staysSection{margin-top:6px}
+.lakeCamping .parksCard .microcopy{margin-top:8px}
+.parkCard[hidden]{display:none}
+/* Park stars: the lake star's look under its own class (see app.js). */
+.pstar{border:0;background:transparent;color:#8494A5;font-size:29px;line-height:1;cursor:pointer;padding:0;font-family:inherit;-webkit-appearance:none;appearance:none}
+.pstar.saved{color:#C4941F}
+.pstar.bigstar{font-size:34px;flex:0 0 auto}
+.favParks:empty{display:none}
+.favParks{margin-bottom:6px}
+/* v8e: park map with the lake map's tabs and full-screen button. */
+.parkMapBlock{margin:12px 0}
+.parkMapBlock .detailMapHead{justify-content:flex-end;margin:0 0 8px}
+.parkMapBlock .parkMapWrap{margin:0;position:relative}
+.parkMapBlock.isFull{position:fixed;inset:0;z-index:5000;margin:0;background:#fff;display:flex;flex-direction:column}
+.parkMapBlock.isFull .detailMapHead{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 8px}
+.parkMapBlock.isFull .parkMapWrap{flex:1;min-height:0;margin:0;border:0;border-radius:0}
+.parkMapBlock.isFull #parkMap{height:100%}
+/* v8d: lake cards carry the arrow too. On the narrowest screens (Display
+   Zoom, 320 wide) the row is tightened so the card does not grow sideways. */
+.results .record .topline>div:first-child{min-width:0}
+@media (max-width:350px){
+ .results .record[data-i] .cardactions{gap:2px}
+ .results .record[data-i] .pill{padding-left:7px;padding-right:7px;font-size:11px}
+ .results .record[data-i] .star{font-size:25px;padding:0 1px}
+ .results .record[data-i] .campChev{margin-right:-7px}
+ .results .record[data-i] .campChev svg{width:16px;height:16px}
+ .results .record[data-i] .topline{gap:6px}
+}
+/* "Tap to open" arrow on park cards and on the lake rows of a park page. */
+.campList .cardactions{display:flex;align-items:center;gap:6px}
+.campChev{display:block;line-height:0;color:#9FB2C4;margin-right:-4px}
+.campChev svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.campList .record:active .campChev,.results .record:active .campChev{color:var(--green)}
+.parkArea{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
+/* The half that is NOT selected looks like every other tappable control on
+   the page: blue label (the iPhone's own blue, which is what the filter
+   dropdowns show) and the darker green the filter icons use. The selected
+   half is lime with dark label and icon. */
+.modeSwitch .mi{display:block;line-height:0;color:var(--accent-dark);opacity:.9}
+.modeSwitch button.active .mi{color:inherit;opacity:1}
+.modeSwitch .mi svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* Gold, like the stocking-year pill on a lake card. Lime is kept for "this
+   one is selected" and nothing else. */
+.pill.parkPill{min-width:34px;text-align:center}
+.pill.parkPill.none{background:#E7EFF7;color:#1D3A57}
+.campNote{margin:12px 2px 0;color:var(--muted)}
+.campBack{border:0;background:none;color:var(--water);font:inherit;font-weight:800;font-size:15px;padding:6px 2px 10px;cursor:pointer}
+.parkHead{margin-bottom:10px}
+.parkMapWrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}
+#parkMap{height:300px;background:#E7EFF7}
+.parkActions{margin:0 0 14px}
+.parkActions .directions{display:block;text-align:center;text-decoration:none;color:#fff;padding:13px;border-radius:11px;font-weight:800;font-size:14px}
+.accessrow button.parkOpen{border:0;background:var(--green);color:#fff;padding:8px 9px;border-radius:9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
