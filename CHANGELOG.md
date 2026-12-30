@@ -4,6 +4,20 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1k — 2026-12-30
+
+Fixes from an outside review of sk-v1j. App Store 1.2 (Build 5).
+**This build changes `ContentView.swift`.**
+
+### Fixed
+- The safety copy `osl-user.bak.json` is now read: when the main file is
+  missing, will not parse, or holds nothing while the copy does, the app
+  restores from the copy. Never over newer data still on the phone.
+- A location failure is only reported to the page when the page asked.
+- Only the page itself, or a link asking for a new window, is sent to Safari;
+  an embedded frame would load in place.
+- Two stale comments (sw.js header, LocalSchemeHandler).
+
 ## sk-v1j — 2026-12-30
 
 Brings Saskatchewan up to Ontario v8k and Manitoba mtb-v1t. App Store 1.2 (Build 4).
