@@ -4,6 +4,29 @@ Bundles are named `sk-v1a`, `sk-v1b`… matching Ontario's `v7a` and Manitoba's
 `mtb-v1a`. `APP_VERSION` in `app.js` and `VERSION` in `sw.js` carry the same
 marker and must always match.
 
+## sk-v1j — 2026-12-30
+
+Brings Saskatchewan up to Ontario v8k and Manitoba mtb-v1t. App Store 1.2 (Build 4).
+**This build changes `ContentView.swift`, `StorageBridge.swift`** and the Info.plist.
+
+### Added
+- Today box at the top of every lake page: weather now, alerts, sun, moon and
+  the day's solunar rating; four rows open on a tap (hourly and 7-day weather,
+  fishing times, best days, sun and moon times).
+- Environment Canada forecasts from the nearest of 97 towns in and around
+  Saskatchewan. The last forecast for a lake is kept for when there is no signal.
+- Solunar times, month calendar, moonrise, moonset, day length.
+
+### Fixed
+- `sw.js` had the two characters `\n` typed into its file list, so no browser
+  could read it and the website never worked with no signal.
+- Ontario v8k review fixes: iOS location for Track, catches and the quiet
+  refresh; early edits kept; restore asks first; full storage reported; one
+  window on iPad; English-only messages translated.
+- Track reports only after 5 metres of movement. The safety copy of saved data
+  is not replaced by a file less than half its size.
+- Unused Ontario service code removed.
+
 ## sk-v1h — 2026-12-25 — Build 2
 
 ### Changed — the app icon carries the name
