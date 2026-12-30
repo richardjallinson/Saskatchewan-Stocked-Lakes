@@ -22,6 +22,12 @@ const I18N={
   campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
   campLakesWithin:"Lakes within {n} km",
   myParks:"My Parks",campFavAria:"Save this park",
+  solFair:"Fair",solGood:"Good",solVeryGood:"Very good",solBest:"Best",
+  solMajor:"Major periods",solMinor:"Minor periods",solNone:"None today",solNext7:"Next 7 days",
+  solCalPrev:"Previous month",solCalNext:"Next month",
+  solCalLeft:"Best days still to come:",solCalBest:"Best days:",solCalRange:"{a} to {b}",solCalNoneLeft:"No more best days this month.",solCalNone:"None",
+  solStarsAria:"{n} of 4",solAxis0:"12 AM",solAxis6:"6 AM",solAxis12:"Noon",solAxis18:"6 PM",
+  solNote:"Solunar times follow the moon: overhead and underfoot (major), rising and setting (minor). Many anglers plan by them; they are a tradition, not a promise of fish. Worked out on your phone for this lake, so it works with no signal.",
   campHiddenFish:"{n} parks with no {species} stocked within {km} km since {year} are not shown.",
   campHiddenFishOne:"1 park with no {species} stocked within {km} km since {year} is not shown.",
   campNoParkFish:"No park has {species} stocked within {km} km since {year}. Try a wider distance or another fish.",
@@ -256,6 +262,24 @@ const I18N={
   stockingHistory:"Stocking History",fishingInfo:"Fishing information",
   fishingInfoText:"Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Saskatchewan\u2019s current regulations before fishing.",
   buyLicence:"Buy a Saskatchewan angling licence",getDirections:"Get Directions",privacyPolicy:"Privacy policy",
+  trackDenied:"Track needs your location. Turn on Location for Stocked Lakes in this device's Settings.",trackWaiting:"Still looking for your position. Try again with a clear view of the sky.",catchNoLoc:"Catch saved, without a location. Your position was not available.",
+  noLocDevice:"This device cannot share a location. Use the search box to find a lake by name.",yourLocation:"Your location",storageFull:"There is no room left to save on this device. Free up some space, or your last change may be lost.",
+  backupFailed:"The backup could not be saved. Try again, or free up some space on the device.",backupSaved:"Saved a backup of your trips, catches, saved lakes, spots and trails.",
+  restoreDone:"Restored your backup.",restoreBad:"That file is not a Stocked Lakes backup. Choose the .json file you exported.",
+  restoreAsk:"Replace what is on this device?",restoreBody:"The trips, saved lakes, spots, trails and parks on this device will be replaced by the ones in the backup. You cannot undo this.",
+  restoreHas:"In the backup: trips {t}, saved lakes {l}, spots {s}.",restoreHere:"On this device: trips {t}, saved lakes {l}, spots {s}.",restoreYes:"Replace with the backup",
+  dbLoadToast:"Saskatchewan lake database didn't load. Reload the app.",
+  tdTitle:"Today",tdCalm:"No wind",tdChance:"{n} chance of rain or snow",tdSun:"Sun up, sun down",tdSolunar:"Solunar rating",tdNoAlert:"No weather alerts for this area",
+  tdWeather:"Hourly and 7-day weather",tdTimes:"Fishing times",tdBest:"Best days",tdSky:"Sun and moon times",
+  tdNow:"Now: {t}",tdNext:"Next: {t}",tdNextDay:"Next: {t}",tdNoneLeft:"None left today",tdTradition:"Solunar ratings follow the moon. They are a tradition, not a promise of fish.",
+  wxLoading:"Getting the Environment Canada forecast\u2026",wxUnavailable:"Forecast unavailable right now. It needs a signal the first time you open a lake.",
+  wxChecking:"Checking for a newer forecast. This one was saved {when}.",wxNoSignal:"Could not reach Environment Canada. This forecast was saved {when}, so it may have changed.",wxTodayAt:"today at {t}",
+  wxFrom:"Forecast for {town}, {km} km from this lake.",wxFar:"That is a long way off, so the lake may be different.",wxUpdated:"Updated {t}",
+  wxFeels:"Feels like {n}",wxForecastFor:"Forecast for {t}",wxWind:"Wind",wxGusts:"gusts {n}",wxCalm:"Calm",wxPrecip:"Rain or snow",wxChanceAt:"chance at {t}",
+  wxPressure:"Pressure",wxRising:"rising",wxFalling:"falling",wxSteady:"steady",wxNotMeasured:"not reported here",
+  wxNext24:"Next 24 hours",wxHours:"Hour by hour",wxHoursKey:"Swipe for more hours. Blue is the chance of rain or snow; the arrow shows where the wind is blowing, in km/h.",
+  wxNextDays:"Next days",wxToday:"Today",wxTonight:"Tonight",wxLikely:"likely",wxDaysKey:"High, low, chance of rain or snow (day or night), wind in km/h. A blank means Environment Canada gives no number for that day.",
+  wxRefresh:"Refresh weather",wxSource:"Data Source: Environment and Climate Change Canada.",wxNote:"Saskatchewan Stocked Lakes does not claim to predict whether fish will bite. Weather is trip-planning information only.",
   language:"Language",english:"English",french:"Français",viewLake:"View Lake →",
   matchingStocked:"Matching fish stocked",mostRecent:"Most recent stocking",
   specialRule:"Special lake rule",officialRequired:"Official Saskatchewan rule required",
@@ -267,7 +291,7 @@ const I18N={
   helpTitle:"Help & About",helpFind:"Find Fish",helpFindText:"Use your location, distance, species, stocking year and quantity filters to find stocked lakes.",
   helpRules:"Regulations",helpRulesText:"This app does not show Saskatchewan catch limits, seasons or size restrictions. Saskatchewan sets general limits by management zone and special regulations for named waters, and publishes both in the Anglers Guide. Rather than guess a limit, the app links you to the province's own pages. Where the province's data lists a special regulation for a water, its sheet says so.",
   helpTrips:"Trips & catches",helpTripsText:"Trip notes and catch logs are stored on this device. Save a backup below before you reset or change devices.",
-  helpWeather:"Weather",helpWeatherText:"Weather alerts come from Environment and Climate Change Canada. Weather information is for trip planning and safety, not a bite prediction.",
+  helpWeather:"Weather",helpWeatherText:"Weather forecasts and alerts come from Environment and Climate Change Canada. Weather information is for trip planning and safety, not a bite prediction.",
   privacy:"Privacy",privacyText:"Location is requested only when you use a location feature, and is never sent to us. The map loads tiles for the area on screen; there is no account, so that request is not tied to your name. Your most recent position is kept on this device for two weeks so distances still show next time. Trips and catches stay on this device.",
   dataSources:"Government data sources",disclaimer:"Not an official Government of Saskatchewan app.",
   yourData:"Your data",yourDataText:"Trips, catches and saved lakes stay on this device. Save a backup before you change or reset your device.",
@@ -363,6 +387,8 @@ const I18N={
   hideTrail:"Hide",
   noTrails:"No trails yet. Turn on Track and Trail, and your path will be recorded here.",
   trailsFull:"Trail list is full (30). Delete one to save another.",
+  dayLen:"Day length",dayLonger:"{n} min longer than yesterday",dayShorter:"{n} min shorter than yesterday",daySame:"Same as yesterday",
+  moonrise:"Moonrise",moonset:"Moonset",moonTomorrow:"tomorrow",moonLitPct:"{n}% lit",
   trackingOn:"Track: On",
   trackingOff:"Track: Off",
   officialSources:"Official Saskatchewan sources",
@@ -372,7 +398,7 @@ const I18N={
   eatingGuide:"Eating fish caught in Saskatchewan",eatingGuideSub:"Provincial angling information",
   ecWeather:"Environment Canada weather",ecWeatherSub:"Forecasts and marine warnings",
   openData:"Saskatchewan GeoHub",openDataSub:"The datasets behind this app",
-  footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Place names: Natural Resources Canada. Weather alerts: Environment and Climate Change Canada.",
+  footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Place names: Natural Resources Canada. Weather and alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Saskatchewan application. Always confirm the current regulations before you fish.",
   noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",emptyHidden:"Not shown: {n} with no stocking, species or special rule on record.",emptyShow:"Show",emptyShown:"Included: {n} with no stocking, species or special rule on record.",emptyHide:"Hide",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Saskatchewan lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
@@ -406,6 +432,12 @@ const I18N={
   campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
   campLakesWithin:"Lacs \u00e0 moins de {n} km",
   myParks:"Mes parcs",campFavAria:"Enregistrer ce parc",
+  solFair:"Moyen",solGood:"Bon",solVeryGood:"Tr\u00e8s bon",solBest:"Excellent",
+  solMajor:"P\u00e9riodes majeures",solMinor:"P\u00e9riodes mineures",solNone:"Aucune aujourd\u2019hui",solNext7:"Les 7 prochains jours",
+  solCalPrev:"Mois pr\u00e9c\u00e9dent",solCalNext:"Mois suivant",
+  solCalLeft:"Meilleurs jours \u00e0 venir\u00a0:",solCalBest:"Meilleurs jours\u00a0:",solCalRange:"{a} au {b}",solCalNoneLeft:"Plus de meilleurs jours ce mois-ci.",solCalNone:"Aucune",
+  solStarsAria:"{n} sur 4",solAxis0:"0\u00a0h",solAxis6:"6\u00a0h",solAxis12:"Midi",solAxis18:"18\u00a0h",
+  solNote:"Les p\u00e9riodes solunaires suivent la lune\u00a0: au z\u00e9nith et \u00e0 l\u2019oppos\u00e9 (majeures), \u00e0 son lever et \u00e0 son coucher (mineures). Bien des p\u00eacheurs s\u2019y fient; c\u2019est une tradition, pas une promesse de prises. Calcul\u00e9es sur votre t\u00e9l\u00e9phone pour ce lac, donc disponibles sans signal.",
   campHiddenFish:"{n} parcs sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} ne sont pas affich\u00e9s.",
   campHiddenFishOne:"1 parc sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} n\u2019est pas affich\u00e9.",
   campNoParkFish:"Aucun parc n\u2019a d\u2019ensemencement de {species} \u00e0 moins de {km} km depuis {year}. Essayez une distance plus grande ou un autre poisson.",
@@ -637,6 +669,24 @@ const I18N={
   stockingHistory:"Historique d'ensemencement",fishingInfo:"Renseignements sur la p\u00eache",
   fishingInfoText:"Les donn\u00e9es d'ensemencement aident \u00e0 planifier, mais les saisons, les limites et les exceptions peuvent changer. V\u00e9rifiez les r\u00e8glements en vigueur en Saskatchewan avant de p\u00eacher.",
   buyLicence:"Acheter un permis de p\u00eache de la Saskatchewan",getDirections:"Itin\u00e9raire",privacyPolicy:"Politique de confidentialit\u00e9",
+  trackDenied:"Suivi a besoin de votre position. Activez la localisation pour Stocked Lakes dans les R\u00e9glages de l\u2019appareil.",trackWaiting:"Recherche de votre position en cours. R\u00e9essayez l\u00e0 o\u00f9 le ciel est d\u00e9gag\u00e9.",catchNoLoc:"Prise enregistr\u00e9e, sans position. Votre position n\u2019\u00e9tait pas disponible.",
+  noLocDevice:"Cet appareil ne peut pas indiquer sa position. Cherchez un lac par son nom.",yourLocation:"Votre position",storageFull:"Il n\u2019y a plus de place sur cet appareil. Lib\u00e9rez de l\u2019espace, sinon votre dernier changement pourrait \u00eatre perdu.",
+  backupFailed:"La sauvegarde n\u2019a pas pu \u00eatre enregistr\u00e9e. R\u00e9essayez ou lib\u00e9rez de l\u2019espace sur l\u2019appareil.",backupSaved:"Sauvegarde de vos sorties, prises, lacs enregistr\u00e9s, lieux et parcours effectu\u00e9e.",
+  restoreDone:"Votre sauvegarde est restaur\u00e9e.",restoreBad:"Ce fichier n\u2019est pas une sauvegarde de Stocked Lakes. Choisissez le fichier .json que vous avez export\u00e9.",
+  restoreAsk:"Remplacer ce qui est sur cet appareil\u00a0?",restoreBody:"Les sorties, lacs enregistr\u00e9s, lieux, parcours et parcs de cet appareil seront remplac\u00e9s par ceux de la sauvegarde. Cette action est irr\u00e9versible.",
+  restoreHas:"Dans la sauvegarde\u00a0: sorties {t}, lacs enregistr\u00e9s {l}, lieux {s}.",restoreHere:"Sur cet appareil\u00a0: sorties {t}, lacs enregistr\u00e9s {l}, lieux {s}.",restoreYes:"Remplacer par la sauvegarde",
+  dbLoadToast:"La base de donn\u00e9es des lacs ne s\u2019est pas charg\u00e9e. Rechargez l\u2019application.",
+  tdTitle:"Aujourd\u2019hui",tdCalm:"Pas de vent",tdChance:"{n} de probabilit\u00e9 de pluie ou de neige",tdSun:"Lever, coucher",tdSolunar:"Cote solunaire",tdNoAlert:"Aucune alerte m\u00e9t\u00e9o pour ce secteur",
+  tdWeather:"M\u00e9t\u00e9o\u00a0: heures et 7 jours",tdTimes:"Heures de p\u00eache",tdBest:"Meilleurs jours",tdSky:"Heures du soleil et de la lune",
+  tdNow:"En cours\u00a0: {t}",tdNext:"Prochaine\u00a0: {t}",tdNextDay:"Prochain\u00a0: {t}",tdNoneLeft:"Termin\u00e9 aujourd\u2019hui",tdTradition:"Les cotes solunaires suivent la lune. C\u2019est une tradition, pas une promesse de prises.",
+  wxLoading:"Chargement des pr\u00e9visions d'Environnement Canada\u2026",wxUnavailable:"Pr\u00e9visions indisponibles pour le moment. Il faut un signal la premi\u00e8re fois que vous ouvrez un lac.",
+  wxChecking:"Recherche de pr\u00e9visions plus r\u00e9centes. Celles-ci ont \u00e9t\u00e9 enregistr\u00e9es {when}.",wxNoSignal:"Impossible de joindre Environnement Canada. Ces pr\u00e9visions ont \u00e9t\u00e9 enregistr\u00e9es {when} et peuvent avoir chang\u00e9.",wxTodayAt:"aujourd'hui \u00e0 {t}",
+  wxFrom:"Pr\u00e9visions pour {town}, \u00e0 {km}\u00a0km de ce lac.",wxFar:"C'est assez loin\u00a0: le temps au lac peut \u00eatre diff\u00e9rent.",wxUpdated:"Mise \u00e0 jour\u00a0: {t}",
+  wxFeels:"Ressenti {n}",wxForecastFor:"Pr\u00e9vision pour {t}",wxWind:"Vent",wxGusts:"rafales {n}",wxCalm:"Calme",wxPrecip:"Pluie ou neige",wxChanceAt:"probabilit\u00e9 \u00e0 {t}",
+  wxPressure:"Pression",wxRising:"\u00e0 la hausse",wxFalling:"\u00e0 la baisse",wxSteady:"stable",wxNotMeasured:"non mesur\u00e9e ici",
+  wxNext24:"Prochaines 24 heures",wxHours:"Heure par heure",wxHoursKey:"Faites glisser pour voir la suite. En bleu, la probabilit\u00e9 de pluie ou de neige; la fl\u00e8che montre o\u00f9 souffle le vent, en km/h.",
+  wxNextDays:"Prochains jours",wxToday:"Auj.",wxTonight:"Ce soir",wxLikely:"probable",wxDaysKey:"Maximum, minimum, probabilit\u00e9 de pluie ou de neige (jour ou nuit), vent en km/h. Un espace vide signifie qu'Environnement Canada ne donne pas de chiffre pour ce jour.",
+  wxRefresh:"Actualiser la m\u00e9t\u00e9o",wxSource:"Source des donn\u00e9es\u00a0: Environnement et Changement climatique Canada.",wxNote:"Saskatchewan Stocked Lakes ne pr\u00e9tend pas pr\u00e9dire si le poisson mordra. La m\u00e9t\u00e9o sert seulement \u00e0 planifier une sortie.",
   language:"Langue",english:"English",french:"Français",viewLake:"Voir le lac →",
   matchingStocked:"Poissons ensemencés correspondants",mostRecent:"Ensemencement le plus récent",
   specialRule:"Règle spéciale pour ce plan d’eau",officialRequired:"Règlement officiel de la Saskatchewan requis",
@@ -648,7 +698,7 @@ const I18N={
   helpTitle:"Aide et à propos",helpFind:"Trouver du poisson",helpFindText:"Utilisez votre position, la distance, l’espèce, l’année et la quantité d’ensemencement pour trouver des lacs.",
   helpRules:"Règlements",helpRulesText:"Cette application n’affiche pas les limites de prises, les saisons ni les restrictions de taille de la Saskatchewan. La province fixe des limites générales par zone de gestion et des règlements spéciaux pour certains plans d’eau, et publie le tout dans son guide de pêche. L’application ne devine aucune limite : elle vous renvoie aux pages de la province. Lorsque les données provinciales signalent un règlement spécial pour un plan d’eau, sa fiche l’indique.",
   helpTrips:"Sorties et prises",helpTripsText:"Les notes de sortie et les prises sont enregistrées sur cet appareil. Enregistrez une copie ci-dessous avant de changer d’appareil.",
-  helpWeather:"Météo",helpWeatherText:"Les alertes météo proviennent d’Environnement et Changement climatique Canada. Elles servent à la planification et à la sécurité, pas à prédire les prises.",
+  helpWeather:"Météo",helpWeatherText:"Les prévisions et alertes météo proviennent d’Environnement et Changement climatique Canada. Elles servent à la planification et à la sécurité, pas à prédire les prises.",
   privacy:"Confidentialité",privacyText:"La position est demandée seulement lorsque vous utilisez une fonction géolocalisée et ne nous est jamais transmise. La carte charge les tuiles de la zone affichée; il n’y a aucun compte, donc cette demande n’est pas liée à votre nom. Votre position la plus récente est conservée sur cet appareil pendant deux semaines afin que les distances s’affichent à la prochaine ouverture. Les sorties et les prises restent sur cet appareil.",
   dataSources:"Sources de données gouvernementales",disclaimer:"Ceci n’est pas une application officielle du gouvernement de la Saskatchewan.",
   yourData:"Vos données",yourDataText:"Les sorties, les prises et les lacs enregistrés restent sur cet appareil. Enregistrez une copie avant de changer ou de réinitialiser votre appareil.",
@@ -743,6 +793,8 @@ const I18N={
   hideTrail:"Masquer",
   noTrails:"Aucun trac\u00e9 pour l'instant. Activez Suivi et Trac\u00e9, et votre chemin sera enregistr\u00e9 ici.",
   trailsFull:"La liste des trac\u00e9s est pleine (30). Supprimez-en un pour en enregistrer un autre.",
+  dayLen:"Dur\u00e9e du jour",dayLonger:"{n}\u00a0min de plus qu'hier",dayShorter:"{n}\u00a0min de moins qu'hier",daySame:"Comme hier",
+  moonrise:"Lever de lune",moonset:"Coucher de lune",moonTomorrow:"demain",moonLitPct:"{n}\u00a0% \u00e9clair\u00e9e",
   trackingOn:"Suivi\u202f: activ\u00e9",
   trackingOff:"Suivi\u202f: d\u00e9sactiv\u00e9",
   officialSources:"Sources officielles de la Saskatchewan",
@@ -752,7 +804,7 @@ const I18N={
   eatingGuide:"Consommation du poisson p\u00each\u00e9 en Saskatchewan",eatingGuideSub:"Information provinciale sur la pêche",
   ecWeather:"M\u00e9t\u00e9o d'Environnement Canada",ecWeatherSub:"Pr\u00e9visions et avertissements maritimes",
   openData:"GeoHub de la Saskatchewan",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
-  footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Toponymes : Ressources naturelles Canada. Alertes météo : Environnement et Changement climatique Canada.",
+  footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Toponymes : Ressources naturelles Canada. Météo et alertes : Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de la Saskatchewan. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
   noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",emptyHidden:"Non affichés : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyShow:"Afficher",emptyShown:"Inclus : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyHide:"Masquer",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de la Saskatchewan",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
@@ -815,8 +867,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1i";
-const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
+const APP_VERSION="sk-v1j";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
    that silently opens last year's guide is worse than one more tap. */
@@ -833,9 +884,6 @@ const SK_LICENCE="https://www.saskatchewan.ca/residents/parks-culture-heritage-a
    tap cannot open -- the link did nothing. There it points at the public copy,
    which the app hands to Safari like every other outside link. */
 const PRIVACY_URL=location.protocol.indexOf("http")===0?"privacy.html":"https://richardjallinson.github.io/Saskatchewan-Stocked-Lakes/privacy.html";
-const SURVEY_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/18/query";
-const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/16/query";
-const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
 /* Reading saved data must never be able to stop this file. Returns the
@@ -844,7 +892,7 @@ let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false
    next save. (From Ontario v7q.) */
 function storedJSON(key,fallback){
  let raw=null;
- try{raw=localStorage.getItem(key)}catch(e){return fallback}
+ try{raw=storedRaw(key)}catch(e){return fallback}
  if(raw==null||raw==="")return fallback;
  try{
   const v=JSON.parse(raw);
@@ -856,6 +904,16 @@ function storedJSON(key,fallback){
  }
 }
 function storedList(k){return storedJSON(k,[])}
+/* A full store makes setItem throw. That used to stop the save half way: the
+   Documents copy was skipped and nobody was told. What would not fit is held
+   here instead, still goes to the Documents file, and on the web, where there
+   is no such file, the person is told. */
+var unsavedStore={};
+function storedRaw(k){return k in unsavedStore?unsavedStore[k]:localStorage.getItem(k)}
+function storeSave(k,text){
+ try{localStorage.setItem(k,text);delete unsavedStore[k];return true}
+ catch(e){unsavedStore[k]=text;if(!nativeBridge("persistStore"))toast(t("storageFull"));return false}
+}
 let trips=storedList("sksl-trips"),recentLakes=storedList("sksl-recent");
 let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedList("sksl-favorites"));
 const $=id=>document.getElementById(id);
@@ -1014,8 +1072,8 @@ try{savedTrails=JSON.parse(localStorage.getItem("sksl-saved-trails")||"[]")||[]}
 let shownTrailIds=[];
 try{shownTrailIds=JSON.parse(localStorage.getItem("sksl-trails-shown")||"[]")||[]}catch(e){shownTrailIds=[]}
 const savedTrailLines={main:{},detail:{}};
-function persistSavedTrails(){try{localStorage.setItem("sksl-saved-trails",JSON.stringify(savedTrails))}catch(e){}persistDurable()}
-function persistShown(){try{localStorage.setItem("sksl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}durableSoon()}
+function persistSavedTrails(){storeSave("sksl-saved-trails",JSON.stringify(savedTrails));durableSoon()}
+function persistShown(){storeSave("sksl-trails-shown",JSON.stringify(shownTrailIds));durableSoon()}
 function drawSavedTrails(which,mapObj){
  if(!mapObj)return;
  Object.keys(savedTrailLines[which]).forEach(id=>{
@@ -1157,9 +1215,9 @@ function lakeKeyForSpots(l){
  }catch(e){}
 })();
 function getSpots(lk){return savedSpots[lk]||[]}
-function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("sksl-spots",JSON.stringify(savedSpots))}catch(e){}persistDurable()}
+function setSpots(lk,spots){savedSpots[lk]=spots;storeSave("sksl-spots",JSON.stringify(savedSpots));durableSoon()}
 function getShownSpots(lk){return shownSpotIds[lk]||[]}
-function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("sksl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}persistDurable()}
+function setShownSpots(lk,ids){shownSpotIds[lk]=ids;storeSave("sksl-spots-shown",JSON.stringify(shownSpotIds));durableSoon()}
 /* Icon library for spots: what Navionics calls symbols. Each is a compact
    SVG path drawn in the chosen colour, so a "blue fish" and a "red fish"
    are the same shape in different category colours. */
@@ -1206,7 +1264,6 @@ function spotLongPress(e){
  showSpotCreate(e.latlng.lat,e.latlng.lng);
 }
 function mapClickForSpot(e){if(!spotCreationMode||!currentLakeForSpots)return;setSpotCreation(false);showSpotCreate(e.latlng.lat,e.latlng.lng)}
-function escHtml(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 let spotPanelEl=null,tempSpotMarker=null,tempSpotMap=null;
 function defaultSpotName(){const d=new Date();return d.toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{month:"short",day:"numeric"})+" \u00b7 "+d.toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"})}
 function clearTempSpot(){if(tempSpotMarker&&tempSpotMap){try{tempSpotMap.removeLayer(tempSpotMarker)}catch(e){}}tempSpotMarker=null;tempSpotMap=null}
@@ -1331,17 +1388,36 @@ function applyFix(lat,lon){
    detailMap.setView([lat,lon],detailMap.getZoom(),{animate:true,duration:0.3});
  }
 }
+/* In the app the position comes from iOS over the trackLocation bridge: the
+   web Geolocation API is not promised to a page on a custom scheme, and when
+   it failed the button said Track was on with no dot and no word why. */
+function trackError(denied){
+ if(!userTracking)return;
+ if(denied){stopTracking();toast(t("trackDenied"));return}
+ if(!lastFix&&!trackWarned){trackWarned=true;toast(t("trackWaiting"))}
+}
+let trackWarned=false;
 function startTracking(){
- userTracking=true;paintTrackButtons();
- if(!navigator.geolocation){userTracking=false;paintTrackButtons();return}
+ const native=nativeBridge("trackLocation");
+ if(!native&&!navigator.geolocation){toast(t("noLocDevice"));return}
+ userTracking=true;trackWarned=false;paintTrackButtons();
+ if(native){
+  window.__nativeTrackFix=r=>{
+   if(!userTracking||!r)return;
+   if(r.ok)applyFix(r.lat,r.lon);else trackError(r.reason==="denied");
+  };
+  native.postMessage({on:true});
+  return;
+ }
  locationWatchId=navigator.geolocation.watchPosition(
   pos=>applyFix(pos.coords.latitude,pos.coords.longitude),
-  err=>{console.warn("Location error:",err.message)},
+  err=>trackError(err.code===1),
   {enableHighAccuracy:true,maximumAge:0,timeout:10000}
  );
 }
 function stopTracking(){
  userTracking=false;paintTrackButtons();
+ const native=nativeBridge("trackLocation");if(native)native.postMessage({on:false});
  if(locationWatchId!==null){navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null}
  lastFix=null;
  clearDot("main",map);clearDot("detail",detailMap);
@@ -1661,9 +1737,28 @@ function restoreLocation(){
  }catch(e){return false}
 }
 
+/* One position from iOS. Several parts of the app can be waiting at once, so
+   they queue and share the answer. quiet: never raises the permission prompt;
+   iOS answers "quiet" when permission has not been given, which only concerns
+   those who asked quietly. */
+let locWaiters=[];
+function nativeLocate(cb,quiet){
+ locWaiters.push({cb,quiet:!!quiet});
+ window.__nativeLocationResult=r=>{
+  const only=!!(r&&r.reason==="quiet"),now=locWaiters.filter(w=>!only||w.quiet);
+  locWaiters=locWaiters.filter(w=>only&&!w.quiet);
+  now.forEach(w=>w.cb(r||{ok:false}));
+ };
+ nativeBridge("requestLocation").postMessage({quiet:!!quiet});
+}
+
 /* If the browser already holds the permission, refresh silently. No prompt is
    raised here — a cold launch should never interrogate the user. */
 function refreshLocationQuietly(){
+ if(nativeBridge("requestLocation")){
+  nativeLocate(r=>{if(r.ok){userLoc=[r.lat,r.lon];rememberLocation(r.lat,r.lon);apply()}},true);
+  return;
+ }
  if(!navigator.geolocation)return;
  const go=()=>navigator.geolocation.getCurrentPosition(
    p=>{userLoc=[p.coords.latitude,p.coords.longitude];rememberLocation(userLoc[0],userLoc[1]);apply()},
@@ -1982,29 +2077,6 @@ async function loadFMZ(show=true){
  // correct". That was wrong and it is what let Ontario limits through --
  // Manitoba ZONE 14/15 collided with Ontario FMZ 14/15. The pill is gone.
  return;
- if(fmzLoaded){if(show)renderFMZ();return}
- $("fmzStatus").textContent=t("loadingZones");
- try{
-  const p=new URLSearchParams({
-   where:"1=1",outFields:"FISHERIES_MANAGEMENT_ZONE_ID,LOCATION_DESCR",
-   returnGeometry:"true",outSR:"4326",f:"geojson",resultRecordCount:"2000",
-   // Zone outlines follow every bay and island of the Great Lakes. At full
-   // detail this is tens of megabytes and simply never arrived, which is why
-   // no lake was showing a zone. ~200 m is far finer than needed to decide
-   // which zone a lake sits in.
-   maxAllowableOffset:"0.002",geometryPrecision:"4"
-  });
-  const j=await fetch(FMZ_API+"?"+p).then(r=>r.json());
-  if(j.error)throw Error(j.error.message);
-  fmzFeatures=j.features||[];fmzLoaded=true;assignFMZ();apply();
-  $("fmzStatus").textContent="";
-  if(show)renderFMZ();
- }catch(e){
-  $("fmzStatus").textContent=t("zonesRetry");
-  $("showFMZ").checked=false;
-  if(!loadFMZ._retried){loadFMZ._retried=true;setTimeout(()=>loadFMZ(show),4000)}
-  else $("fmzStatus").textContent=t("zonesUnavailable");
- }
 }
 function renderFMZ(){
  fmzLayer.clearLayers();
@@ -2033,26 +2105,6 @@ async function loadObservedSpecies(){
  // already has offline — the exact trap that got the live access layer
  // pulled in v3o.
  return;
- try{
-  const [surveys,caught]=await Promise.all([
-   queryAll(SURVEY_API,"SURVEY_SUMMARY_RECORD_ID,WATERBODY_IDENT,WATERBODY_NAME"),
-   queryAll(CAUGHT_API,"SURVEY_SUMMARY_RECORD_ID,SPECIES_CAUGHT,NUMBER_FISH_CAUGHT")
-  ]);
-  const surveyByRecord=new Map(surveys.map(s=>[String(s.SURVEY_SUMMARY_RECORD_ID),s]));
-  const byWaterbody=new Map();
-  caught.forEach(c=>{
-   const s=surveyByRecord.get(String(c.SURVEY_SUMMARY_RECORD_ID)); if(!s||!s.WATERBODY_IDENT||!c.SPECIES_CAUGHT)return;
-   const id=String(s.WATERBODY_IDENT).trim();
-   if(!byWaterbody.has(id))byWaterbody.set(id,new Map());
-   const m=byWaterbody.get(id),sp=String(c.SPECIES_CAUGHT).trim();
-   m.set(sp,(m.get(sp)||0)+(Number(c.NUMBER_FISH_CAUGHT)||0));
-  });
-  lakes.forEach(l=>{
-   const m=byWaterbody.get(String(l.waterbodyId||"").trim());
-   l.observedSpecies=m?[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([species,caught])=>({species,caught})):[];
-  });
-  speciesLoaded=true;apply();
- }catch(e){console.warn("Fish ON-Line species observations unavailable",e)}
 }
 function normName(s){return String(s||"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/\b(lake|lac|river|rivière|reservoir|réservoir)\b/g," ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ")}
 /* Fish consumption advisories: 11 MB, and the single most expensive thing the
@@ -2248,7 +2300,7 @@ async function load(){
   $("results").innerHTML=`<div class="error"><b>${t("dbLoadErrTitle")}</b><br>${t("dbLoadErrBody")}</div>`;
   $("count").textContent="Unavailable";
   ["statLakes","statRecords","statSpecies","statLatest"].forEach(id=>{const el=$(id);if(el)el.textContent="—"});
-  toast("Saskatchewan lake database didn’t load. Reload the app.");
+  toast(t("dbLoadToast"));
   hideSplash();   // the failure screen is the thing to show, not the artwork
  }
 }
@@ -2475,7 +2527,7 @@ function paintParkStars(){
 function toggleFavPark(id){
  if(!id)return;
  favoriteParks.has(id)?favoriteParks.delete(id):favoriteParks.add(id);
- try{localStorage.setItem("sksl-fav-parks",JSON.stringify([...favoriteParks]))}catch(e){}
+ storeSave("sksl-fav-parks",JSON.stringify([...favoriteParks]));
  durableSoon();
  paintParkStars();
  if(currentView==="favorites")renderFavParks();
@@ -2998,7 +3050,6 @@ function nearbyStaysCard(l){
    normal case still costs no network at all. Failure is silent: offline is the
    expected state for this app, not an error.
 --------------------------------------------------------------------------- */
-const ARA_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/2/query";
 const liveTried=new Set();
 let liveBusy=false;
 
@@ -3314,37 +3365,7 @@ async function searchProvince(q){
  // MANITOBA: disabled. ARA_API is Ontario's Aquatic Resource Area. This
  // tops up a thin search with live results, which on a Manitoba search
  // means injecting lakes from the wrong province.
- return;
- const term=q.trim();
- if(term.length<3||liveBusy||liveTried.has(term.toLowerCase()))return false;
- liveBusy=true;liveTried.add(term.toLowerCase());
- const status=$("count");
- const previous=status?status.textContent:"";
- if(status)status.textContent=t("searchingAllLakes");
- try{
-  const p=new URLSearchParams({
-   where:`WATERBODY_TYPE = 'Lake or Pond' AND UPPER(OFFICIAL_WATERBODY_NAME) LIKE UPPER('%${escSql(term)}%')`,
-   outFields:"OFFICIAL_WATERBODY_NAME,WATERBODY_LID,FISH_SPECIES_SUMMARY,SURFACE_AREA,MAXIMUM_DEPTH,MEAN_DEPTH,SECCHI_DEPTH,THERMAL_REGIME,FISHERIES_MANAGEMENT_ZONE_ID",
-   returnGeometry:"true",
-   // The shoreline detail is irrelevant — we only need somewhere to put a
-   // marker — and generalising keeps this a small request on a slow connection.
-   maxAllowableOffset:"0.02",
-   geometryPrecision:"4",
-   outSR:"4326",
-   f:"json",
-   resultRecordCount:"60"
-  });
-  const j=await fetch(ARA_API+"?"+p).then(r=>r.json());
-  if(j.error)throw Error(j.error.message);
-  const added=mergeLiveResults(j.features||[]);
-
-  if(added){buildFilters(true);apply();}
-  else if(status)status.textContent=previous;
-  return added>0;
- }catch(e){
-  if(status)status.textContent=previous;
-  return false;
- }finally{liveBusy=false}
+ return false;
 }
 
 function mergeLiveResults(features){
@@ -3424,33 +3445,6 @@ async function araNearby(lat,lon,km,species){
  // MANITOBA: disabled, same reason as searchProvince. Returns 0 because
  // the caller adds this to a count of newly found lakes.
  return 0;
- const tag=`${species||"*"}|${km}|${lat.toFixed(2)},${lon.toFixed(2)}`;
- if(araAreaTried.has(tag))return 0;
- araAreaTried.add(tag);
-
- // A degree of latitude is ~111.32 km everywhere; longitude shrinks with the
- // cosine of latitude, which matters a lot this far north.
- const dLat=km/111.32, dLon=km/(111.32*Math.cos(lat*Math.PI/180));
- const env={xmin:lon-dLon,ymin:lat-dLat,xmax:lon+dLon,ymax:lat+dLat,
-            spatialReference:{wkid:4326}};
-
- let where="WATERBODY_TYPE = 'Lake or Pond' AND FISH_SPECIES_SUMMARY IS NOT NULL";
- if(species)where+=` AND UPPER(FISH_SPECIES_SUMMARY) LIKE UPPER('%${escSql(species)}%')`;
-
- const p=new URLSearchParams({
-  where,
-  geometry:JSON.stringify(env),
-  geometryType:"esriGeometryEnvelope",
-  spatialRel:"esriSpatialRelIntersects",
-  inSR:"4326",outSR:"4326",
-  outFields:"OFFICIAL_WATERBODY_NAME,WATERBODY_LID,FISH_SPECIES_SUMMARY,SURFACE_AREA,MAXIMUM_DEPTH,MEAN_DEPTH,SECCHI_DEPTH,THERMAL_REGIME,FISHERIES_MANAGEMENT_ZONE_ID",
-  returnGeometry:"true",maxAllowableOffset:"0.02",geometryPrecision:"4",
-  f:"json",resultRecordCount:"400"
- });
- const j=await fetch(ARA_API+"?"+p).then(r=>r.json());
- if(j.error)throw Error(j.error.message);
- const n=mergeLiveResults(j.features||[]);
- return n;
 }
 
 
@@ -3831,7 +3825,7 @@ function emptyMessage(){
  }
  return t("emptyNoMatch");
 }
-function toggleFav(key){favoriteKeys.has(key)?favoriteKeys.delete(key):favoriteKeys.add(key);localStorage.setItem("sksl-favorites",JSON.stringify([...favoriteKeys]));persistDurable();apply()}
+function toggleFav(key){favoriteKeys.has(key)?favoriteKeys.delete(key):favoriteKeys.add(key);storeSave("sksl-favorites",JSON.stringify([...favoriteKeys]));persistDurable();apply()}
 
 /* MANITOBA: there is no per-zone regulations URL. Manitoba publishes one
    Anglers' Guide PDF for the whole province. Every regulation link in this app
@@ -3861,7 +3855,9 @@ async function weatherAlertsForLake(l){
   const r=await fetch(url,ctl?{signal:ctl.signal}:undefined);
   if(!r.ok)throw new Error("alerts HTTP "+r.status);
   const j=await r.json();
-  const feats=Array.isArray(j&&j.features)?j.features:[];
+  /* an answer without a list is a failed check, not a clear sky */
+  if(!Array.isArray(j&&j.features))throw new Error("alerts: no list");
+  const feats=j.features;
   /* The collection carries ended and cancelled bulletins too. */
   return feats.filter(f=>{
    const st=String(((f||{}).properties||{}).status||"").toLowerCase();
@@ -4130,10 +4126,11 @@ function detail(l){
  /* Re-renders of the same sheet (favouriting, weather landing) must not
     inflate the count, so only a genuine change of lake is an "open". */
  if(l.key!==detailLakeKey)noteLakeSheetOpened();
- recentLakes=[l.key,...recentLakes.filter(k=>k!==l.key)].slice(0,10);localStorage.setItem("sksl-recent",JSON.stringify(recentLakes));persistDurable();
+ recentLakes=[l.key,...recentLakes.filter(k=>k!==l.key)].slice(0,10);storeSave("sksl-recent",JSON.stringify(recentLakes));persistDurable();
  const fav=favoriteKeys.has(l.key),history=l.records.map(r=>`<div class="historyrow"><div><b>${esc(r.Stocking_Year||"—")}</b><span>${esc(r.Species?speciesLabel(r.Species):t("speciesUnavailable"))}</span></div><div class="historyright"><b>${Number(r.Number_of_Fish_Stocked)>0?num(r.Number_of_Fish_Stocked):"—"}</b><span>${esc(r.Developmental_Stage?stageLabel(r.Developmental_Stage):"")}</span></div></div>`).join("");
  $("detail").innerHTML=`<div class="detailhead"><div><h2>${esc(l.name)}</h2><div class="species">${esc(displaySpecies(l).slice(0,6).map(speciesLabel).join(" • "))}${displaySpecies(l).length>6?` <span class="more">+${displaySpecies(l).length-6}</span>`:""}</div></div><button class="bigstar ${fav?"saved":""}" id="detailFav">${fav?"★":"☆"}</button></div>
  ${whereLine(l)}
+ ${todayCard(l)}
  <div class="detailMapBlock"><div class="detailMapHead"><div class="baseSwitch detailBaseSwitch" role="group" aria-label="Basemap"><button type="button" data-dbase="map">${t("baseMap")}</button><button type="button" data-dbase="topo">${t("baseTopo")}</button></div></div>
  <div class="detailMapWrap"><div id="detailMap" role="img" aria-label="${t('lakeMapLabel')}"></div><button type="button" class="mapExpand detailMapExpand" aria-label="${t("expandMap")}">${EXPAND_ICON}</button></div></div>
  <div class="detailgrid">${l.stocked?`<div><small>${t("latestStocking")}</small><b>${esc(l.latestYear||"—")}</b></div><div><small>${t("stockingRecordsLbl")}</small><b>${l.records.length}</b></div>`:`<div><small>${t("stockingLbl")}</small><b>${t("notStocked")}</b></div>`}${userLoc?`<div><small>${t("distanceFromYou")}</small><b>${esc(distanceLabel(l))}</b></div>`:""}${l.district?`<div><small>${t("fishingDivision")}</small><b>${esc(l.district)}</b></div>`:""}
@@ -4145,7 +4142,6 @@ ${presentBlock(l)}
  <button class="shareLakeBtn" id="shareLakeBtn" type="button">${t("shareLake")}</button>
  ${(parksLoaded||nearbyLoaded)?`<button class="shareLakeBtn" id="lakeCampBtn" type="button">${t("campNearLakeBtn")}</button>`:""}
  <div id="lake-rules" class="tabAnchor"></div>${fullRegCard(l,l.species[0]||"Fish")}
- ${fishingConditionsCard(l)}
  <div id="lake-eating" class="tabAnchor"></div><div class="infoCard"><h3>\u{1F37D}\uFE0F ${t("eatingGuide")}</h3>${advisoryPanel(l)}</div>
  <div id="lake-species" class="tabAnchor"></div>
  <div id="lake-depth" class="tabAnchor"></div><div class="infoCard"><h3>🌊 ${t("lakeDepth")}</h3><p>${depthFt(l.depthMean)?t("depthKnown").replace("{mean}",esc(depthFt(l.depthMean))):t("depthUnknown")}</p><p class="helpNote">${t("depthNotForNav")}</p></div>
@@ -4169,14 +4165,14 @@ ${presentBlock(l)}
  const sh=$("shareLakeBtn");if(sh)sh.onclick=()=>shareLake(l);
  /* The parks and campground cards sit a long scroll down the sheet. */
  const lcb=$("lakeCampBtn");if(lcb)lcb.onclick=()=>{const a=$("lake-camping");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})};
- wireAdvisory(l);wireWeather(l);
+ wireAdvisory(l);wireToday(l);
  document.querySelectorAll("[data-laketab]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-laketab]").forEach(x=>x.classList.remove("active"));b.classList.add("active");
   const id=b.dataset.laketab, target=id==="trips"?st:$("lake-"+id);
   if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
  });
 }
-function saveTrips(){localStorage.setItem("sksl-trips",JSON.stringify(trips));persistDurable()}
+function saveTrips(){storeSave("sksl-trips",JSON.stringify(trips));persistDurable()}
 
 /* Units. Measurements are stored canonically in centimetres and kilograms and
    converted only for display, so switching the setting reinterprets nothing —
@@ -4206,6 +4202,8 @@ function migrateTrips(){
   if(!Array.isArray(tr.checklist)){tr.checklist=defaultChecklist();touched=true}
  });
  if(touched)saveTrips();
+ /* the tidy-up above is not an edit by the person */
+ if(!durableReady)bootStore["sksl-trips"]=storedRaw("sksl-trips");
 }
 
 /* Default gear list. Items are stored by key, not by label, so the list still
@@ -4417,7 +4415,7 @@ function openTrip(id){
  const tab=tripTab;
 
  const head=`<h2>🎣 ${esc(trip.lakeName)}</h2>
- <div class="tripmeta">${new Date(trip.started).toLocaleString(appLang==="fr"?"fr-CA":"en-CA")}${trip.fmz?` • ${t("fmz")} ${trip.fmz}`:""} • ${active?t("activeTrip"):t("completedTrip")}</div>
+ <div class="tripmeta">${new Date(trip.started).toLocaleString(appLang==="fr"?"fr-CA":"en-CA")} • ${active?t("activeTrip"):t("completedTrip")}</div>
  ${l?`<div class="lakeSnapshot"><b>${t("lakeSnapshot")}</b>
    ${l.stocked&&(l.species||[]).length
      ?`<span>${t("stockedWith")}: ${esc(l.species.join(", "))}</span>
@@ -4557,8 +4555,15 @@ function addCatch(id){
  };
  const gps=$("catchLocation");
  if(gps)try{localStorage.setItem("sksl-catch-gps",gps.checked?"1":"0")}catch(_){}
- if(gps&&gps.checked&&navigator.geolocation)
-  navigator.geolocation.getCurrentPosition(p=>finish({lat:p.coords.latitude,lon:p.coords.longitude}),()=>finish(null),{timeout:8000});
+ const native=nativeBridge("requestLocation");
+ if(gps&&gps.checked&&native){
+  /* eight seconds, then the catch is saved without it: never lose the fish */
+  let done=false;
+  const once=loc=>{if(done)return;done=true;clearTimeout(timer);finish(loc);if(!loc)toast(t("catchNoLoc"))};
+  const timer=setTimeout(()=>once(null),8000);
+  nativeLocate(r=>once(r.ok?{lat:r.lat,lon:r.lon}:null));
+ }else if(gps&&gps.checked&&navigator.geolocation)
+  navigator.geolocation.getCurrentPosition(p=>finish({lat:p.coords.latitude,lon:p.coords.longitude}),()=>{finish(null);toast(t("catchNoLoc"))},{timeout:8000});
  else finish(null);
 }
 
@@ -4615,7 +4620,7 @@ function renderTrips(){
    <div class="species">${tr.ended?t("completedTrip"):t("activeTrip")}</div></div>
    <span class="pill">${tr.catches.length} ${tr.catches.length===1?t("catchOne"):t("catchMany")}</span></div>
    <div class="meta"><span>🎣 ${new Date(tr.started).toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA")}</span>
-   ${tr.fmz?`<span>🗺️ ${t("fmz")} ${tr.fmz}</span>`:""}
+   
    ${total&&!tr.ended?`<span>✅ ${done}/${total}</span>`:""}</div>
    ${confirmTripId===tr.id
     ?`<div class="confirmRow"><span class="confirmAsk">${t("deleteTripAsk")}</span>
@@ -4644,16 +4649,14 @@ function renderTrips(){
 
 function locate(after){
  const nativeLoc=nativeBridge("requestLocation");
- if(!nativeLoc&&!navigator.geolocation)return toast("This device cannot share a location. Use the search box to find a lake by name.");
+ if(!nativeLoc&&!navigator.geolocation)return toast(t("noLocDevice"));
  $("count").textContent=t("findingLocation");
 
  if(nativeLoc){
-  window.__nativeLocationResult=r=>{
-   window.__nativeLocationResult=null;
-   if(r&&r.ok){rememberLocation(r.lat,r.lon);return onLocated({coords:{latitude:r.lat,longitude:r.lon}})}
-   onLocateFailed(r&&r.reason==="denied");
-  };
-  nativeLoc.postMessage({});
+  nativeLocate(r=>{
+   if(r.ok)return onLocated({coords:{latitude:r.lat,longitude:r.lon}});
+   onLocateFailed(r.reason==="denied");
+  });
   return;
  }
 
@@ -4663,7 +4666,7 @@ function locate(after){
   userLoc=[p.coords.latitude,p.coords.longitude];rememberLocation(userLoc[0],userLoc[1]);
   if(mapAvailable){
    if(userMarker)map.removeLayer(userMarker);
-   userMarker=L.marker(userLoc).addTo(map).bindPopup("Your location");
+   userMarker=L.marker(userLoc).addTo(map).bindPopup(t("yourLocation"));
    map.setView(userLoc,8);
   }
   if(after)after();else apply();
@@ -4683,30 +4686,289 @@ function lakeQuantityFor(l,sp,yr){
 function windDirection(deg){
  const dirs=["N","NE","E","SE","S","SW","W","NW"];return dirs[Math.round((Number(deg)||0)/45)%8];
 }
-function fishingConditionsCard(l){
- return `<div id="lake-weather" class="tabAnchor"></div><div class="infoCard weatherCard"><h3>🌤️ ${t("weatherTitle")}</h3>
- <p>Check current Environment Canada conditions and active weather alerts before heading out. Wind and storms can make lake conditions unsafe even when the fishing looks good.</p>
- <div id="weatherAlertBox"><span class="weatherLoading">Checking Environment Canada alerts…</span></div>
- ${(()=>{const sun=sunTimes(l.lat,l.lon,new Date()),mp=moonPhase(new Date()),
-   hhmm=d=>d?d.toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"}):"\u2014";
-   return `<div class="reportCond sunMoon">
-   <div><small>${t("sunrise")}</small><b>${sun?hhmm(sun.rise):"\u2014"}</b></div>
-   <div><small>${t("sunset")}</small><b>${sun?hhmm(sun.set):"\u2014"}</b></div>
-   <div><small>${t("moon")}</small><b>${mp.icon}<span class="moonName">${t(mp.key)}</span></b></div></div>`})()}
- <div class="weatherActions"><a target="_blank" rel="noopener" href="${ECCC_WEATHER_HOME}">Environment Canada Weather</a><button id="refreshAlerts">${t("refreshAlerts")}</button></div>
- <p class="microcopy">Saskatchewan Stocked Lakes does not claim to predict whether fish will bite. Weather is trip-planning information only.</p></div>`;
+/* ---- Hourly and daily weather (v8i) ------------------------------------
+   Environment Canada's town forecasts, from the same service as the alerts.
+   They are made for towns, not lakes, so the card always names the town and
+   how far off it is. Three rules:
+   - A town whose forecast has stopped updating is skipped for the next
+     nearest. On 30 Dec 2026 "Greater Sudbury" was still serving 9 December
+     (its twin "Sudbury" was current); showing that as today's weather would
+     be worse than showing nothing.
+   - Only what Environment Canada states is shown. No pressure forecast is
+     published, and days further out often carry no wind and no rain chance.
+   - The last forecast for a lake is kept on the phone for when there is no
+     signal, always with the time it was saved.
+   WX_TOWNS: id, latitude, longitude of every forecast town in or near
+   Saskatchewan, so one small request (about 4 KB) is enough. */
+const ECCC_TOWN_API="https://api.weather.gc.ca/collections/citypageweather-realtime/items/";
+const ECCC_LICENCE_URL={en:"https://eccc-msc.github.io/open-data/licence/readme_en/",fr:"https://eccc-msc.github.io/open-data/licence/readme_fr/"};
+const WX_TOWNS="ab-15,53.28,-110.03;ab-18,53.02,-112.84;ab-19,49.16,-112.08;ab-20,56.70,-111.36;ab-23,54.47,-110.19;ab-26,53.50,-112.05;ab-27,50.07,-112.11;ab-28,58.71,-111.16;ab-30,49.69,-112.84;ab-32,54.77,-111.98;ab-33,57.04,-111.62;ab-35,49.12,-110.47;ab-43,49.87,-111.38;ab-47,50.22,-111.16;ab-5,52.32,-112.70;ab-51,50.04,-110.68;ab-55,52.84,-110.85;ab-58,50.57,-111.89;ab-59,52.09,-111.45;ab-62,51.46,-112.72;ab-63,53.61,-112.87;ab-67,51.68,-110.26;ab-7,49.78,-112.15;mb-10,50.25,-99.84;mb-12,54.88,-100.02;mb-15,50.77,-99.49;mb-16,49.62,-100.26;mb-20,49.85,-100.93;mb-22,56.46,-100.01;mb-28,50.44,-100.59;mb-30,53.82,-101.25;mb-31,50.66,-99.97;mb-32,51.23,-101.36;mb-35,49.87,-99.36;mb-41,56.85,-101.05;mb-43,51.75,-99.90;mb-45,49.27,-100.99;mb-46,52.11,-101.26;mb-50,53.14,-101.09;mb-52,49.85,-99.95;mb-53,57.89,-101.67;mb-57,53.18,-99.28;mb-58,51.15,-100.05;mb-60,54.77,-101.86;mb-61,49.81,-99.65;mb-66,49.05,-100.25;mb-67,55.74,-101.30;nt-17,60.01,-111.88;nu-19,61.13,-100.88;sk-1,52.67,-106.33;sk-10,49.23,-102.17;sk-11,49.65,-108.42;sk-12,52.85,-104.05;sk-13,56.49,-109.43;sk-14,50.98,-107.13;sk-15,53.92,-106.08;sk-16,49.90,-109.49;sk-17,52.86,-102.39;sk-18,51.12,-106.60;sk-19,51.77,-104.18;sk-2,52.06,-107.98;sk-20,57.36,-106.83;sk-21,51.47,-109.16;sk-22,54.13,-108.43;sk-23,51.56,-107.98;sk-24,50.40,-105.53;sk-25,53.37,-107.52;sk-26,52.37,-108.83;sk-27,53.20,-105.76;sk-28,49.25,-107.73;sk-29,49.63,-109.75;sk-3,51.63,-102.43;sk-30,58.31,-103.63;sk-31,49.67,-103.85;sk-32,50.45,-104.62;sk-33,51.21,-102.45;sk-34,52.78,-108.29;sk-35,51.37,-105.23;sk-36,59.26,-105.84;sk-37,51.49,-107.06;sk-38,55.11,-105.28;sk-39,55.86,-108.48;sk-4,49.63,-102.27;sk-40,52.13,-106.66;sk-41,50.28,-107.79;sk-42,49.11,-105.52;sk-43,50.53,-103.67;sk-44,59.57,-108.61;sk-45,49.52,-108.82;sk-46,52.86,-104.61;sk-47,53.36,-104.01;sk-48,50.38,-102.58;sk-49,51.68,-105.46;sk-5,50.77,-103.79;sk-50,56.33,-103.24;sk-51,49.63,-105.99;sk-52,50.89,-109.54;sk-53,49.13,-102.98;sk-54,49.18,-105.95;sk-55,55.17,-102.94;sk-56,53.28,-109.98;sk-6,52.20,-105.12;sk-7,51.56,-101.90;sk-8,50.93,-102.80;sk-9,50.14,-101.67".split(";").map(x=>{const p=x.split(",");return {id:p[0],lat:+p[1],lon:+p[2]}});
+const WX_STORE="sksl-weather",WX_KEEP=12,WX_FRESH=10*60000,WX_TRIES=5;
+const WX_HOUR=3600000;
+
+function wxNearest(lat,lon,n){
+ return WX_TOWNS.map(w=>({id:w.id,km:distance(lat,lon,w.lat,w.lon)})).sort((a,b)=>a.km-b.km).slice(0,n);
+}
+/* {en,fr} -> [en,fr], numbers and words alike */
+function wxPair(o){return o&&o.en!=null?[o.en,o.fr!=null?o.fr:o.en]:null}
+function wxNum(o){const v=o&&o.value?o.value.en:null;return v===null||v===undefined||v===""||!isFinite(v)?null:Number(v)}
+function wxWind(w){
+ if(!w)return null;
+ const s=wxNum(w.speed);if(s===null)return null;
+ const d=w.direction?wxPair(w.direction.value||w.direction):null,g=wxNum(w.gust);
+ return {s,d,g:g!==null&&g>s?g:null};
+}
+/* Chance of rain or snow in a written forecast: a percentage, "likely" when it
+   is forecast outright with no percentage, or null when none is mentioned. */
+function wxChance(text){
+ const s=String(text||""),nums=[...s.matchAll(/(\d+) percent/gi)].map(m=>Number(m[1]));
+ const sure=s.replace(/(\d+ percent )?(chance|risk) of [^.]*/gi,"").replace(/(blowing|drifting) snow/gi,"");
+ if(/\b(rain|showers?|snow|flurries|drizzle|thunderstorms?|thundershowers?|ice pellets|hail|squalls?)\b/i.test(sure))return "likely";
+ return nums.length?Math.max(...nums):null;
+}
+const WX_DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+/* Pairs each day with its night. Dates come from the weekday names, counted
+   from the day the forecast was issued. */
+function wxDays(periods,issued){
+ const rows=[];let last=null;
+ for(const p of periods||[]){
+  const name=String(((p.period||{}).value||{}).en||"").toLowerCase(),wd=WX_DAYS.indexOf(name.split(" ")[0]);
+  if(wd<0)continue;
+  const night=/night/.test(name);
+  const d=new Date(last||issued);d.setHours(12,0,0,0);
+  if(!last)while(d.getDay()!==wd&&issued-d<30*WX_HOUR)d.setDate(d.getDate()-1);
+  if(d.getDay()!==wd){d.setTime(last||issued);d.setHours(12,0,0,0);for(let i=0;i<7&&d.getDay()!==wd;i++)d.setDate(d.getDate()+1);}
+  last=d.getTime();
+  let row=rows.find(r=>r.at===last);
+  if(!row)rows.push(row={at:last,hi:null,lo:null,pop:null,wind:null,icon:null,text:null,nightOnly:true});
+  const temp=((p.temperatures||{}).temperature||[]).map(wxNum).find(x=>x!==null);
+  if(temp!==undefined)row[night?"lo":"hi"]=temp;
+  const c=wxChance((p.cloudPrecip||{}).en);
+  if(c==="likely"||row.pop==="likely")row.pop="likely";
+  else if(c!==null)row.pop=Math.max(row.pop||0,c);
+  if(!night||row.icon===null){
+   const ab=p.abbreviatedForecast||{};
+   row.icon=(ab.icon||{}).value??null;row.text=wxPair(ab.textSummary);
+   row.wind=((p.winds||{}).periods||[]).map(wxWind).filter(Boolean).reduce((a,b)=>!a||b.s>a.s?b:a,null);
+  }
+  if(!night)row.nightOnly=false;
+ }
+ return rows;
+}
+/* One town's reply, cut down to what the card shows. Null when the forecast
+   has stopped updating or carries no usable hours. */
+function wxParse(f,now){
+ const p=(f&&f.properties)||{},g=p.forecastGroup||{};
+ const issued=Date.parse((g.timestamp||{}).en||"");
+ const hours=((p.hourlyForecastGroup||{}).hourlyForecasts||[]).map(h=>({
+  at:Date.parse(h.timestamp),temp:wxNum(h.temperature),pop:wxNum(h.lop),wind:wxWind(h.wind),
+  icon:(h.iconCode||{}).value??null,text:wxPair(h.condition)
+ })).filter(h=>isFinite(h.at)&&h.temp!==null&&h.at>now-WX_HOUR).sort((a,b)=>a.at-b.at);
+ if(!isFinite(issued)||now-issued>24*WX_HOUR||hours.length<12)return null;
+ const c=p.currentConditions||{},seen=Date.parse((c.timestamp||{}).en||"");
+ let cur=null;
+ if(isFinite(seen)&&now-seen<3*WX_HOUR&&wxNum(c.temperature)!==null){
+  const temp=wxNum(c.temperature),wc=wxNum(c.windChill),hx=wxNum(c.humidex);
+  const pr=wxNum(c.pressure);
+  cur={at:seen,temp,feels:wc!==null&&temp<=5&&wc<temp?wc:hx!==null&&temp>=20&&hx>temp?hx:null,
+   wind:wxWind(c.wind),press:pr,trend:pr!==null?((c.pressure.tendency||{}).en||null):null,
+   icon:(c.iconCode||{}).value??null,text:wxPair(c.condition)};
+ }
+ return {town:wxPair(p.name)||["",""],issued,cur,hours,days:wxDays(g.forecasts,issued)};
+}
+
+function wxAll(){try{const j=JSON.parse(localStorage.getItem(WX_STORE)||"{}");return j&&typeof j==="object"&&!Array.isArray(j)?j:{}}catch(_){return {}}}
+function wxSaved(l){const w=wxAll()[l.key];return w&&Array.isArray(w.hours)&&Array.isArray(w.days)&&Array.isArray(w.town)?w:null}
+function wxSave(l,w){
+ try{
+  const all=wxAll();all[l.key]=w;
+  const keep=Object.keys(all).sort((a,b)=>all[b].got-all[a].got).slice(0,WX_KEEP);
+  localStorage.setItem(WX_STORE,JSON.stringify(Object.fromEntries(keep.map(k=>[k,all[k]]))));
+ }catch(_){/* storage full: the forecast still shows, it just is not kept */}
+}
+async function weatherForLake(l){
+ if(!l||l.lat==null||l.lon==null||!isFinite(l.lat)||!isFinite(l.lon))throw new Error("no coordinates");
+ for(const w of wxNearest(l.lat,l.lon,WX_TRIES)){
+  const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;
+  try{
+   /* a failed connection leaves the loop: another town would fail as well */
+   const r=await fetch(ECCC_TOWN_API+w.id+"?f=json",ctl?{signal:ctl.signal}:undefined);
+   if(!r.ok){if(r.status===404)continue;throw new Error("weather HTTP "+r.status)}
+   const got=Date.now(),x=wxParse(await r.json(),got);
+   if(!x)continue;
+   x.km=Math.round(w.km);x.got=got;
+   wxSave(l,x);
+   return x;
+  } finally { if(timer)clearTimeout(timer); }
+ }
+ throw new Error("no current forecast nearby");
+}
+
+const WX_ICONS={0:"☀️",1:"🌤️",2:"⛅",3:"🌥️",4:"🌥️",5:"🌤️",6:"🌦️",7:"🌨️",8:"🌨️",9:"⛈️",10:"☁️",11:"🌧️",12:"🌧️",13:"🌧️",14:"🌧️",15:"🌨️",16:"🌨️",17:"🌨️",18:"🌨️",19:"⛈️",23:"🌫️",24:"🌫️",25:"🌨️",26:"❄️",27:"🌨️",28:"🌧️",30:"🌙",31:"🌙",32:"☁️",33:"☁️",34:"☁️",35:"☁️",36:"🌧️",37:"🌨️",38:"🌨️",39:"⛈️",40:"🌨️",41:"🌪️",42:"🌪️",43:"💨",44:"🌫️",45:"🌫️",46:"⛈️",47:"⛈️",48:"🌪️"};
+const WX_FROM={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};
+function wxLang(p){return p?p[appLang==="fr"?1:0]:""}
+function wxTemp(n){const r=Math.round(n)||0;return (r<0?"\u2212":"")+Math.abs(r)+"\u00b0"}
+function wxPct(n){return n+(appLang==="fr"?"\u00a0%":"%")}
+function wxPop(p){return p==="likely"?t("wxLikely"):p?wxPct(p):""}
+function wxClock(ms){return new Date(ms).toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"})}
+function wxHour(ms){const h=new Date(ms).getHours();return appLang==="fr"?h+"\u00a0h":(h%12||12)+(h<12?" am":" pm")}
+function wxWhen(ms){
+ const d=new Date(ms),today=new Date().toDateString()===d.toDateString();
+ return today?t("wxTodayAt").replace("{t}",wxClock(ms))
+  :d.toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{weekday:"long",month:"long",day:"numeric"})+", "+wxClock(ms);
+}
+function wxArrow(w){
+ const a=w.d&&w.s>0?WX_FROM[w.d[0]]:undefined;
+ return a===undefined?"":`<i class="wxArrow" style="transform:rotate(${(a+180)%360}deg)" aria-hidden="true">\u2191</i> `;
+}
+function wxWindText(w){return !w?"\u2014":w.s<=0?t("wxCalm"):((w.d&&w.d[0]!=="VR"?wxLang(w.d)+" ":"")+w.s)}
+
+/* status: "live", "checking" (saved copy while a new one is fetched) or
+   "saved" (no answer from Environment Canada). Returns the three pieces the
+   Today card shows in different places, or null when all of it is past. */
+function weatherParts(w,status){
+ const now=Date.now(),live=status==="live";
+ const hours=w.hours.filter(h=>h.at>now-WX_HOUR);
+ const midnight=new Date(now);midnight.setHours(0,0,0,0);
+ const days=w.days.filter(d=>d.at>=+midnight||(d.nightOnly&&now<d.at+18*WX_HOUR));
+ if(!hours.length&&!days.length)return null;
+ const from=`${t("wxFrom").replace("{town}",`<b>${esc(wxLang(w.town))}</b>`).replace("{km}",w.km)}${w.km>50?" "+t("wxFar"):""}`;
+ let now_="",tiles="";
+ if(live&&hours.length){
+  const c=w.cur,h=hours[0],icon=c&&c.icon!==null?c.icon:h.icon,wind=c&&c.wind?c.wind:h.wind;
+  const trend=c&&c.trend?{rising:["\u2191","wxRising"],falling:["\u2193","wxFalling"],steady:["","wxSteady"]}[c.trend]:null;
+  const windTxt=wind?(wind.s>0?t("wxWind")+" "+wxWindText(wind)+" km/h":t("tdCalm")):"";
+  now_=`<div class="wxNow"><span class="wxIcon" aria-hidden="true">${WX_ICONS[icon]||""}</span><b>${wxTemp(c?c.temp:h.temp)}</b>
+   <div>${esc(wxLang(c&&c.text?c.text:h.text))}${c?(c.feels!==null?`<small>${t("wxFeels").replace("{n}",wxTemp(c.feels))}</small>`:""):`<small>${t("wxForecastFor").replace("{t}",wxHour(h.at))}</small>`}${windTxt?`<small>${esc(windTxt)}</small>`:""}${h.pop===null?"":`<small>${t("tdChance").replace("{n}",wxPct(h.pop))}</small>`}</div></div>`;
+  tiles=`<div class="reportCond">
+   <div><small>${t("wxWind")}</small><b>${esc(wxWindText(wind))}${wind&&wind.s>0?" km/h":""}</b>${wind&&wind.g?`<i>${t("wxGusts").replace("{n}",wind.g)}</i>`:""}</div>
+   <div><small>${t("wxPrecip")}</small><b>${h.pop===null?"\u2014":wxPct(h.pop)}</b><i>${t("wxChanceAt").replace("{t}",wxHour(h.at))}</i></div>
+   <div><small>${t("wxPressure")}</small><b>${c&&c.press!==null?c.press.toLocaleString(appLang==="fr"?"fr-CA":"en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+" kPa":"\u2014"}</b><i>${c&&c.press!==null?(trend?(trend[0]+" "+t(trend[1])).trim():""):t("wxNotMeasured")}</i></div>
+  </div>`;
+ }else{
+  now_=`<div class="wxSaved">${t(status==="checking"?"wxChecking":"wxNoSignal").replace("{when}",wxWhen(w.got))}</div>`;
+ }
+ const strip=!hours.length?"":`<h4 class="wxHead">${t(live?"wxNext24":"wxHours")}</h4>
+  <div class="wxHours" tabindex="0" role="list" aria-label="${t(live?"wxNext24":"wxHours")}">${hours.map(h=>`<div role="listitem"><small>${wxHour(h.at)}</small><span class="wxIcon" role="img" aria-label="${esc(wxLang(h.text))}">${WX_ICONS[h.icon]||""}</span><b>${wxTemp(h.temp)}</b><span class="wxPop">${h.pop===null?"":wxPct(h.pop)}</span><span title="${esc(wxWindText(h.wind))}">${h.wind?wxArrow(h.wind)+h.wind.s:"\u2014"}</span></div>`).join("")}</div>
+  <p class="wxKey">${t("wxHoursKey")}</p>`;
+ const loc=appLang==="fr"?"fr-CA":"en-CA";
+ const table=!days.length?"":`<h4 class="wxHead">${t("wxNextDays")}</h4>
+  <div>${days.map(d=>{
+   const today=d.at>=+midnight&&d.at<+midnight+24*WX_HOUR;
+   const name=d.nightOnly&&(today||d.at<+midnight)?t("wxTonight"):today?t("wxToday"):new Date(d.at).toLocaleDateString(loc,{weekday:"short"});
+   return `<div class="wxDay"><b>${esc(name)}</b><span class="wxIcon" role="img" aria-label="${esc(wxLang(d.text))}">${WX_ICONS[d.icon]||""}</span><span>${d.hi!==null?`<b>${wxTemp(d.hi)}</b> `:""}${d.lo!==null?`<span class="wxLow">${wxTemp(d.lo)}</span>`:""}</span><span class="wxPop">${wxPop(d.pop)}</span><span class="wxDayWind">${d.wind?esc(wxWindText(d.wind)):""}</span></div>`}).join("")}</div>
+  <p class="wxKey">${t("wxDaysKey")}</p>`;
+ return {now:now_,more:tiles+strip+table,from:from+(live?" "+t("wxUpdated").replace("{t}",wxClock(w.got)):"")};
+}
+
+/* ---- The Today card (v8j) ----------------------------------------------
+   Weather now, sun, moon and the day's solunar rating at the top of the lake
+   page; the long parts open on a tap. A weather alert is never folded away.
+   The sheet is redrawn when a star is tapped or the advisory file lands, so
+   what is open is remembered until another lake is opened. */
+const todayOpen=new Set();
+let todayLake=null;
+function todayFold(id,icon,title,hint,body){
+ const on=todayOpen.has(id);
+ return `<section class="tdFold"><button type="button" data-tdfold="${id}" aria-expanded="${on}" aria-controls="td-${id}"><span aria-hidden="true">${icon}</span><b>${title}</b><em>${hint}</em>${CAMP_CHEVRON}</button><div class="tdBody" id="td-${id}"${on?"":" hidden"}>${body}</div></section>`;
+}
+/* The period going on now, or the next one today. */
+function solunarNext(s,ms){
+ const all=s.majors.map(c=>[c,SOL_MAJOR_HALF]).concat(s.minors.map(c=>[c,SOL_MINOR_HALF]))
+  .filter(x=>x[0]+x[1]>ms).sort((a,b)=>(a[0]-a[1])-(b[0]-b[1]));
+ if(!all.length)return t("tdNoneLeft");
+ const [c,half]=all[0];
+ return t(c-half<=ms?"tdNow":"tdNext").replace("{t}",solunarSpan(c,half));
+}
+/* The next day the month calendar marks "Best". */
+function solunarNextBest(date){
+ for(let k=0;k<31;k++){
+  const d=new Date(date);d.setHours(12,0,0,0);d.setDate(d.getDate()+k);
+  if(solunarRating(d)===4)return k===0?t("tdTitle"):t("tdNextDay").replace("{t}",d.toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{weekday:"short",month:"short",day:"numeric"}));
+ }
+ return "";
+}
+function todayCard(l){
+ if(todayLake!==l.key){todayLake=l.key;todayOpen.clear()}
+ const now=new Date(),loc=appLang==="fr"?"fr-CA":"en-CA";
+ const placed=typeof l.lat==="number"&&typeof l.lon==="number";
+ const sun=placed?sunTimes(l.lat,l.lon,now):null,mp=moonPhase(now),rating=solunarRating(now);
+ const hhmm=d=>d?d.toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"}):"\u2014";
+ const moonTile=`<div><small>${t("moon")}</small><b>${mp.icon} ${t("moonLitPct").replace("{n}",moonLit(now.getTime()))}</b><i>${t(mp.key)}</i></div>`;
+ let sky="",folds="";
+ if(placed){
+  const len=dayLength(l.lat,l.lon,now),moon=moonRiseSet(l.lat,l.lon,now),s=solunarDay(l.lat,l.lon,now);
+  const lenTxt=len?`${Math.floor(len.min/60)}\u00a0h\u00a0${String(len.min%60).padStart(2,"0")} min`:"\u2014";
+  const lenDiff=!len?"":len.diff===0?t("daySame"):t(len.diff>0?"dayLonger":"dayShorter").replace("{n}",Math.abs(len.diff));
+  const moonBox=(key,m)=>`<div><small>${t(key)}</small><b>${m?hhmm(new Date(m.at)):"\u2014"}</b>${m&&m.next?`<i>${t("moonTomorrow")}</i>`:""}</div>`;
+  sky=`<div class="reportCond">
+   <div><small>${t("sunrise")}</small><b>${hhmm(sun&&sun.rise)}</b></div>
+   <div><small>${t("sunset")}</small><b>${hhmm(sun&&sun.set)}</b></div>
+   <div><small>${t("dayLen")}</small><b>${lenTxt}</b><i>${lenDiff}</i></div>
+   ${moonBox("moonrise",moon.rise)}
+   ${moonBox("moonset",moon.set)}
+   ${moonTile}
+  </div>`;
+  folds=todayFold("times","\u{1F3A3}",t("tdTimes"),solunarNext(s,now.getTime()),solunarBlock(l))
+   +todayFold("best","\u{1F4C5}",t("tdBest"),solunarNextBest(now),`<div id="solCal" class="solCal solunar"></div><p class="microcopy">${t("tdTradition")}</p>`)
+   +todayFold("sky",mp.icon,t("tdSky"),"",sky);
+ }
+ return `<div id="lake-weather" class="tabAnchor"></div><div class="infoCard todayCard" id="todayCard">
+ <div class="tdHead"><h3>${t("tdTitle")}</h3><span>${esc(now.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}))}</span></div>
+ <div id="weatherNow"><span class="weatherLoading">${t("wxLoading")}</span></div>
+ <div class="reportCond">
+  <div><small>${t("tdSun")}</small><b>${hhmm(sun&&sun.rise)}</b><b>${hhmm(sun&&sun.set)}</b></div>
+  ${moonTile}
+  <div><small>${t("tdSolunar")}</small><b>${t(SOL_WORD[rating])}</b>${solunarStars(rating)}</div>
+ </div>
+ <div id="weatherAlertBox" aria-live="polite"><span class="tdAlertLine">${t("checkingAlerts")}</span></div>
+ ${todayFold("weather","\u{1F324}\uFE0F",t("tdWeather"),"",`<div id="weatherForecast"><span class="weatherLoading">${t("wxLoading")}</span></div>
+ <div class="weatherActions"><a target="_blank" rel="noopener" href="${ECCC_WEATHER_HOME}">${t("ecWeather")}</a><button type="button" id="refreshAlerts">${t("wxRefresh")}</button></div>
+ <p class="microcopy">${t("wxNote")}</p>`)}${folds}
+ <p class="tdFoot"><span id="weatherFrom"></span><a target="_blank" rel="noopener" href="${ECCC_LICENCE_URL[appLang==="fr"?"fr":"en"]}">${t("wxSource")}</a></p></div>`;
+}
+function wireToday(l){
+ const card=$("todayCard");if(!card)return;
+ card.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-tdfold]");if(!b)return;
+  const id=b.dataset.tdfold,body=$("td-"+id),open=body.hidden;
+  body.hidden=!open;b.setAttribute("aria-expanded",String(open));
+  if(open)todayOpen.add(id);else todayOpen.delete(id);
+ });
+ wireSolunar(l);wireWeather(l);
+}
+async function loadForecast(l,force){
+ /* held from the start: if another lake is opened meanwhile, a late answer
+    lands in the old, discarded card and not in the new one */
+ const now=$("weatherNow"),more=$("weatherForecast"),from=$("weatherFrom");
+ if(!now||!more||!from)return;
+ const put=p=>{now.innerHTML=p.now;more.innerHTML=p.more;from.innerHTML=p.from?p.from+"<br>":""};
+ const msg=(cls,key)=>{const h=`<div class="${cls}">${t(key)}</div>`;put({now:h,more:h,from:""})};
+ const saved=wxSaved(l);
+ if(saved&&!force&&Date.now()-saved.got<WX_FRESH&&Date.now()>=saved.got){
+  const p=weatherParts(saved,"live");if(p){put(p);return}
+ }
+ const old=saved&&weatherParts(saved,"checking");
+ if(old)put(old);else msg("weatherLoading","wxLoading");
+ let p=null;
+ try{ p=weatherParts(await weatherForLake(l),"live"); }
+ catch(err){ p=saved?weatherParts(saved,"saved"):null; }
+ if(p)put(p);else msg("weatherUnavailable","wxUnavailable");
 }
 async function wireWeather(l){
  const box=$("weatherAlertBox");if(!box)return;
  const load=async()=>{
-  box.innerHTML=`<span class="weatherLoading">${t("checkingAlerts")}</span>`;
+  box.innerHTML=`<span class="tdAlertLine">${t("checkingAlerts")}</span>`;
+  /* A failed or odd answer must never read as "no alerts". */
   let alerts;
-  try{ alerts=await weatherAlertsForLake(l); }
-  catch(err){ box.innerHTML=`<div class="weatherUnavailable">${t("alertsUnavailable")}</div>`; return; }
-  if(!alerts.length){box.innerHTML=`<div class="weatherOK">✓ ${t("noAlert")}</div>`;return}
+  try{ alerts=await weatherAlertsForLake(l);if(!Array.isArray(alerts))throw new Error("no alert data"); }
+  catch(err){ box.innerHTML=`<span class="tdAlertLine">${t("alertsUnavailable")}</span>`; return; }
+  if(!alerts.length){box.innerHTML=`<span class="tdAlertLine ok">\u2713 ${t("tdNoAlert")}</span>`;return}
   box.innerHTML=alerts.slice(0,5).map(f=>{const p=f.properties||{};return `<div class="weatherAlert"><b>⚠ ${esc(p.alert_name_en||p.alert_short_name_en||t("weatherAlert"))}</b><span>${esc(p.feature_name_en||p.province||t("lakeArea"))}</span>${p.alert_type?`<span>${esc(p.alert_type)}</span>`:""}</div>`}).join("");
  };
- await load();const b=$("refreshAlerts");if(b)b.onclick=load;
+ const b=$("refreshAlerts");if(b)b.onclick=()=>{load();loadForecast(l,true)};
+ loadForecast(l);await load();
 }
 
 /* ---- Ported from Ontario v7n (mtb-v1m) ----------------------------------
@@ -4719,8 +4981,257 @@ async function wireWeather(l){
    Caps in-flight requests at six and retries twice. Manitoba uses the same
    Toporama service, so this was live here too.
    --------------------------------------------------------------------- */
+/* ---- Solunar forecast (v8f) -------------------------------------------
+   The traditional solunar table: two "major" periods centred on the moon
+   being overhead and underfoot, two "minor" periods centred on moonrise and
+   moonset, and a day rating that peaks at new and full moon. Everything is
+   worked out on the phone from the lake's own position, so it needs no
+   signal and no outside service.
+   It is shown as what it is, a tradition many anglers plan by, with a note
+   that says so.
+   Moon position: the main terms of the lunar series (after Meeus). Checked
+   against a full ephemeris over a year at three Ontario locations: rise,
+   set and transit agree to within a few minutes, far finer than a one- or
+   two-hour window needs. */
+const SOL_STEP=2*60000;            /* sampling step for the moon's height */
+const SOL_H0=0.125;                /* moon's centre at rise/set, degrees */
+const SOL_MAJOR_HALF=60*60000, SOL_MINOR_HALF=30*60000;
+/* Height of the moon above the horizon and its hour angle (0 = due south,
+   overhead; 180 = underfoot), both in degrees. */
+function moonPosition(ms,lat,lon){
+ const rad=Math.PI/180,e=rad*23.4397;
+ const d=ms/86400000+2440587.5-2451545;
+ const M=rad*(134.963+13.064993*d),F=rad*(93.272+13.229350*d);
+ const D=rad*(297.850+12.190749*d),S=rad*(357.529+0.98560028*d);
+ /* the largest terms of the lunar theory; leaving out evection and the
+    variation alone would put the moon up to 2 degrees (8 minutes) out */
+ const l=rad*(218.316+13.176396*d+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)
+   +0.214*Math.sin(2*M)-0.186*Math.sin(S)-0.114*Math.sin(2*F)+0.059*Math.sin(2*D-2*M)
+   +0.057*Math.sin(2*D-S-M)+0.053*Math.sin(2*D+M)+0.046*Math.sin(2*D-S)-0.041*Math.sin(S-M)
+   -0.035*Math.sin(D)-0.030*Math.sin(S+M));
+ const b=rad*(5.128*Math.sin(F)+0.281*Math.sin(M+F)+0.278*Math.sin(M-F)+0.173*Math.sin(2*D-F)
+   +0.055*Math.sin(2*D-M+F)+0.046*Math.sin(2*D-M-F)+0.033*Math.sin(2*D+F));
+ const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l));
+ const dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
+ const phi=rad*lat,H=rad*(280.46061837+360.98564736629*d)+rad*lon-ra;
+ return {alt:Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H))/rad,
+         sinH:Math.sin(H),cosH:Math.cos(H)};
+}
+function moonAltitude(ms,lat,lon){return moonPosition(ms,lat,lon).alt}
+/* The moon's four events for one local day. Looks three hours either side of
+   the day so a period that straddles midnight still shows on the chart. */
+function solunarDay(lat,lon,date){
+ const day=new Date(date||new Date());day.setHours(0,0,0,0);
+ const next=new Date(day);next.setDate(next.getDate()+1);
+ const start=day.getTime(),end=next.getTime();
+ const t0=start-3*3600000,t1=end+3*3600000;
+ const rise=[],set=[],up=[],down=[];
+ /* where a value crosses zero between two samples, by straight line */
+ const cross=(tm,v0,v1)=>Math.round(tm-SOL_STEP+SOL_STEP*(v0/(v0-v1)));
+ let p=null;
+ for(let tm=t0;tm<=t1;tm+=SOL_STEP){
+  const q=moonPosition(tm,lat,lon);
+  if(p){
+   const a0=p.alt-SOL_H0,a1=q.alt-SOL_H0;
+   if(a0<0&&a1>=0)rise.push(cross(tm,a0,a1));
+   if(a0>=0&&a1<0)set.push(cross(tm,a0,a1));
+   /* crossing the meridian: sin(H) changes sign; cos(H) says which side */
+   if(p.sinH<0&&q.sinH>=0&&q.cosH>0)up.push(cross(tm,p.sinH,q.sinH));
+   if(p.sinH>0&&q.sinH<=0&&q.cosH<0)down.push(cross(tm,p.sinH,q.sinH));
+  }
+  p=q;
+ }
+ const inDay=x=>x>=start&&x<end,asc=(a,b)=>a-b;
+ const majorsAll=up.concat(down).sort(asc),minorsAll=rise.concat(set).sort(asc);
+ return {start,end,majorsAll,minorsAll,majors:majorsAll.filter(inDay),minors:minorsAll.filter(inDay)};
+}
+/* 1 to 4. The traditional rule: strongest within about a day of new or full
+   moon, tapering to the quarters. */
+function solunarRating(date){
+ const d=new Date(date||new Date());d.setHours(12,0,0,0);
+ const f=moonPhase(d).frac,off=Math.min(f,Math.abs(f-0.5),1-f);
+ return off<0.035?4:off<0.085?3:off<0.15?2:1;
+}
+/* 48 bars across the day, 0-100. A low base, a rise around each period and a
+   smaller one at dawn and dusk. A picture of the table, not a measurement. */
+function solunarBars(s,sun){
+ const w=(s.end-s.start)/48,bump=(tm,c,width,h)=>h*Math.exp(-Math.pow((tm-c)/width,2));
+ const out=[];
+ for(let i=0;i<48;i++){
+  const tm=s.start+(i+0.5)*w;let v=18;
+  s.majorsAll.forEach(c=>v+=bump(tm,c,70*60000,62));
+  s.minorsAll.forEach(c=>v+=bump(tm,c,40*60000,40));
+  if(sun){v+=bump(tm,sun.rise.getTime(),45*60000,22);v+=bump(tm,sun.set.getTime(),45*60000,22)}
+  out.push(Math.min(100,Math.round(v)));
+ }
+ return out;
+}
+function solunarClock(ms){
+ const d=new Date(ms),h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+ if(appLang==="fr")return {txt:h+"\u00a0h\u00a0"+m,mer:""};
+ return {txt:(h%12||12)+":"+m,mer:h<12?"am":"pm"};
+}
+/* "4:38 – 6:38 am", "11:02 am – 12:02 pm", "4 h 38 – 6 h 38": short enough to
+   stay on one line in a half-width box. */
+function solunarSpan(centre,half){
+ const a=solunarClock(centre-half),b=solunarClock(centre+half);
+ /* the space before the dash never breaks, so a long span folds after it */
+ if(!b.mer)return a.txt+"\u00a0\u2013 "+b.txt;
+ return (a.mer===b.mer?a.txt:a.txt+"\u00a0"+a.mer)+"\u00a0\u2013 "+b.txt+"\u00a0"+b.mer;
+}
+const SOL_WORD=["","solFair","solGood","solVeryGood","solBest"];
+function solunarStars(n){
+ return `<span class="solStars" role="img" aria-label="${t("solStarsAria").replace("{n}",n)}">${"\u2605".repeat(n)}<i>${"\u2605".repeat(4-n)}</i></span>`;
+}
+/* ---- Best-days month calendar (v8g) -----------------------------------
+   Every day of a month with the same solunarRating the 7-day strip uses, so
+   the two can never disagree. Tapping a day works out its periods for this
+   lake. All on the phone: no signal needed. */
+/* How far the moon is ahead of the sun, 0-360. Used only to put the four
+   phase marks on the right date; moonPhase's average month can be most of a
+   day out. */
+function moonElongation(ms){
+ const rad=Math.PI/180,d=ms/86400000+2440587.5-2451545;
+ const M=rad*(134.963+13.064993*d),F=rad*(93.272+13.229350*d);
+ const D=rad*(297.850+12.190749*d),S=rad*(357.529+0.98560028*d);
+ const moon=218.316+13.176396*d+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)
+   +0.214*Math.sin(2*M)-0.186*Math.sin(S)-0.114*Math.sin(2*F);
+ const sun=280.459+0.98564736*d+1.915*Math.sin(S)+0.020*Math.sin(2*S);
+ return (((moon-sun)%360)+360)%360;
+}
+/* The principal phase that falls inside this local day, or null. */
+function lunarPhaseMark(date){
+ const a=new Date(date);a.setHours(0,0,0,0);
+ const b=new Date(a);b.setDate(b.getDate()+1);
+ const q0=Math.floor(moonElongation(a.getTime())/90),q1=Math.floor(moonElongation(b.getTime())/90);
+ if(q0===q1)return null;
+ return [{key:"moonNew",icon:"\u{1F311}"},{key:"moonFirst",icon:"\u{1F313}"},
+         {key:"moonFull",icon:"\u{1F315}"},{key:"moonLast",icon:"\u{1F317}"}][q1];
+}
+function solunarMonth(y,m){
+ const n=new Date(y,m+1,0).getDate(),out=[];
+ for(let d=1;d<=n;d++){const date=new Date(y,m,d,12);out.push({d,date,rating:solunarRating(date),phase:lunarPhaseMark(date)})}
+ return out;
+}
+/* Runs of top-rated days, from day `from` on: [[21,23]] */
+function solunarBestRuns(days,from){
+ const runs=[];
+ days.forEach(x=>{
+  if(x.rating<4||x.d<from)return;
+  const last=runs[runs.length-1];
+  if(last&&last[1]===x.d-1)last[1]=x.d;else runs.push([x.d,x.d]);
+ });
+ return runs;
+}
+function solunarPeriods(s,noneKey){
+ const list=(arr,half)=>arr.length?arr.map(c=>`<b>${solunarSpan(c,half)}</b>`).join(""):`<b class="solNone">${t(noneKey)}</b>`;
+ return `<div class="solPeriods">
+   <div class="solBox"><small>${t("solMajor")}</small>${list(s.majors,SOL_MAJOR_HALF)}</div>
+   <div class="solBox"><small>${t("solMinor")}</small>${list(s.minors,SOL_MINOR_HALF)}</div>
+  </div>`;
+}
+function solunarCalHTML(l,st){
+ const loc=appLang==="fr"?"fr-CA":"en-CA",now=new Date();
+ const days=solunarMonth(st.y,st.m),lead=days[0].date.getDay();
+ const midnight=new Date(now);midnight.setHours(0,0,0,0);
+ const isNow=st.y===now.getFullYear()&&st.m===now.getMonth();
+ const runs=solunarBestRuns(days,isNow?now.getDate():1);
+ const short=d=>days[d-1].date.toLocaleDateString(loc,{weekday:"short"}).replace(".","")+"\u00a0"+d;
+ const runTxt=runs.map(r=>r[0]===r[1]?short(r[0]):t("solCalRange").replace("{a}",short(r[0])).replace("{b}",short(r[1]))).join(", ");
+ const title=days[0].date.toLocaleDateString(loc,{month:"long",year:"numeric"});
+ const heads=[];for(let i=0;i<7;i++)heads.push(`<small aria-hidden="true">${new Date(2023,0,1+i,12).toLocaleDateString(loc,{weekday:"narrow"})}</small>`);
+ const cells=days.map(x=>{
+  const end=new Date(x.date);end.setHours(24,0,0,0);
+  const today=isNow&&x.d===now.getDate(),past=end<=midnight;
+  const label=[x.date.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}),t(SOL_WORD[x.rating]),x.phase?t(x.phase.key):""].filter(Boolean).join(", ");
+  return `<button type="button" class="calDay r${x.rating}${past?" past":""}${today?" today":""}" data-solday="${x.d}" aria-pressed="${x.d===st.sel}"${today?' aria-current="date"':""} aria-label="${esc(label)}"><b>${x.d}</b><em>${"\u2605".repeat(x.rating)}</em>${x.phase?`<i>${x.phase.icon}</i>`:""}</button>`;
+ }).join("");
+ const sel=days[st.sel-1];
+ return `<div class="calHead"><button type="button" data-solmove="-1" aria-label="${t("solCalPrev")}">\u2039</button><strong aria-live="polite">${esc(title.charAt(0).toUpperCase()+title.slice(1))}</strong><button type="button" data-solmove="1" aria-label="${t("solCalNext")}">\u203a</button></div>
+  <p class="calBest">${runs.length?`<b>${t(isNow?"solCalLeft":"solCalBest")}</b> ${esc(runTxt)}`:t("solCalNoneLeft")}</p>
+  <div class="calGrid">${heads.join("")}${"<span></span>".repeat(lead)}${cells}</div>
+  <div class="calKey">${[1,2,3,4].map(r=>`<span><u class="r${r}"></u>${t(SOL_WORD[r])}</span>`).join("")}</div>
+  <div class="calPick">
+   <div class="solHead"><div><b class="solRate">${t(SOL_WORD[sel.rating])}</b>${solunarStars(sel.rating)}</div>
+   <div class="solWhen">${esc(sel.date.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}))}</div></div>
+   ${solunarPeriods(solunarDay(l.lat,l.lon,sel.date),"solCalNone")}
+  </div>`;
+}
+function wireSolunar(l){
+ const cal=$("solCal");if(!cal)return;
+ const now=new Date(),st={y:now.getFullYear(),m:now.getMonth(),sel:now.getDate()};
+ const draw=focus=>{cal.innerHTML=solunarCalHTML(l,st);if(focus){const e=cal.querySelector(focus);if(e)e.focus({preventScroll:true})}};
+ draw();
+ cal.onclick=ev=>{
+  const mv=ev.target.closest("[data-solmove]"),dy=ev.target.closest("[data-solday]");
+  if(mv){
+   const d=new Date(st.y,st.m+Number(mv.dataset.solmove),1,12),n=new Date();
+   st.y=d.getFullYear();st.m=d.getMonth();
+   /* today when it is this month, otherwise the month's first best day */
+   if(st.y===n.getFullYear()&&st.m===n.getMonth())st.sel=n.getDate();
+   else{const r=solunarBestRuns(solunarMonth(st.y,st.m),1);st.sel=r.length?r[0][0]:1}
+   draw(`[data-solmove="${mv.dataset.solmove}"]`);
+  }else if(dy){st.sel=Number(dy.dataset.solday);draw(`[data-solday="${st.sel}"]`)}
+ };
+}
+function solunarBlock(l){
+ if(!l||typeof l.lat!=="number"||typeof l.lon!=="number")return "";
+ const now=new Date(),loc=appLang==="fr"?"fr-CA":"en-CA";
+ const s=solunarDay(l.lat,l.lon,now),sun=sunTimes(l.lat,l.lon,now),mp=moonPhase(now);
+ const rating=solunarRating(now),bars=solunarBars(s,sun);
+ const nowI=Math.min(47,Math.max(0,Math.floor((now.getTime()-s.start)/((s.end-s.start)/48))));
+ const week=[];
+ for(let k=0;k<7;k++){
+  const d=new Date(s.start);d.setDate(d.getDate()+k);d.setHours(12,0,0,0);
+  const r=solunarRating(d);
+  week.push(`<div class="solDay${k===0?" today":""}"><small>${esc(d.toLocaleDateString(loc,{weekday:"short"}).replace(".",""))}</small><b>${d.getDate()}</b><span aria-hidden="true">${moonPhase(d).icon}</span><em aria-label="${t(SOL_WORD[r])}">${"\u2605".repeat(r)}</em></div>`);
+ }
+ return `<div class="solunar" id="solunarBlock">
+  <div class="solHead">
+   <div><b class="solRate">${t(SOL_WORD[rating])}</b>${solunarStars(rating)}</div>
+   <div class="solWhen">${mp.icon} ${t(mp.key)}<br>${esc(now.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}))}</div>
+  </div>
+  <div class="solBars" aria-hidden="true">${bars.map((v,i)=>`<i class="${i===nowI?"now":v>60?"hi":v>38?"mid":""}" style="height:${Math.max(6,v)}%"></i>`).join("")}</div>
+  <div class="solAxis" aria-hidden="true"><span>${t("solAxis0")}</span><span>${t("solAxis6")}</span><span>${t("solAxis12")}</span><span>${t("solAxis18")}</span><span>${t("solAxis0")}</span></div>
+  ${solunarPeriods(s,"solNone")}
+  <div class="solWeekTitle">${t("solNext7")}</div>
+  <div class="solWeek">${week.join("")}</div>
+  <p class="microcopy solNote">${t("solNote")}</p>
+ </div>`;
+}
+
+/* ---- Moon details (v8h) --------------------------
+   Today's moonrise and moonset. The moon rises about 50 minutes later each
+   day, so roughly once a month it does not rise (or set) before midnight;
+   then the next one, just after midnight, is given and marked next:true. */
+function moonRiseSet(lat,lon,date){
+ const s=solunarDay(lat,lon,date);
+ const rising=x=>moonAltitude(x+10*60000,lat,lon)>SOL_H0;
+ const pick=want=>{
+  const c=s.minorsAll.find(x=>x>=s.start&&rising(x)===want);
+  return c===undefined?null:{at:c,next:c>=s.end};
+ };
+ return {rise:pick(true),set:pick(false)};
+}
+/* Share of the moon's face that is lit, 0-100. */
+function moonLit(ms){return Math.round((1-Math.cos(moonElongation(ms)*Math.PI/180))*50)}
+/* Length of the day in minutes, and the change from yesterday. The length is
+   taken from the times as shown, so the three boxes always add up. */
+function dayLength(lat,lon,date){
+ const y=new Date(date||new Date());y.setHours(12,0,0,0);y.setDate(y.getDate()-1);
+ const a=sunTimes(lat,lon,date),b=sunTimes(lat,lon,y);
+ if(!a||!b)return null;
+ const m=d=>Math.floor(d.getTime()/60000);
+ return {min:m(a.set)-m(a.rise),diff:Math.round(((a.set-a.rise)-(b.set-b.rise))/60000)};
+}
+
+/* Sunrise and sunset, NOAA solar position, computed locally so the card
+   still fills in with no signal. Returns local Date objects, or null above
+   the arctic circle where the sun may not rise or set at all. */
 function sunTimes(lat,lon,date){
- const d=date||new Date();
+ /* from local noon: the evening is already tomorrow in universal time, which
+    used to bring up the next day's times */
+ const d=new Date(date||new Date());d.setHours(12,0,0,0);
  const rad=Math.PI/180, deg=180/Math.PI;
  /* Standard sunrise equation. n counts whole days since J2000, which is the
     step an earlier draft got wrong by using day-of-year -- that put every
@@ -5100,6 +5611,39 @@ const DURABLE_KEYS=["sksl-trips","sksl-favorites","sksl-recent","sksl-review-ask
 const SAVED_AT_KEY="sksl-saved-at";
 /* Keys whose value must parse as JSON. sksl-review-asked is a plain flag. */
 const DURABLE_JSON_KEYS=DURABLE_KEYS.filter(k=>k!=="sksl-review-asked");
+/* What was stored when the page opened. If the Documents copy then turns out
+   to be the newer one, only what the person changed in between is carried
+   over onto it. Stamping those early changes as "newest" instead would let an
+   emptied web store win over the good file. */
+const bootStore={};
+for(const k of DURABLE_KEYS){try{bootStore[k]=localStorage.getItem(k)}catch(e){}}
+function mergeEarly(was,now,kept){
+ const id=x=>x&&typeof x==="object"?(x.id!=null?"#"+x.id:JSON.stringify(x)):"="+x;
+ if(Array.isArray(now)){
+  was=Array.isArray(was)?was:[];kept=Array.isArray(kept)?kept:[];
+  const old=new Map(was.map(x=>[id(x),JSON.stringify(x)])),cur=new Set(now.map(id));
+  const fresh=now.filter(x=>old.get(id(x))!==JSON.stringify(x)),mine=new Set(fresh.map(id));
+  return fresh.concat(kept.filter(x=>!mine.has(id(x))&&!(old.has(id(x))&&!cur.has(id(x)))));
+ }
+ if(!now||typeof now!=="object")return now;
+ was=was||{};
+ const out=Object.assign({},kept);
+ for(const k of new Set(Object.keys(was).concat(Object.keys(now)))){
+  if(JSON.stringify(was[k])===JSON.stringify(now[k]))continue;
+  if(k in now)out[k]=mergeEarly(was[k],now[k],out[k]);else delete out[k];
+ }
+ return out;
+}
+function withEarlyEdits(k,fileText){
+ const was=bootStore[k],now=storedRaw(k);
+ if(now==null||now===was)return fileText;
+ if(DURABLE_JSON_KEYS.indexOf(k)<0)return now;
+ const read=x=>{try{return JSON.parse(x)}catch(e){return null}};
+ const n=read(now);if(n==null)return fileText;
+ let out=mergeEarly(read(was),n,read(fileText));
+ if(k==="sksl-recent")out=out.slice(0,10);
+ return JSON.stringify(out);
+}
 function storedReadable(k){
  const raw=localStorage.getItem(k);
  if(raw==null)return true;
@@ -5119,11 +5663,12 @@ var durableReady=false;   /* var on purpose: readable (as undefined) even if a s
 function persistDurable(){
  if(!durableReady)return;
  const stamp=Date.now();
- try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
+ /* with something held back in unsavedStore, the file must stay the newer copy */
+ if(!Object.keys(unsavedStore).length)try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
  const br=nativeBridge("persistStore");
  if(!br)return;
  const data={};
- for(const k of DURABLE_KEYS){const v=localStorage.getItem(k);if(v!=null)data[k]=v}
+ for(const k of DURABLE_KEYS){const v=storedRaw(k);if(v!=null)data[k]=v}
  try{br.postMessage(JSON.stringify({savedAt:stamp,data}))}catch(e){}
 }
 
@@ -5161,13 +5706,13 @@ async function restoreDurable(){
    if(typeof file.data[k]!=="string")continue;
    /* The file is only trusted for JSON keys if it parses. */
    if(DURABLE_JSON_KEYS.indexOf(k)>=0){try{JSON.parse(file.data[k])}catch(e){continue}}
-   if(file.data[k]!==localStorage.getItem(k)){
-    try{localStorage.setItem(k,file.data[k]);changed=true}catch(e){}
-   }
+   const text=fileNewer?withEarlyEdits(k,file.data[k]):file.data[k];
+   if(text!==localStorage.getItem(k)){storeSave(k,text);changed=true}
   }
   if(changed){
    if(fileNewer){try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}}
    reloadDurableState();
+   migrateTrips();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
@@ -5183,7 +5728,7 @@ async function restoreDurable(){
  return changed;
 }
 
-window.__nativeBackupFailed=()=>toast("The backup could not be saved. Try again, or free up some space on the device.");
+window.__nativeBackupFailed=()=>toast(t("backupFailed"));
 
 function exportMyData(){
  const payload={app:"Saskatchewan Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
@@ -5207,14 +5752,40 @@ function exportMyData(){
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- toast("Saved a backup of your trips, catches, spots, trails and saved lakes.");
+ toast(t("backupSaved"));
 }
 
+/* A backup replaces what is on the device, so it asks first, with the counts
+   side by side. Nothing to lose on this device: nothing to ask. */
 function importMyData(file){
  const r=new FileReader();
  r.onload=()=>{
+  let d=null;
+  try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","savedTrails","favParks"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
+  const spotsIn=o=>Object.values(o&&typeof o==="object"?o:{}).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
+  const len=x=>Array.isArray(x)?x.length:0;
+  const here=[trips.length,favoriteKeys.size,spotsIn(savedSpots)];
+  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size)return restoreMyData(d);
+  const line=(key,c)=>t(key).replace("{t}",num(c[0])).replace("{l}",num(c[1])).replace("{s}",num(c[2]));
+  askFirst(t("restoreAsk"),[t("restoreBody"),line("restoreHas",[len(d.trips),len(d.favorites),spotsIn(d.spots)]),line("restoreHere",here)],t("restoreYes"),()=>restoreMyData(d));
+ };
+ r.readAsText(file);
+}
+/* A question in the page itself: the app's web view shows no browser question box. */
+function askFirst(title,lines,yes,go){
+ const box=document.createElement("div");
+ box.className="onboarding askFirst";box.setAttribute("role","alertdialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",title);
+ box.innerHTML=`<div class="onboardCard"><h2>${esc(title)}</h2>${lines.map(x=>`<p>${esc(x)}</p>`).join("")}<button type="button" class="askNo primaryModalAction">${t("cancel")}</button><button type="button" class="askYes">${esc(yes)}</button></div>`;
+ const back=document.activeElement,close=()=>{box.remove();if(back&&back.focus)back.focus({preventScroll:true})};
+ box.onclick=e=>{if(e.target===box||e.target.closest(".askNo"))close();else if(e.target.closest(".askYes")){close();go()}};
+ box.onkeydown=e=>{if(e.key==="Escape")close()};
+ document.body.appendChild(box);box.querySelector(".askNo").focus();
+}
+function restoreMyData(d){
+  const before={};
+  for(const k of DURABLE_KEYS)before[k]=storedRaw(k);
   try{
-   const d=JSON.parse(r.result);
    if(Array.isArray(d.trips))localStorage.setItem("sksl-trips",JSON.stringify(d.trips));
    if(Array.isArray(d.favorites))localStorage.setItem("sksl-favorites",JSON.stringify(d.favorites));
    if(Array.isArray(d.recent))localStorage.setItem("sksl-recent",JSON.stringify(d.recent));
@@ -5226,13 +5797,16 @@ function importMyData(file){
    /* Saved parks: only when the backup carries them, so a backup made before
       v8c leaves the parks already saved on this phone alone. */
    if(Array.isArray(d.favParks))localStorage.setItem("sksl-fav-parks",JSON.stringify(d.favParks.filter(x=>typeof x==="string")));
+   unsavedStore={};
    persistDurable();
    reloadDurableState();
    migrateTrips();
-   apply();toast("Restored your backup.");
-  }catch(e){toast("That file is not a Stocked Lakes backup. Choose the .json file you exported.")}
- };
- r.readAsText(file);
+   apply();toast(t("restoreDone"));
+  }catch(e){
+   /* no room for it: put everything back rather than leave half of each */
+   for(const k of DURABLE_KEYS){try{if(before[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(_){}}
+   toast(t("storageFull"));
+  }
 }
 
 function helpMarkup(){
@@ -5363,7 +5937,7 @@ function openSettings(){
  const sl=$("setLocate");if(sl)sl.onclick=()=>{$("settingsSheet").classList.add("hidden");locate(apply)};
 
  const ex=$("exportData");if(ex)ex.onclick=exportMyData;
- const im=$("importData");if(im)im.onchange=e=>{if(e.target.files[0])importMyData(e.target.files[0])};
+ const im=$("importData");if(im)im.onchange=e=>{const f=e.target.files[0];if(f)importMyData(f);e.target.value=""};
  const oh=$("openHelpFromSettings");if(oh)oh.onclick=()=>{$("settingsSheet").classList.add("hidden");openHelp()};
  $("settingsSheet").classList.remove("hidden");
 }
@@ -5372,7 +5946,7 @@ function openHelp(){
  const c=$("helpContent");if(c)c.innerHTML=helpMarkup();
  // Backup lives in Settings now; Help just points at it.
  const ex=$("exportData");if(ex)ex.onclick=exportMyData;
- const im=$("importData");if(im)im.onchange=e=>{if(e.target.files[0])importMyData(e.target.files[0])};
+ const im=$("importData");if(im)im.onchange=e=>{const f=e.target.files[0];if(f)importMyData(f);e.target.value=""};
  $("helpSheet").classList.remove("hidden");
 }
 function wireShell(){

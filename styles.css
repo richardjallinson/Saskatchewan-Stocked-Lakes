@@ -1511,6 +1511,9 @@ body.spotCreating .leaflet-container{cursor:crosshair}
 /* hyphens:auto broke "Waning gibbous" as "Waning gib-bous". Wrap at the
    space instead, and only break inside a word as a last resort. */
 .reportCond b{font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:break-word;hyphens:none}
+
+.reportCond i{font-style:normal;color:var(--muted);font-size:10.5px;line-height:1.25;margin-top:2px}
+.weatherUnavailable{color:var(--muted);font-size:13px}
 .reportCond .moonName{font-size:11px;display:block}
 
 /* ---- Status-bar strip (mtb-v1r) ------------------------------------------
@@ -1569,6 +1572,52 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .parkMapBlock.isFull .detailMapHead{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 8px}
 .parkMapBlock.isFull .parkMapWrap{flex:1;min-height:0;margin:0;border:0;border-radius:0}
 .parkMapBlock.isFull #parkMap{height:100%}
+/* v8f: solunar forecast on the Reports card */
+.solunar .solHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.solunar .solRate{display:block;font-size:20px;color:var(--navy,#16263D)}
+.solStars{display:block;color:#C4941F;font-size:18px;letter-spacing:2px;line-height:1.2}
+.solStars i{font-style:normal;color:#CBD5E1}
+.solunar .solWhen{text-align:right;font-size:13px;color:#52637A;line-height:1.35}
+.solBars{display:flex;align-items:flex-end;gap:2px;height:84px;padding:0 1px}
+.solBars i{flex:1;border-radius:2px 2px 0 0;background:#B9CBD9}
+.solBars i.mid{background:#5E9A8F}.solBars i.hi{background:#1D5E55}.solBars i.now{background:#C4941F}
+.solAxis{display:flex;justify-content:space-between;font-size:11px;color:#6B7A8D;margin:4px 1px 10px}
+.solPeriods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.solBox{background:#F1F5F9;border-radius:10px;padding:9px 10px;min-width:0}
+.solBox small{display:block;color:#52637A;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.solBox b{display:block;font-size:14px;margin-top:3px;line-height:1.3}
+.solBox b.solNone{font-weight:600;color:#6B7A8D}
+.solWeekTitle{font-size:12px;font-weight:800;color:var(--green);margin:12px 0 6px}
+.solWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.solDay{text-align:center;background:#F1F5F9;border-radius:9px;padding:6px 0;min-width:0}
+.solDay.today{background:#E7F4C4}
+.solDay small{display:block;font-size:11px;color:#52637A;font-weight:700}
+.solDay b{display:block;font-size:14px}
+.solDay span{display:block;font-size:13px}
+.solDay em{display:block;font-style:normal;color:#C4941F;font-size:9px;letter-spacing:1px;min-height:11px}
+.solunar .solNote{margin-top:10px}
+/* v8g: best-days month calendar */
+.solCal .calHead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.solCal .calHead strong{font-size:17px;color:#16263D}
+.solCal .calHead button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1D5E55;font-size:22px;line-height:1;padding:0}
+.solCal .calBest{font-size:14px;color:#152230;margin:4px 0 10px;line-height:1.4}
+.solCal .calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.solCal .calGrid small{text-align:center;font-size:11px;font-weight:700;color:#52637A}
+.solCal .calDay{position:relative;display:block;width:100%;min-width:0;height:52px;margin:0;padding:0;border:0;border-radius:9px;text-align:center;font-family:inherit;background:#F1F5F9;color:#152230}
+.solCal .calDay b{display:block;font-size:15px;line-height:1.2}
+.solCal .calDay em{display:block;font-style:normal;font-size:8px;line-height:1.5;color:#8A6410}
+.solCal .calDay.r2,.calKey u.r2{background:#DCEBE6}.solCal .calDay.r3,.calKey u.r3{background:#A9D0C5}.solCal .calDay.r4,.calKey u.r4{background:#1D5E55}
+.solCal .calDay.r4{color:#fff}.solCal .calDay.r3 em{color:#3F3006}.solCal .calDay.r4 em{color:#FFD75E}
+.solCal .calDay.past{opacity:.42}
+.solCal .calDay.today{box-shadow:0 0 0 2px #8AD720}
+.solCal .calDay[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px #C4941F;z-index:1;opacity:1}
+.solCal .calDay i{position:absolute;top:-4px;right:-3px;font-style:normal;font-size:12px;line-height:1}
+.solCal .calKey{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:12px;color:#52637A;margin:10px 0 12px}
+.solCal .calKey span{display:flex;align-items:center;gap:5px}
+.calKey u{width:14px;height:14px;border-radius:4px;display:block;background:#F1F5F9;box-shadow:inset 0 0 0 1px rgba(21,34,48,.1)}
+@media (max-width:350px){.solCal .calGrid{gap:3px}.solCal .calDay em{font-size:6.5px;line-height:1.8}}
+.solCal .calPick{border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:350px){.solPeriods{grid-template-columns:1fr}.solBox b{font-size:13.5px}}
 /* v8d: lake cards carry the arrow too. On the narrowest screens (Display
    Zoom, 320 wide) the row is tightened so the card does not grow sideways. */
 .results .record .topline>div:first-child{min-width:0}
@@ -1605,3 +1654,69 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .parkActions{margin:0 0 14px}
 .parkActions .directions{display:block;text-align:center;text-decoration:none;color:#fff;padding:13px;border-radius:11px;font-weight:800;font-size:14px}
 .accessrow button.parkOpen{border:0;background:var(--green);color:#fff;padding:8px 9px;border-radius:9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+
+/* Hourly and daily weather (v8i) */
+.wxNow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.wxNow .wxIcon{font-size:40px;line-height:1}
+.wxNow>b{font-size:34px;line-height:1;color:var(--ink)}
+.wxNow div{font-size:14px;line-height:1.35;color:var(--ink);min-width:0}
+.wxNow small{display:block;color:var(--muted);font-size:12px}
+.wxSaved{background:#fff4df;border:1px solid #dfbd72;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:var(--ink)}
+.wxHead{font-size:13px;font-weight:800;color:var(--green);margin:14px 0 6px}
+.wxHours{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-12px;padding:0 12px 4px 0}
+.wxHours>div{flex:0 0 58px;text-align:center;background:#EDF3F8;border-radius:10px;padding:8px 0;font-size:12px;line-height:1.5;color:var(--ink)}
+.wxHours small{color:var(--muted);font-size:11px;font-weight:700}
+.wxHours span,.wxHours b{display:block}
+.wxHours .wxIcon{font-size:20px;line-height:1.4}
+.wxHours b{font-size:15px}
+.wxPop{color:#1F6391;font-weight:700}
+.wxArrow{display:inline-block;font-style:normal;font-weight:800;color:var(--muted)}
+.infoCard .wxKey{font-size:11.5px;margin:7px 0 0}
+.wxDay{display:grid;grid-template-columns:58px 30px 1fr 60px 54px;align-items:center;font-size:13px;color:var(--ink);border-top:1px solid var(--line);padding:8px 0}
+.wxDay:first-child{border-top:0}
+.wxDay .wxIcon{font-size:18px}
+.wxLow{color:var(--muted);margin-left:4px}
+.wxDay>span{white-space:nowrap}
+.wxDayWind{text-align:right}
+@media(max-width:350px){.wxDay{font-size:12px;grid-template-columns:48px 25px 1fr 50px 46px}.wxDay .wxPop{font-size:11px}}
+
+/* The Today card (v8j) */
+.todayCard{margin:10px 0 14px;padding:14px 14px 12px}
+.tdHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px;margin-bottom:6px}
+.infoCard .tdHead h3{margin:0}
+.tdHead span{font-size:13px;color:var(--muted)}
+.tdHead span::first-letter{text-transform:uppercase}
+#weatherNow{margin-bottom:10px}
+#weatherNow .wxNow{margin:0}
+.todayCard>.reportCond div{background:#fff;border:1px solid var(--line)}
+.todayCard>.reportCond .solStars{font-size:12px;letter-spacing:1px;margin-top:2px}
+.tdAlertLine{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:9px 1px 8px}
+.tdAlertLine.ok{color:#2C6B1F}
+.todayCard .weatherAlert{margin:9px 0}
+.todayCard .weatherAlert b{font-size:14px}
+.todayCard .weatherAlert span{font-size:12px}
+.tdFold{background:#fff;border:1px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden}
+.tdFold>button{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:0;border:0;background:none;padding:6px 12px;font-family:inherit;font-size:14px;color:var(--ink);text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tdFold>button b{flex:0 1 auto;min-width:0}
+.tdFold>button em{flex:1 1 0;min-width:0;font-style:normal;font-size:12.5px;color:var(--muted);text-align:right}
+.tdFold>button:active{background:#f1f5f9}
+.tdFold>button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.tdFold>button .campChev{flex:none;transform:rotate(90deg);margin:0}
+.tdFold>button[aria-expanded="true"] .campChev{transform:rotate(-90deg)}
+.tdFold .campChev svg{width:17px;height:17px}
+.tdBody{border-top:1px solid var(--line);padding:10px 12px 12px}
+.tdBody[hidden]{display:none}
+.tdBody .reportCond div{background:#EDF3F8}
+.tdBody .solCal .calHead{margin-top:0}
+.infoCard .tdBody .microcopy{margin:10px 0 0}
+.infoCard .tdFoot{font-size:11.5px;line-height:1.45;margin:10px 1px 0}
+.tdFoot b{color:var(--ink)}
+.tdFoot a{color:var(--muted)}
+@media(max-width:350px){.tdBody{padding:10px 9px 12px}.tdBody .solWeek{gap:3px}.tdBody .solDay em{font-size:7.5px;letter-spacing:0}.tdFold>button{font-size:13px;gap:7px;padding:6px 9px}.tdFold>button em{font-size:11.5px}}
+
+/* A question before something is replaced (v8k) */
+.askFirst .onboardCard{text-align:left}
+.askFirst .onboardCard h2{margin:0 0 10px}
+.askFirst .onboardCard p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.askFirst button{display:block;width:100%;min-height:46px;margin-top:10px;font-family:inherit;font-size:15px;font-weight:800;border-radius:12px}
+.askFirst .askYes{border:1px solid #B3261E;background:#fff;color:#B3261E}
