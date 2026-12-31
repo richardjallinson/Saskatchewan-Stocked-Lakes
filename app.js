@@ -333,6 +333,8 @@ const I18N={
   fishOnlineSub:"Provincial fisheries information",fishOnlineSub2:"Provincial fisheries information",
   lakesNearYou:"Lakes near you",sortedByDrive:"Sorted by how far you'd have to drive.",within:"Within",
   myLakesSub:"Lakes and parks you've saved. Tap \u2606 on any lake or park to keep it here.",filterSavedPh:"Filter your saved lakes",
+  planTitle:"Plan a trip",planChange:"Change trip",planSub:"Pick your dates and how far you’ll go.",planFrom:"Leaving from",planFromPh:"Type a town",planFromMe:"My location, or type a town",planGotMe:"Using your location.",planNoLoc:"Could not get your location. Type a town instead.",planStart:"First day",planEnd:"Last day",planFar:"How far",planFish:"Fish",planLaunchTick:"Boat launch close by",planCampTick:"Camping close by",planGo:"Find lakes",planWait:"Still loading the lakes. Try again in a moment.",planPast:"Those dates have passed. Pick new ones.",planOrder:"The last day is before the first day.",planLong:"A trip can be up to {n} days.",planNoTown:"No town called “{q}” was found. Check the spelling.",planRange:"{a} to {b}",planRangeMonth:"{m} {a} to {b}",planNear:", near {town}",planNearMe:", near you",planBest:"Best fishing days on your trip",planMoon:"Stars follow the moon. They are a tradition, not a promise of fish.",planLakes:"Lakes for this trip",planLakeOne:"lake",planLakeMany:"lakes",planOfTown:"{d} of {town}",planOfMe:"{d} of you",planStocked:"{n} stocked in {y}",planLaunch:"Boat launch",planLaunchKm:"Boat launch {d} away",planNoLaunch:"No boat launch listed within {n} km",planNoCamp:"No camping listed within {n} km",planSee:"See lake",planAddLake:"Add to trip",planIn:"In my trip",planFull:"A trip can hold up to {n} lakes.",planNone:"No stocked lakes fit. Try a longer distance, another fish, or untick a box.",planMore:"Show {n} more lakes",planLines:"Distances are straight lines. The road is longer. “Close by” means a launch within {a} km or camping within {b} km. That launch may be on a different water, so check before you go.",planAway:"Also in your trip (tap to take out)",planSaveOne:"Save trip (1 lake)",planSaveN:"Save trip ({n} lakes)",planSaved:"Trip saved.",planNext:"My next trip",planNextMany:"My next trips",planInDays:"In {n} days",planTomorrow:"Tomorrow",planNow:"On now",planOpenPlan:"Open this plan",planWx:"Weather",planWxLater:"Shows up about {n} days before you go",planWxLoading:"Getting the forecast…",planWxNotYet:"The forecast does not reach your dates yet",planWxNone:"No forecast right now. It needs a signal.",planWxSaved:"Saved {when}.",planWxRest:"Later days show up as the date gets closer.",planWxSource:"Data Source: Environment and Climate Change Canada.",planFromLake:"{d} from the lake",planBooking:"Booking",planRules:"Fishing rules: Saskatchewan Anglers Guide",planSeason:"Check that the season is open on your dates",planOpen:"Open",planStartTrip:"Start Fishing Trip",planOpenTrip:"Open my fishing trip",planBring:"What to bring",planBringSub:"Your checklist",planOf:"{a} of {b}",planSoon:"On {d}, a green “Start Fishing Trip” button shows here.",planSend:"Send to a friend",planOffline:"Saved on your phone, so you can open it at the lake with no signal.",planDelete:"Delete plan",planDelAsk:"Delete this plan?",planDeleted:"Plan deleted.",planAnother:"Plan another trip",planPastTitle:"Past plans",planAgain:"Use again",planTextTitle:"Fishing trip:",
+  photoAdd:"Add photo",photoAddForm:"📷 Add a photo",photoChange:"Change photo",photoRemove:"Remove photo",photoRemoveSure:"Tap again to remove the photo",photoRemoved:"Photo removed.",photoShare:"Share picture",photoFriend:"What a friend sees",photoLake:"Show the lake name",photoLakeNote:"Off unless you turn it on, so your spot stays yours. Photos stay on your phone.",photoDone:"Close",photoSaved:"Photo saved.",photoSaveFail:"The photo could not be saved. Your catch is safe.",photoBad:"The app could not read that picture. Try another one.",photoGone:"This photo is not on this device.",photoAlt:"Photo of your {fish}",photoChosen:"The photo you picked",photoDownloaded:"Picture saved to your downloads.",photoShareFail:"Could not share the picture.",
   tripsCatches:"Trips & catches",logbookSub:"Your logbook, stored on this device.",
   findFishHead:"\uD83D\uDD0E Find Fish",findFishSub:"Find which lakes hold a species, near you.",
   modeAny:"Anywhere the fish are",modeStocked:"Stocked lakes only",
@@ -377,7 +379,6 @@ const I18N={
   saveSpot:"Save spot",
   spotsFull:"Spot list is full (50)",
   noSpots:"No spots yet. Tap + New Spot to mark the map centre, or press and hold anywhere on the map.",
-  cancel:"Cancel",
   trailsTitle:"Trails",
   currentTrail:"Current trail",
   saveTrail:"Save trail",
@@ -400,7 +401,7 @@ const I18N={
   openData:"Saskatchewan GeoHub",openDataSub:"The datasets behind this app",
   footerSources:"Stocking, water and species data: Saskatchewan Ministry of Environment. Place names: Natural Resources Canada. Weather and alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Saskatchewan application. Always confirm the current regulations before you fish.",
-  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",emptyHidden:"Not shown: {n} with no stocking, species or special rule on record.",emptyShow:"Show",emptyShown:"Included: {n} with no stocking, species or special rule on record.",emptyHide:"Hide",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
+  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",emptyHidden:"Not shown: {n} with no stocking, species or special rule on record.",emptyShow:"Show",emptyShown:"Included: {n} with no stocking, species or special rule on record.",emptyHide:"Hide",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Saskatchewan lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
   myFishingTrips:"My Fishing Trips",tripsCount:"trips",
   settings:"Settings",helpAbout:"Help and about",withinKm:"Within {n} km",
@@ -740,6 +741,8 @@ const I18N={
   fishOnlineSub:"Renseignements gouvernementaux sur les lacs",fishOnlineSub2:"Renseignements et cartes du gouvernement",
   lakesNearYou:"Lacs pr\u00e8s de vous",sortedByDrive:"Tri\u00e9s selon la distance \u00e0 parcourir.",within:"Dans un rayon de",
   myLakesSub:"Vos lacs et parcs enregistr\u00e9s. Touchez \u2606 sur un lac ou un parc pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
+  planTitle:"Planifier une sortie",planChange:"Modifier la sortie",planSub:"Choisissez vos dates et la distance.",planFrom:"Point de départ",planFromPh:"Entrez une ville",planFromMe:"Ma position, ou une ville",planGotMe:"Votre position est utilisée.",planNoLoc:"Position introuvable. Entrez plutôt une ville.",planStart:"Premier jour",planEnd:"Dernier jour",planFar:"Distance",planFish:"Poisson",planLaunchTick:"Rampe de mise à l’eau à proximité",planCampTick:"Camping à proximité",planGo:"Trouver des lacs",planWait:"Chargement des lacs en cours. Réessayez dans un instant.",planPast:"Ces dates sont passées. Choisissez-en d’autres.",planOrder:"Le dernier jour est avant le premier.",planLong:"Une sortie peut durer jusqu’à {n} jours.",planNoTown:"Aucune ville nommée « {q} ». Vérifiez l’orthographe.",planRange:"{a} au {b}",planRangeMonth:"{a} au {b} {m}",planNear:", près de {town}",planNearMe:", près de vous",planBest:"Meilleurs jours de pêche de votre sortie",planMoon:"Les étoiles suivent la lune. C’est une tradition, pas une promesse de poisson.",planLakes:"Lacs pour cette sortie",planLakeOne:"lac",planLakeMany:"lacs",planOfTown:"{d} de {town}",planOfMe:"{d} de vous",planStocked:"{n} ensemencés en {y}",planLaunch:"Rampe de mise à l’eau",planLaunchKm:"Rampe de mise à l’eau à {d}",planNoLaunch:"Aucune rampe répertoriée à moins de {n} km",planNoCamp:"Aucun camping répertorié à moins de {n} km",planSee:"Voir le lac",planAddLake:"Ajouter",planIn:"Dans ma sortie",planFull:"Une sortie peut compter jusqu’à {n} lacs.",planNone:"Aucun lac ensemencé ne correspond. Essayez une plus grande distance, un autre poisson, ou décochez une case.",planMore:"Afficher {n} autres lacs",planLines:"Les distances sont à vol d’oiseau. La route est plus longue. « À proximité » : une rampe à moins de {a} km ou un camping à moins de {b} km. Cette rampe peut être sur un autre plan d’eau : vérifiez avant de partir.",planAway:"Aussi dans votre sortie (touchez pour retirer)",planSaveOne:"Enregistrer la sortie (1 lac)",planSaveN:"Enregistrer la sortie ({n} lacs)",planSaved:"Sortie enregistrée.",planNext:"Ma prochaine sortie",planNextMany:"Mes prochaines sorties",planInDays:"Dans {n} jours",planTomorrow:"Demain",planNow:"En cours",planOpenPlan:"Ouvrir ce plan",planWx:"Météo",planWxLater:"S’affiche environ {n} jours avant le départ",planWxLoading:"Chargement des prévisions…",planWxNotYet:"Les prévisions ne couvrent pas encore vos dates",planWxNone:"Pas de prévisions pour l’instant. Il faut du réseau.",planWxSaved:"Enregistré : {when}.",planWxRest:"Les jours suivants s’afficheront à l’approche de la date.",planWxSource:"Source des données : Environnement et Changement climatique Canada.",planFromLake:"À {d} du lac",planBooking:"Réserver",planRules:"Règlements : Guide de pêche de la Saskatchewan",planSeason:"Vérifiez que la saison est ouverte à vos dates",planOpen:"Ouvrir",planStartTrip:"Démarrer une sortie",planOpenTrip:"Ouvrir ma sortie de pêche",planBring:"Quoi apporter",planBringSub:"Votre liste",planOf:"{a} sur {b}",planSoon:"Le {d}, un bouton vert « Démarrer une sortie » s’affichera ici.",planSend:"Envoyer à un ami",planOffline:"Enregistré sur votre téléphone : vous pouvez l’ouvrir au lac sans réseau.",planDelete:"Supprimer le plan",planDelAsk:"Supprimer ce plan?",planDeleted:"Plan supprimé.",planAnother:"Planifier une autre sortie",planPastTitle:"Plans passés",planAgain:"Réutiliser",planTextTitle:"Sortie de pêche :",
+  photoAdd:"Ajouter une photo",photoAddForm:"📷 Ajouter une photo",photoChange:"Changer la photo",photoRemove:"Retirer la photo",photoRemoveSure:"Touchez encore pour retirer la photo",photoRemoved:"Photo retirée.",photoShare:"Partager l’image",photoFriend:"Ce que voit un ami",photoLake:"Afficher le nom du lac",photoLakeNote:"Désactivé à moins que vous l’activiez : votre coin reste le vôtre. Les photos restent sur votre téléphone.",photoDone:"Fermer",photoSaved:"Photo enregistrée.",photoSaveFail:"La photo n’a pas pu être enregistrée. Votre prise est intacte.",photoBad:"L’application n’a pas pu lire cette image. Essayez-en une autre.",photoGone:"Cette photo n’est pas sur cet appareil.",photoAlt:"Photo de votre prise : {fish}",photoChosen:"La photo choisie",photoDownloaded:"Image enregistrée dans vos téléchargements.",photoShareFail:"Impossible de partager l’image.",
   tripsCatches:"Sorties et prises",logbookSub:"Votre carnet, conserv\u00e9 sur cet appareil.",
   findFishHead:"\uD83D\uDD0E Trouver du poisson",findFishSub:"Trouvez les lacs o\u00f9 vit une esp\u00e8ce, pr\u00e8s de vous.",
   modeAny:"Partout o\u00f9 vit le poisson",modeStocked:"Lacs ensemenc\u00e9s seulement",
@@ -783,7 +786,6 @@ const I18N={
   spotsFull:"Liste pleine (50)",
   noSpots:"Aucun lieu pour l'instant. Appuyez sur + Nouveau lieu pour marquer le centre de la carte, ou maintenez votre doigt sur la carte.",
   tapMapForSpot:"Touchez la carte pour marquer un lieu.",
-  cancel:"Annuler",
   trailsTitle:"Trac\u00e9s",
   currentTrail:"Trac\u00e9 en cours",
   saveTrail:"Enregistrer le trac\u00e9",
@@ -806,7 +808,7 @@ const I18N={
   openData:"GeoHub de la Saskatchewan",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
   footerSources:"Données d’ensemencement, de plans d’eau et d’espèces : ministère de l’Environnement de la Saskatchewan. Toponymes : Ressources naturelles Canada. Météo et alertes : Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de la Saskatchewan. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
-  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",emptyHidden:"Non affichés : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyShow:"Afficher",emptyShown:"Inclus : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyHide:"Masquer",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
+  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",emptyHidden:"Non affichés : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyShow:"Afficher",emptyShown:"Inclus : {n} sans ensemencement, espèce ni règlement spécial au dossier.",emptyHide:"Masquer",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de la Saskatchewan",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
   myFishingTrips:"Mes sorties de p\u00eache",tripsCount:"sorties",
   settings:"Param\u00e8tres",helpAbout:"Aide et \u00e0 propos",withinKm:"Dans un rayon de {n}\u00a0km",
@@ -867,7 +869,7 @@ function translateStaticUI(){
    province is marked SASKATCHEWAN. Saved-data names start "sksl-" (Ontario and
    Manitoba share an older prefix) so the three test sites can share one web address
    without reading each other's trips. */
-const APP_VERSION="sk-v1k";
+const APP_VERSION="sk-v1l";
 /* SASKATCHEWAN. The province's angling page is the stable address: the
    Anglers Guide PDF linked from it changes address every year, and a link
    that silently opens last year's guide is worse than one more tap. */
@@ -914,6 +916,7 @@ function storeSave(k,text){
  try{localStorage.setItem(k,text);delete unsavedStore[k];return true}
  catch(e){unsavedStore[k]=text;if(!nativeBridge("persistStore"))toast(t("storageFull"));return false}
 }
+let plans=[];
 let trips=storedList("sksl-trips"),recentLakes=storedList("sksl-recent");
 let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedList("sksl-favorites"));
 const $=id=>document.getElementById(id);
@@ -2891,6 +2894,7 @@ async function loadTripData(){
  }catch(e){ /* not built; the Camping view says so and lake sheets carry no parks card */ }
  if(currentView==="explore"&&exploreMode==="camping")renderCamping();
  if(currentView==="favorites")renderFavParks();
+ if(currentView==="trips")renderTrips();
 }
 
 /* ---------------------------------------------------------------------------
@@ -4215,7 +4219,7 @@ function defaultChecklist(){return CHECKLIST_KEYS.map((k,i)=>({id:i+1,key:k,done
 function checklistLabel(item){return item.key?t("chk_"+item.key):(item.label||"")}
 
 function tripLake(tr){return lakes.find(l=>l.key===tr.lakeKey)}
-function startTrip(l){
+function startTrip(l,list){
  /* Tapping "Start a fishing trip" twice on the same lake used to make two
     trips, and nothing on the lake sheet showed one was already running — so
     a stray tap left an empty duplicate in the logbook forever. If a trip for
@@ -4223,8 +4227,271 @@ function startTrip(l){
  const open=trips.find(x=>!x.ended&&x.lakeKey===l.key);
  if(open){$("sheet").classList.add("hidden");openTrip(open.id);toast(t("tripAlreadyOpen"));return}
  const trip={id:Date.now(),lakeKey:l.key,lakeName:l.name,lat:l.lat,lon:l.lon,fmz:l.fmz||null,
-  started:new Date().toISOString(),ended:null,catches:[],notes:"",checklist:defaultChecklist()};
+  started:new Date().toISOString(),ended:null,catches:[],notes:"",checklist:list?list.map(i=>Object.assign({},i)):defaultChecklist()};
  trips.unshift(trip);saveTrips();$("sheet").classList.add("hidden");openTrip(trip.id);
+}
+
+/* ---- Catch photos (v8n) ------------------------------------------------
+   One picture per catch. It is made smaller on the phone, which also drops
+   the position the camera wrote into the file, and it is kept where the
+   logbook is kept: a file in the app's Documents folder (see PhotoStore in
+   StorageBridge.swift), or the browser's own store on the website. A catch
+   holds only the photo's id, so the logbook itself stays small. */
+const PHOTO_MAX=1280,PHOTO_Q=0.8,PHOTO_ID=/^[a-z0-9]{4,40}$/,PHOTO_BRAND="Saskatchewan Stocked Lakes";
+const photoUrls=new Map(),photoWaiters={};
+let photoDbP=null,photoPending=null;
+function photoNewId(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function photoDb(){
+ return photoDbP||(photoDbP=new Promise((res,rej)=>{
+  const r=indexedDB.open("sksl-photos",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("photos");
+  r.onsuccess=()=>res(r.result);r.onerror=()=>{photoDbP=null;rej(r.error)};
+ }));
+}
+function photoIdb(mode,fn){
+ return photoDb().then(db=>new Promise((res,rej)=>{
+  const tx=db.transaction("photos",mode),rq=fn(tx.objectStore("photos"));
+  tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=tx.onabort=()=>rej(tx.error);
+ }));
+}
+function photoB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(blob)})}
+function photoFromB64(b64){const s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:"image/jpeg"})}
+function photoForgetUrl(id){const u=photoUrls.get(id);if(u){URL.revokeObjectURL(u);photoUrls.delete(id)}}
+/* iOS answers a save here; no answer in 15 seconds counts as not saved. */
+window.__nativePhotoSaved=(id,ok)=>{const w=photoWaiters[id];if(w){delete photoWaiters[id];w(!!ok)}};
+window.__nativeShareFailed=()=>toast(t("photoShareFail"));
+async function photoPut(id,blob){
+ if(!PHOTO_ID.test(id))throw new Error("photo id");
+ const br=nativeBridge("photoStore");
+ if(br){
+  const data=await photoB64(blob);
+  const ok=await new Promise(res=>{
+   photoWaiters[id]=res;
+   setTimeout(()=>{if(photoWaiters[id]){delete photoWaiters[id];res(false)}},15000);
+   br.postMessage({op:"save",id,data});
+  });
+  if(!ok)throw new Error("photo not saved");
+ }else await photoIdb("readwrite",s=>s.put(blob,id));
+ photoForgetUrl(id);
+}
+async function photoGet(id){
+ if(!PHOTO_ID.test(String(id)))return null;
+ try{
+  if(nativeBridge("photoStore")){
+   const r=await fetch("__storage/photos/"+id+".jpg",{cache:"no-store"});
+   return r.ok?new Blob([await r.arrayBuffer()],{type:"image/jpeg"}):null;
+  }
+  return (await photoIdb("readonly",s=>s.get(id)))||null;
+ }catch(e){return null}
+}
+function photoDel(id){
+ if(!PHOTO_ID.test(String(id)))return;
+ photoForgetUrl(id);
+ const br=nativeBridge("photoStore");
+ if(br){try{br.postMessage({op:"delete",id})}catch(e){}}
+ else photoIdb("readwrite",s=>s.delete(id)).catch(()=>{});
+}
+function photoForget(list){(list||[]).forEach(c=>{if(c&&c.photo)photoDel(c.photo)})}
+async function photoUrl(id){
+ if(photoUrls.has(id))return photoUrls.get(id);
+ const b=await photoGet(id);if(!b)return "";
+ if(!photoUrls.has(id))photoUrls.set(id,URL.createObjectURL(b));
+ return photoUrls.get(id);
+}
+function photoFill(root){
+ root.querySelectorAll("img[data-photo]").forEach(async img=>{
+  const u=await photoUrl(img.dataset.photo);
+  if(u)img.src=u;else{const box=img.closest(".catchPhoto");if(box)box.classList.add("missing")}
+ });
+}
+function photoLoad(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("image"));i.src=src})}
+function photoCanvasBlob(c){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("canvas")),"image/jpeg",PHOTO_Q))}
+async function photoShrink(file){
+ const src=URL.createObjectURL(file);
+ try{
+  const img=await photoLoad(src),k=Math.min(1,PHOTO_MAX/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return await photoCanvasBlob(c);
+ }finally{URL.revokeObjectURL(src)}
+}
+/* The phone's own sheet: take a photo or pick one. Nothing happens on Cancel. */
+function photoPick(){
+ return new Promise(res=>{
+  let inp=$("photoPick");
+  if(!inp){
+   inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.id="photoPick";inp.className="photoPick";
+   inp.tabIndex=-1;inp.setAttribute("aria-hidden","true");document.body.appendChild(inp);
+  }
+  inp.value="";
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];res(f||null)};
+  inp.click();
+ });
+}
+async function photoChoose(){
+ const f=await photoPick();if(!f)return null;
+ try{return await photoShrink(f)}catch(e){toast(t("photoBad"));return null}
+}
+function photoPendingClear(){if(photoPending){URL.revokeObjectURL(photoPending.url);photoPending=null}}
+
+/* ---- on a catch ---- */
+function catchPhotoMarkup(c){
+ const has=!!c.photo&&PHOTO_ID.test(String(c.photo));
+ return `${has?`<button type="button" class="catchPhoto" data-sharephoto="${esc(c.id)}" aria-label="${t("photoShare")}"><img data-photo="${esc(c.photo)}" alt="${esc(t("photoAlt").replace("{fish}",speciesLabel(c.species)))}"><span class="photoGone">${t("photoGone")}</span></button>`:""}
+  <div class="catchSpotRow"><button type="button" class="catchSpotBtn" data-addphoto="${esc(c.id)}">${t(has?"photoChange":"photoAdd")}</button>${has?`<button type="button" class="catchSpotBtn" data-sharephoto="${esc(c.id)}">${t("photoShare")}</button>`:""}</div>`;
+}
+function catchFormPhoto(tr){
+ const p=photoPending&&photoPending.trip===tr.id?photoPending:null;
+ return `<div class="formPhoto">${p?`<img src="${esc(p.url)}" alt="${t("photoChosen")}">`:""}<button type="button" id="formPhotoBtn" class="formPhotoBtn">${t(p?"photoChange":"photoAddForm")}</button>${p?`<button type="button" id="formPhotoDrop" class="formPhotoBtn">${t("photoRemove")}</button>`:""}</div>`;
+}
+/* Redraw the trip, keeping whatever is half typed in the catch form. */
+function photoRedraw(trip){
+ if(tripTabFor!==trip.id||tripTab!=="catches"||$("tripSheet").classList.contains("hidden"))return;
+ const ids=["catchSpecies","catchSpeciesOther","catchSize","catchWeight","catchDisposition","catchNotes"],keep={};
+ ids.forEach(i=>{const e=$(i);if(e)keep[i]=e.value});
+ openTrip(trip.id);
+ ids.forEach(i=>{const e=$(i);if(e&&keep[i]!=null)e.value=keep[i]});
+ const sel=$("catchSpecies"),other=$("catchSpeciesOther");
+ if(sel&&other)other.classList.toggle("hidden",sel.value!=="__other");
+}
+function wireFormPhoto(trip){
+ const draw=()=>{const box=document.querySelector("#tripDetail .formPhoto");if(box){box.outerHTML=catchFormPhoto(trip);wireFormPhoto(trip)}};
+ const add=$("formPhotoBtn"),drop=$("formPhotoDrop");
+ if(add)add.onclick=async()=>{
+  const blob=await photoChoose();if(!blob)return;
+  photoPendingClear();photoPending={trip:trip.id,blob,url:URL.createObjectURL(blob)};draw();
+ };
+ if(drop)drop.onclick=()=>{photoPendingClear();draw()};
+}
+/* The fish is saved first and the photo joins it: a photo that will not
+   save must never cost the catch. */
+function catchPhotoAfterAdd(trip,c){
+ const p=photoPending;if(!p||p.trip!==trip.id)return;
+ photoPending=null;
+ const id=photoNewId();
+ photoPut(id,p.blob).then(()=>{
+  if(trip.catches.includes(c)){c.photo=id;saveTrips()}else photoDel(id);
+ },()=>toast(t("photoSaveFail"))).then(()=>{URL.revokeObjectURL(p.url);photoRedraw(trip)});
+}
+function wireCatchPhotos(trip){
+ const root=$("tripDetail"),find=id=>trip.catches.find(x=>String(x.id)===id);
+ photoFill(root);
+ root.querySelectorAll("[data-addphoto]").forEach(b=>b.onclick=async()=>{
+  const c=find(b.dataset.addphoto);if(!c)return;
+  const blob=await photoChoose();if(!blob)return;
+  const id=photoNewId(),old=c.photo;
+  try{await photoPut(id,blob)}catch(e){return toast(t("photoSaveFail"))}
+  if(!trip.catches.includes(c))return photoDel(id);
+  c.photo=id;saveTrips();if(old)photoDel(old);
+  photoRedraw(trip);toast(t("photoSaved"));
+ });
+ root.querySelectorAll("[data-sharephoto]").forEach(b=>b.onclick=()=>{const c=find(b.dataset.sharephoto);if(c)photoShareOpen(trip,c)});
+ wireFormPhoto(trip);
+}
+
+/* ---- the picture a friend gets ---- */
+function photoTitle(c){const len=lenOut(c.lenCm);return speciesLabel(c.species)+(len!=null?", "+num1(len)+" "+lenUnit():"")}
+function photoSub(trip,c,withLake){
+ const d=new Date(c.time).toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{year:"numeric",month:"long",day:"numeric"});
+ return withLake&&trip.lakeName?d+" \u2022 "+trip.lakeName:d;
+}
+/* The photo over a navy band: fish and length, the date, the app's name.
+   The lake is named only when asked for. */
+async function photoCard(trip,c,withLake){
+ const blob=await photoGet(c.photo);if(!blob)return null;
+ const src=URL.createObjectURL(blob);
+ try{
+  const img=await photoLoad(src),W=1080,band=262,ph=Math.round(Math.min(W*img.naturalHeight/img.naturalWidth,1350));
+  const cv=document.createElement("canvas");cv.width=W;cv.height=ph+band;
+  const g=cv.getContext("2d"),sh=Math.min(img.naturalHeight,img.naturalWidth*ph/W);
+  g.drawImage(img,0,(img.naturalHeight-sh)/2,img.naturalWidth,sh,0,0,W,ph);
+  g.fillStyle="#13263C";g.fillRect(0,ph,W,band);
+  const sans="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  const line=(text,y,weight,family,size,color)=>{
+   let s=size;g.font=`${weight} ${s}px ${family}`;
+   while(g.measureText(text).width>W-96&&s>22){s-=2;g.font=`${weight} ${s}px ${family}`}
+   g.fillStyle=color;g.fillText(text,48,y);
+  };
+  line(photoTitle(c),ph+88,700,"'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif",58,"#fff");
+  line(photoSub(trip,c,withLake),ph+148,500,sans,36,"#C6D8E8");
+  line(PHOTO_BRAND,ph+214,800,sans,36,"#8AD720");
+  return await photoCanvasBlob(cv);
+ }catch(e){return null}
+ finally{URL.revokeObjectURL(src)}
+}
+async function photoSend(blob){
+ const name="catch.jpg",br=nativeBridge("shareImage");
+ if(br){try{br.postMessage({filename:name,data:await photoB64(blob)});return}catch(e){}}
+ try{
+  const file=new File([blob],name,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+ }catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t("photoDownloaded"));
+}
+function photoShareOpen(trip,c){
+ const box=document.createElement("div");
+ box.className="onboarding photoShare";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",t("photoFriend"));
+ box.innerHTML=`<div class="onboardCard"><h2>${t("photoFriend")}</h2>
+  <div class="photoPrev"><img alt="${esc(photoTitle(c))}"><p>${t("photoGone")}</p></div>
+  <label class="photoLake"><input type="checkbox" id="photoLakeBox"><span>${t("photoLake")}</span></label>
+  <p class="planNote">${t("photoLakeNote")}</p>
+  <button type="button" class="planGo" id="photoSend" disabled>${t("photoShare")}</button>
+  <button type="button" class="planLight wide" id="photoClose">${t("photoDone")}</button>
+  <button type="button" class="photoRemove" id="photoRemove">${t("photoRemove")}</button></div>`;
+ const q=s=>box.querySelector(s),back=document.activeElement;
+ let cur=null,url="",turn=0,armed=false;
+ const close=()=>{if(url)URL.revokeObjectURL(url);box.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true})};
+ const draw=async()=>{
+  const mine=++turn,b=await photoCard(trip,c,q("#photoLakeBox").checked);
+  if(mine!==turn||!box.isConnected)return;
+  if(url)URL.revokeObjectURL(url);
+  cur=b;url=b?URL.createObjectURL(b):"";
+  q(".photoPrev").classList.toggle("missing",!b);
+  if(b)q(".photoPrev img").src=url;
+  q("#photoSend").disabled=!b;
+ };
+ q("#photoLakeBox").onchange=draw;
+ q("#photoSend").onclick=()=>{if(cur)photoSend(cur)};
+ q("#photoClose").onclick=close;
+ q("#photoRemove").onclick=()=>{
+  if(!armed){armed=true;q("#photoRemove").textContent=t("photoRemoveSure");return}
+  photoDel(c.photo);delete c.photo;saveTrips();close();photoRedraw(trip);toast(t("photoRemoved"));
+ };
+ box.onclick=e=>{if(e.target===box)close()};
+ box.onkeydown=e=>{if(e.key==="Escape")close()};
+ document.body.appendChild(box);q("#photoClose").focus();draw();
+}
+
+/* ---- in the backup ---- */
+function photoIdsInUse(){
+ const s=new Set();
+ trips.forEach(tr=>(tr.catches||[]).forEach(c=>{if(c&&c.photo&&PHOTO_ID.test(String(c.photo)))s.add(String(c.photo))}));
+ return [...s];
+}
+async function photosForBackup(){
+ const out={};
+ for(const id of photoIdsInUse()){const b=await photoGet(id);if(b)try{out[id]=await photoB64(b)}catch(e){}}
+ return out;
+}
+/* After a restore the logbook is the backup's, so its photos are put back
+   and any that no catch points at any more are removed. This is the only
+   place photos are removed in bulk. */
+async function photosAfterRestore(d){
+ const got=d&&d.photos&&typeof d.photos==="object"&&!Array.isArray(d.photos)?d.photos:{};
+ for(const id of Object.keys(got)){
+  if(!PHOTO_ID.test(id)||typeof got[id]!=="string")continue;
+  try{await photoPut(id,photoFromB64(got[id]))}catch(e){}
+ }
+ const keep=photoIdsInUse(),br=nativeBridge("photoStore");
+ if(br){try{br.postMessage({op:"prune",keep})}catch(e){}}
+ else try{
+  const keys=await photoIdb("readonly",s=>s.getAllKeys());
+  for(const k of keys)if(!keep.includes(String(k)))await photoIdb("readwrite",s=>s.delete(k));
+ }catch(e){}
+ [...photoUrls.keys()].forEach(photoForgetUrl);
+ const open=trips.find(x=>x.id===tripTabFor);if(open)photoRedraw(open);
 }
 
 /* Which tab the trip sheet opens on. Reset per trip rather than kept globally:
@@ -4242,6 +4509,7 @@ let confirmTripId=null;
 function clearCatchState(){editingCatchId=null;confirmDeleteId=null}
 
 function deleteTrip(id){
+ photoForget((trips.find(x=>x.id===id)||{}).catches);
  trips=trips.filter(x=>x.id!==id);
  saveTrips();
  confirmTripId=null;
@@ -4275,7 +4543,7 @@ function catchSpotMarkup(c,trip){
  const lk=String(trip.lakeKey||"");
  const existing=c.spotId&&getSpots(lk).some(x=>x.id===c.spotId);
  if(existing)return `<span class="catchSpotDone" style="display:inline;font-size:12px;font-weight:800;color:#27AE60;margin:0">${t("catchMarked")}</span>`;
- return `<button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-spotfromcatch="${c.id}" data-triplake="${esc(lk)}">${t("saveCatchAsSpot")}</button>`;
+ return `<button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-spotfromcatch="${esc(c.id)}" data-triplake="${esc(lk)}">${t("saveCatchAsSpot")}</button>`;
 }
 function viewCatchOnMap(tripId,catchId){
  const trip=trips.find(x=>String(x.id)===String(tripId));if(!trip)return;
@@ -4338,12 +4606,12 @@ function catchRowMarkup(c,active,trip){
   ${c.edited?`<span class="catchNote">${t("editedMark")}</span>`:""}
   ${c.disposition==="Kept"?`<span>🍽️ ${t("checkEatingAdvice")}</span>`:""}
   ${confirming?`<div class="confirmRow"><span class="confirmAsk">${t("deleteCatchAsk")}</span>
-    <button data-confirmdel="${c.id}" class="dangerBtn" style="width:auto;height:auto;border:1px solid #E4B6B0;background:#C0392B;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;line-height:1.2">${t("delete")}</button>
-    <button data-canceldel="${c.id}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}</div>
-  ${c.location&&trip?`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-viewcatch="${c.id}">${t("viewOnMap")}</button>${catchSpotMarkup(c,trip)}</div>`:`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><span class="catchNoLoc" style="display:inline;font-size:11.5px;color:#5B6B7C;margin:0">${t("noCatchLocation")}</span></div>`}
+    <button data-confirmdel="${esc(c.id)}" class="dangerBtn" style="width:auto;height:auto;border:1px solid #E4B6B0;background:#C0392B;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;line-height:1.2">${t("delete")}</button>
+    <button data-canceldel="${esc(c.id)}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}${catchPhotoMarkup(c)}</div>
+  ${c.location&&trip?`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-viewcatch="${esc(c.id)}">${t("viewOnMap")}</button>${catchSpotMarkup(c,trip)}</div>`:`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><span class="catchNoLoc" style="display:inline;font-size:11.5px;color:#5B6B7C;margin:0">${t("noCatchLocation")}</span></div>`}
   ${active&&!confirming?`<div class="rowActions">
-   <button data-editcatch="${c.id}" aria-label="${t("editCatch")}" title="${t("editCatch")}">✎</button>
-   <button data-delcatch="${c.id}" aria-label="${t("deleteCatch")}" title="${t("deleteCatch")}">×</button>
+   <button data-editcatch="${esc(c.id)}" aria-label="${t("editCatch")}" title="${t("editCatch")}">✎</button>
+   <button data-delcatch="${esc(c.id)}" aria-label="${t("deleteCatch")}" title="${t("deleteCatch")}">×</button>
   </div>`:""}</div>`;
 }
 
@@ -4381,6 +4649,7 @@ function catchFormMarkup(tr){
   </select>
   <textarea id="catchNotes" placeholder="${t("catchNotesPh")}">${esc(editing&&editing.notes?editing.notes:"")}</textarea>
   ${editing?"":`<label class="checkline"><input id="catchLocation" type="checkbox"${localStorage.getItem("sksl-catch-gps")==="0"?"":" checked"}> ${t("saveCatchLocation")}</label>`}
+  ${editing?"":catchFormPhoto(tr)}
   <button id="addCatch">${editing?t("saveCatch"):t("addCatch")}</button>
  </div>`;
 }
@@ -4396,9 +4665,9 @@ function checklistMarkup(tr){
  return `<div class="checklistHead"><h3>${t("checklist")}</h3><span class="pill">${done}/${list.length}</span></div>
  <p class="setNote">${t("checklistNote")}</p>
  <div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}">
-   <input type="checkbox" data-chk="${i.id}"${i.done?" checked":""}${locked?" disabled":""}>
+   <input type="checkbox" data-chk="${esc(i.id)}"${i.done?" checked":""}${locked?" disabled":""}>
    <span>${esc(checklistLabel(i))}</span>
-   ${i.key||locked?"":`<button data-delchk="${i.id}" aria-label="${t("removeItem")}">×</button>`}
+   ${i.key||locked?"":`<button data-delchk="${esc(i.id)}" aria-label="${t("removeItem")}">×</button>`}
   </label>`).join("")}</div>
  ${locked?`<p class="setNote">${t("checklistLocked")}</p>`:`<div class="formrow addItemRow">
   <input id="newChkItem" placeholder="${t("addItemPh")}" aria-label="${t("addItemPh")}">
@@ -4469,6 +4738,7 @@ function openTrip(id){
   });
   document.querySelectorAll("[data-canceldel]").forEach(b=>b.onclick=()=>{confirmDeleteId=null;openTrip(id)});
   document.querySelectorAll("[data-confirmdel]").forEach(b=>b.onclick=()=>{
+   photoForget(trip.catches.filter(c=>c.id===Number(b.dataset.confirmdel)));
    trip.catches=trip.catches.filter(c=>c.id!==Number(b.dataset.confirmdel));
    confirmDeleteId=null;saveTrips();openTrip(id);toast(t("catchDeleted"));
   });
@@ -4489,6 +4759,7 @@ function openTrip(id){
    if(sel.value==="__other")other.focus();
   };
   const ac=$("addCatch");if(ac)ac.onclick=()=>addCatch(id);
+  wireCatchPhotos(trip);
  }else if(tab==="checklist"){
   document.querySelectorAll("[data-chk]").forEach(b=>b.onchange=()=>{
    const item=trip.checklist.find(i=>i.id===Number(b.dataset.chk));
@@ -4550,7 +4821,7 @@ function addCatch(id){
  const finish=(loc)=>{
   trip.catches.unshift({id:Date.now(),species,lenCm,wtKg,disposition,notes,
    time:new Date().toISOString(),location:loc});
-  saveTrips();openTrip(id);
+  saveTrips();catchPhotoAfterAdd(trip,trip.catches[0]);openTrip(id);
   maybeAskForReview();
  };
  const gps=$("catchLocation");
@@ -4605,17 +4876,343 @@ function maybeAskForReview(){
  const earnedByCatches=catches>=3;
  const earnedByReading=sheets>=REVIEW_SHEETS_NEEDED&&days>=REVIEW_DAYS_NEEDED;
  if(!earnedByCatches&&!earnedByReading)return;
- try{ localStorage.setItem("sksl-review-asked","1"); }catch(e){}
+ try{ localStorage.setItem("sksl-review-asked","1");durableSoon(); }catch(e){}
  /* Let whatever triggered it finish rendering first: the prompt should land
     on a settled screen, not on top of a half-drawn sheet. */
  setTimeout(()=>{ try{ bridge.postMessage({}); }catch(e){} },1200);
 }
 
+/* ---- Plan a trip (v8l) -------------------------------------------------
+   Dates, a starting point and a distance in; stocked lakes out, each with the
+   nearest launch and somewhere to camp. A saved plan sits on the Trips tab
+   and becomes an ordinary fishing trip on the day.
+   Everything is worked out on the phone from the bundled files; only the
+   forecast needs a signal. Distances are straight lines, like the rest of the
+   app. "My location" is remembered as just that: the coordinates themselves
+   are never written into a plan, so they are not in a backup either. */
+const PLAN_KM=[25,50,100,200],PLAN_LAUNCH_KM=2,PLAN_CAMP_KM=20,PLAN_MAX_DAYS=14,PLAN_MAX_LAKES=5,PLAN_PAGE=10,PLAN_WX_DAYS=6;
+const PLAN_CHEVRON=CAMP_CHEVRON;
+let planForm=null,planStep="form",planFound=null,planShown=PLAN_PAGE,planFormOpen=false,planChkOpen=null,planCardOpen=null;
+function planISO(d){const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+/* Noon, so a clock change never moves a day. */
+function planDate(s){const a=String(s).split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12)}
+function planAdd(s,n){const d=planDate(s);d.setDate(d.getDate()+n);return planISO(d)}
+function planGap(a,b){return Math.round((planDate(b)-planDate(a))/86400000)}
+function planValid(p){
+ const day=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s)&&planISO(planDate(s))===s;
+ return !!(p&&typeof p==="object"&&p.id!=null&&day(p.start)&&day(p.end)&&p.start<=p.end&&planGap(p.start,p.end)<PLAN_MAX_DAYS&&Array.isArray(p.lakes)&&p.lakes.length&&p.lakes.every(x=>x&&typeof x==="object"&&x.key!=null));
+}
+function readPlans(){
+ return storedJSON("sksl-plans",[]).filter(planValid).map(p=>Object.assign(p,{from:typeof p.from==="string"?p.from:"",checklist:Array.isArray(p.checklist)?p.checklist.filter(i=>i&&typeof i==="object"):defaultChecklist()}));
+}
+function savePlans(){storeSave("sksl-plans",JSON.stringify(plans));persistDurable()}
+function planLocale(){return appLang==="fr"?"fr-CA":"en-CA"}
+function planRange(a,b,year){
+ const x=planDate(a),y=planDate(b),yr=year?{year:"numeric"}:{},f=(d,o)=>d.toLocaleDateString(planLocale(),o);
+ if(a===b)return f(x,Object.assign({weekday:"short",month:"short",day:"numeric"},yr));
+ if(x.getMonth()===y.getMonth()&&x.getFullYear()===y.getFullYear()){
+  const m=f(x,{month:"short"}),tail=year?(appLang==="fr"?" ":", ")+y.getFullYear():"";
+  return t("planRangeMonth").replace("{m}",m).replace("{a}",x.getDate()).replace("{b}",y.getDate())+tail;
+ }
+ const first=f(x,Object.assign({month:"short",day:"numeric"},x.getFullYear()!==y.getFullYear()?yr:{}));
+ return t("planRange").replace("{a}",first).replace("{b}",f(y,Object.assign({month:"short",day:"numeric"},yr)));
+}
+function planStars(a,b){
+ let out="";
+ for(let s=a;s<=b;s=planAdd(s,1)){
+  const d=planDate(s),n=solunarRating(d);
+  out+=`<div class="planDay${n===4?" top":""}"><small>${esc(d.toLocaleDateString(planLocale(),{weekday:"short"}))}</small><b>${d.getDate()}</b>${solunarStars(n)}</div>`;
+ }
+ return `<div class="planDays">${out}</div>`;
+}
+/* Friday to Sunday, the next one that has not started. */
+function planNewForm(){
+ const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));
+ const start=planISO(d);
+ return {id:null,from:"",start,end:planAdd(start,2),km:50,sp:"",launch:false,camp:false,picks:[]};
+}
+function planCentre(f){
+ if(!f.from)return userLoc;
+ const p=placeByName(f.from);return p?[p.lat,p.lon]:null;
+}
+function planNearest(list,lat,lon,km,keep){
+ const dLat=km/111+0.02,dLon=km/(111*Math.cos(rad(lat)))+0.02;let best=null;
+ for(const x of list){
+  if(Math.abs(x.lat-lat)>dLat||Math.abs(x.lon-lon)>dLon||(keep&&!keep(x)))continue;
+  const d=distance(lat,lon,x.lat,x.lon);
+  if(d<=km&&(!best||d<best.km))best={x,km:d};
+ }
+ return best;
+}
+function planLaunch(l){return planNearest(accessPoints,l.lat,l.lon,PLAN_LAUNCH_KM,a=>/^boat launch$/i.test(a.t||""))  /* Saskatchewan writes "Boat launch" */}
+function planPark(l){return planNearest(parks,l.lat,l.lon,PLAN_CAMP_KM)}
+function planCampground(l){return planNearest(nearbyStays,l.lat,l.lon,PLAN_CAMP_KM,s=>s.kind==="Campground"||s.kind==="RV / trailer park")}
+function planLaunchName(a){return a.n&&a.n!=="Fishing access"&&a.n!==t("accPoint")?a.n:t("planLaunch")}
+function planFind(f,c){
+ const rc=recentlyStocked(),out=[];
+ for(const l of rc.list){
+  const km=distance(c[0],c[1],l.lat,l.lon);
+  if(km>f.km)continue;
+  const spp=recentSpeciesOf(l,rc.cutoff);
+  if(f.sp&&!spp.includes(f.sp))continue;
+  const launch=planLaunch(l);if(f.launch&&!launch)continue;
+  const park=planPark(l),camp=park?null:planCampground(l);if(f.camp&&!park&&!camp)continue;
+  const mine=l.records.filter(r=>!f.sp||r.Species===f.sp),year=Math.max(...mine.map(r=>Number(r.Stocking_Year)||0));
+  const fish=mine.filter(r=>Number(r.Stocking_Year)===year).reduce((n,r)=>n+(Number(r.Number_of_Fish_Stocked)||0),0);
+  out.push({l,km,dir:bearingLabel(c[0],c[1],l.lat,l.lon),spp:f.sp?[f.sp]:spp,year,fish,launch,park,camp});
+ }
+ return out.sort((a,b)=>a.km-b.km);
+}
+function planMapsUrl(x){return `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`}
+
+plans=readPlans();
+
+/* ---- the form ---- */
+function planFormMarkup(){
+ const f=planForm,today=planISO(new Date()),sp=lakes.length?campSpeciesChoices():[];
+ return `<section class="hero planHero" id="planHero"><h2>${t(f.id?"planChange":"planTitle")}</h2><p>${t("planSub")}</p>
+  <label class="planField" for="planFrom"><span>${t("planFrom")}</span></label>
+  <div class="planFromRow"><input type="search" id="planFrom" list="planTowns" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t(userLoc?"planFromMe":"planFromPh")}" value="${esc(f.from)}"><button type="button" id="planMe">${t("myLocation")}</button></div>
+  <datalist id="planTowns"></datalist>
+  <div class="planTwo">
+   <label class="planField"><span>${t("planStart")}</span><input type="date" id="planStart" min="${f.start<today?f.start:today}" value="${f.start}"></label>
+   <label class="planField"><span>${t("planEnd")}</span><input type="date" id="planEnd" min="${f.start}" max="${planAdd(f.start,PLAN_MAX_DAYS-1)}" value="${f.end}"></label>
+   <label class="planField"><span>${t("planFar")}</span><select id="planKm">${PLAN_KM.map(k=>`<option value="${k}"${k===f.km?" selected":""}>${k} km</option>`).join("")}</select></label>
+   <label class="planField"><span>${t("planFish")}</span><select id="planSp"><option value="">${t("allSpecies")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===f.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></label>
+  </div>
+  <label class="planTick"><input type="checkbox" id="planLaunchBox"${f.launch?" checked":""}><span>${t("planLaunchTick")}</span></label>
+  <label class="planTick"><input type="checkbox" id="planCampBox"${f.camp?" checked":""}><span>${t("planCampTick")}</span></label>
+  <button type="button" class="planGo" id="planGo">${t("planGo")}</button>
+  ${f.id||plans.length?`<button type="button" class="planCancel" id="planCancel">${t("cancel")}</button>`:""}
+ </section>`;
+}
+function wirePlanForm(){
+ const f=planForm,from=$("planFrom");
+ from.oninput=()=>{
+  f.from=from.value.trim();
+  const q=normName(from.value);
+  $("planTowns").innerHTML=q.length<2?"":gazetteer.filter(p=>normName(p.name).startsWith(q)).sort((a,b)=>(b.pop||0)-(a.pop||0)).slice(0,6).map(p=>`<option value="${esc(p.name)}"></option>`).join("");
+ };
+ from.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();from.blur()}};
+ $("planMe").onclick=()=>planLocate(()=>{f.from="";renderTrips();toast(t("planGotMe"))});
+ /* An emptied date box goes back to the date it held. */
+ $("planStart").onchange=e=>{
+  const v=e.target.value;if(!v){e.target.value=f.start;return}
+  const len=planGap(f.start,f.end);f.start=v;f.end=planAdd(v,len);
+  $("planEnd").min=v;$("planEnd").max=planAdd(v,PLAN_MAX_DAYS-1);$("planEnd").value=f.end;
+ };
+ $("planEnd").onchange=e=>{if(!e.target.value){e.target.value=f.end;return}f.end=e.target.value};
+ $("planKm").onchange=e=>{f.km=Number(e.target.value)};
+ $("planSp").onchange=e=>{f.sp=e.target.value};
+ $("planLaunchBox").onchange=e=>{f.launch=e.target.checked};
+ $("planCampBox").onchange=e=>{f.camp=e.target.checked};
+ $("planGo").onclick=planSearch;
+ const c=$("planCancel");if(c)c.onclick=()=>{planForm=null;planFormOpen=false;renderTrips();window.scrollTo({top:0})};
+}
+/* The app's own way of finding the person; only the answer to "no position"
+   differs, because the planner can take a town instead. */
+function planLocate(done){
+ if(!nativeBridge("requestLocation")&&!navigator.geolocation)return toast(t("planNoLoc"));
+ locate(done,()=>{renderTrips();toast(t("planNoLoc"))});
+}
+function planSearch(){
+ const f=planForm;
+ if(!lakes.length||!accessLoaded||!parksLoaded||!nearbyLoaded)return toast(t("planWait"));
+ if(f.end<planISO(new Date()))return toast(t("planPast"));
+ if(f.end<f.start)return toast(t("planOrder"));
+ if(planGap(f.start,f.end)>=PLAN_MAX_DAYS)return toast(t("planLong").replace("{n}",PLAN_MAX_DAYS));
+ if(!f.from&&!userLoc)return planLocate(()=>planSearch());
+ const c=planCentre(f);
+ if(!c)return toast(t("planNoTown").replace("{q}",f.from));
+ if(f.from)f.from=placeByName(f.from).name;
+ planFound=planFind(f,c);planShown=PLAN_PAGE;planStep="lakes";
+ renderTrips();window.scrollTo({top:0});
+}
+
+/* ---- the lakes that fit ---- */
+function planLakeRow(x){
+ const on=planForm.picks.some(p=>p.key===x.l.key),from=planForm.from;
+ const spp=x.spp.slice(0,3).map(s=>esc(speciesLabel(s))).join(" • ")+(x.spp.length>3?` <span class="more">+${x.spp.length-3}</span>`:"");
+ const camp=x.park?[parkFullName(x.park.x),x.park.km]:x.camp?[x.camp.x.name,x.camp.km]:null;
+ return `<article class="record planLake"><div class="topline"><div><h4>${esc(x.l.name)}</h4><div class="species">${spp}</div></div><span class="pill">${x.year}</span></div>
+  <div class="planFacts"><span>📍 ${esc((from?t("planOfTown").replace("{town}",from):t("planOfMe")).replace("{d}",kmLabel(x.km)+" "+x.dir))}</span>
+  ${x.fish?`<span>🐟 ${t("planStocked").replace("{n}",num(x.fish)).replace("{y}",x.year)}</span>`:""}
+  <span>🚤 ${x.launch?t("planLaunchKm").replace("{d}",kmLabel(x.launch.km)):t("planNoLaunch").replace("{n}",PLAN_LAUNCH_KM)}</span>
+  <span>🏕️ ${camp?esc(camp[0])+", "+kmLabel(camp[1]):t("planNoCamp").replace("{n}",PLAN_CAMP_KM)}</span></div>
+  <div class="planBtns"><button type="button" class="planLight" data-plansee="${esc(x.l.key)}">${t("planSee")}</button><button type="button" class="${on?"planOn":"planGreen"}" aria-pressed="${on}" data-planpick="${esc(x.l.key)}">${on?"✓ "+t("planIn"):t("planAddLake")}</button></div></article>`;
+}
+function planResultsMarkup(){
+ const f=planForm,list=planFound,n=f.picks.length;
+ /* picked in an earlier search and not in this one: still on the trip, so still shown */
+ const away=f.picks.filter(p=>!list.some(x=>x.l.key===p.key));
+ const where=(f.from?t("planNear").replace("{town}",f.from):t("planNearMe"));
+ return `<button type="button" class="campBack" id="planBack">‹ ${t("planChange")}</button>
+ <h2 class="planH">${esc(planRange(f.start,f.end)+where)}</h2>
+ <p class="planNote">${t("planBest")}</p>${planStars(f.start,f.end)}<p class="planNote">${t("planMoon")}</p>
+ <div class="sectiontitle"><h3>${t("planLakes")}</h3><span>${num(list.length)} ${t(list.length===1?"planLakeOne":"planLakeMany")}</span></div>
+ <div class="results">${list.slice(0,planShown).map(planLakeRow).join("")||`<div class="record empty">${t("planNone")}</div>`}</div>
+ ${list.length>planShown?`<button type="button" class="planLight wide" id="planMore">${t("planMore").replace("{n}",Math.min(PLAN_PAGE,list.length-planShown))}</button>`:""}
+ <p class="planNote">${t("planLines").replace("{a}",PLAN_LAUNCH_KM).replace("{b}",PLAN_CAMP_KM)}</p>
+ ${away.length?`<div class="planAway"><p class="planNote">${t("planAway")}</p>${away.map(p=>`<button type="button" class="planOn" data-plandrop="${esc(p.key)}">${esc(p.name)} ×</button>`).join("")}</div>`:""}
+ ${n?`<div class="planBar"><button type="button" class="planGo" id="planSave">${t(n===1?"planSaveOne":"planSaveN").replace("{n}",n)}</button></div>`:""}`;
+}
+function wirePlanResults(){
+ const f=planForm,el=$("planView");
+ $("planBack").onclick=()=>{planStep="form";planFormOpen=true;renderTrips();window.scrollTo({top:0})};
+ const m=$("planMore");if(m)m.onclick=()=>{planShown+=PLAN_PAGE;renderTrips()};
+ el.querySelectorAll("[data-plansee]").forEach(b=>b.onclick=()=>{const l=lakeByKey(b.dataset.plansee);if(l)detail(l)});
+ el.querySelectorAll("[data-planpick]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.planpick,at=f.picks.findIndex(p=>String(p.key)===k);
+  if(at>=0)f.picks.splice(at,1);
+  else{
+   if(f.picks.length>=PLAN_MAX_LAKES)return toast(t("planFull").replace("{n}",PLAN_MAX_LAKES));
+   const l=lakeByKey(k);f.picks.push({key:l.key,name:l.name});
+  }
+  renderTrips();
+  const again=[...el.querySelectorAll("[data-planpick]")].find(x=>x.dataset.planpick===k);if(again)again.focus({preventScroll:true});
+ });
+ el.querySelectorAll("[data-plandrop]").forEach(b=>b.onclick=()=>{f.picks=f.picks.filter(p=>String(p.key)!==b.dataset.plandrop);renderTrips()});
+ const s=$("planSave");if(s)s.onclick=()=>{
+  const old=plans.find(p=>p.id===f.id);
+  const p={id:old?old.id:Date.now(),from:f.from,start:f.start,end:f.end,km:f.km,sp:f.sp,launch:f.launch,camp:f.camp,
+   lakes:f.picks.slice(),checklist:old?old.checklist:defaultChecklist()};
+  plans=plans.filter(x=>x!==old).concat(p);savePlans();
+  planForm=null;planStep="form";planFound=null;planFormOpen=false;planCardOpen=p.id;
+  renderTrips();window.scrollTo({top:0});toast(t("planSaved"));
+ };
+}
+
+/* ---- a saved plan ---- */
+function planRow(icon,title,sub,act){return `<div class="planRow"><div>${icon} <b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${act||""}</div>`}
+function planLink(url,label,about){return `<a target="_blank" rel="noopener" href="${esc(url)}" aria-label="${esc(label+": "+about)}">${esc(label)}</a>`}
+function planLakeBlock(p,x,today){
+ const l=lakeByKey(x.key);
+ if(!l)return `<div class="planLakeBlock"><h4>${esc(x.name||"")}</h4></div>`;
+ const a=accessLoaded?planLaunch(l):null,k=parksLoaded?planPark(l):null,c=nearbyLoaded?planCampground(l):null;
+ const open=trips.find(tr=>!tr.ended&&tr.lakeKey===l.key),dir=t("lakeCampDirections");
+ return `<div class="planLakeBlock"><button type="button" class="planLakeName" data-plansee="${esc(l.key)}"><b>${esc(l.name)}</b>${PLAN_CHEVRON}</button>
+  ${a?planRow("🚤",esc(planLaunchName(a.x)),[t("planLaunchKm").replace("{d}",kmLabel(a.km))].concat(accessFacts(a.x)).join(" • "),planLink(planMapsUrl(a.x),dir,planLaunchName(a.x))):""}
+  ${k?planRow("🏕️",esc(parkFullName(k.x)),t("planFromLake").replace("{d}",kmLabel(k.km)),planLink(k.x.url||PARKS_HOME,t("planBooking"),parkFullName(k.x))):""}
+  ${c?planRow("⛺",esc(c.x.name),t("planFromLake").replace("{d}",kmLabel(c.km)),planLink(planMapsUrl(c.x),dir,c.x.name)):""}
+  ${planRow("📖",t("planRules"),t("planSeason"),planLink(SK_ANGLERS_GUIDE,t("planOpen"),t("planRules")))}
+  ${today>=p.start&&today<=p.end?`<button type="button" class="planGo" data-planstart="${esc(p.id)}" data-lake="${esc(l.key)}">${t(open?"planOpenTrip":"planStartTrip")}</button>`:""}</div>`;
+}
+function planChecklist(p){
+ const list=p.checklist,on=planChkOpen===p.id;
+ return `<div class="planRow"><div>🎒 <b>${t("planBring")}</b><small>${t("planBringSub")}</small></div><button type="button" data-planchk="${esc(p.id)}" aria-expanded="${on}">${t("planOf").replace("{a}",list.filter(i=>i.done).length).replace("{b}",list.length)}</button></div>
+ ${on?`<div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}"><input type="checkbox" data-plantick="${esc(p.id)}" data-item="${esc(i.id)}"${i.done?" checked":""}><span>${esc(checklistLabel(i))}</span></label>`).join("")}</div>
+ <div class="formrow addItemRow"><input id="planItem" placeholder="${t("addItemPh")}" aria-label="${t("addItemPh")}"><button type="button" id="planItemAdd" class="secondaryAction">${t("addItem")}</button></div>`:""}`;
+}
+function planCard(p,today){
+ const wait=planGap(today,p.start),names=p.lakes.map(x=>esc(x.name||"")).join(" • ");
+ const when=wait>1?t("planInDays").replace("{n}",num(wait)):wait===1?t("planTomorrow"):t("planNow");
+ const head=`<div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${names}</div></div><span class="pill">${when}</span></div>`;
+ if(planCardOpen!==p.id)return `<article class="record planCard shut">${head}<button type="button" class="planLight wide" data-planopen="${esc(p.id)}">${t("planOpenPlan")}</button></article>`;
+ return `<article class="record planCard">${head}${planStars(p.start,p.end)}<p class="planNote">${t("planMoon")}</p>
+  <div class="planWx" data-planwx="${esc(p.id)}">${planRow("🌤️",t("planWx"),wait>PLAN_WX_DAYS?t("planWxLater").replace("{n}",PLAN_WX_DAYS):t("planWxLoading"))}</div>
+  ${p.lakes.map(x=>planLakeBlock(p,x,today)).join("")}
+  ${planChecklist(p)}
+  ${wait>0?`<p class="planSoon">${t("planSoon").replace("{d}",esc(planDate(p.start).toLocaleDateString(planLocale(),{month:"long",day:"numeric"})))}</p>`:""}
+  <div class="planBtns"><button type="button" class="planLight" data-planedit="${esc(p.id)}">${t("planChange")}</button><button type="button" class="planLight" data-plansend="${esc(p.id)}">${t("planSend")}</button></div>
+  <p class="planNote">${t("planOffline")}</p>
+  <button type="button" class="deleteTripCard" data-plandel="${esc(p.id)}">${t("planDelete")}</button></article>`;
+}
+function planPastCard(p){
+ return `<article class="record planCard shut"><div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${p.lakes.map(x=>esc(x.name||"")).join(" • ")}</div></div></div>
+ <div class="planBtns"><button type="button" class="planLight" data-planagain="${esc(p.id)}">${t("planAgain")}</button><button type="button" class="planLight" data-plandel="${esc(p.id)}">${t("delete")}</button></div></article>`;
+}
+/* The trip's own days out of the forecast for its first lake. The saved copy
+   shows first, so it is there without a signal too. */
+function planWeatherMarkup(p,w,saved){
+ const now=new Date();now.setHours(0,0,0,0);
+ const days=w.days.filter(d=>{const s=planISO(new Date(d.at));return s>=p.start&&s<=p.end&&d.at>=+now});
+ if(!days.length)return planRow("🌤️",t("planWx"),t("planWxNotYet"));
+ const all=planGap(planISO(now)>p.start?planISO(now):p.start,p.end)+1;
+ return `<div class="planRow"><div>🌤️ <b>${t("planWx")}</b><small>${t("wxFrom").replace("{town}",`<b>${esc(wxLang(w.town))}</b>`).replace("{km}",w.km)}${saved?" "+t("planWxSaved").replace("{when}",esc(wxWhen(w.got))):""}</small></div></div>
+ ${days.map(d=>`<div class="wxDay"><b>${esc(new Date(d.at).toLocaleDateString(planLocale(),{weekday:"short"}))}</b><span class="wxIcon" role="img" aria-label="${esc(wxLang(d.text))}">${WX_ICONS[d.icon]||""}</span><span>${d.hi!==null?`<b>${wxTemp(d.hi)}</b> `:""}${d.lo!==null?`<span class="wxLow">${wxTemp(d.lo)}</span>`:""}</span><span class="wxPop">${wxPop(d.pop)}</span><span class="wxDayWind">${d.wind?esc(d.wind.s+" km/h"):""}</span></div>`).join("")}
+ <p class="planNote">${days.length<all?t("planWxRest")+" ":""}${t("planWxSource")}</p>`;
+}
+function wirePlanWeather(p){
+ const today=planISO(new Date());
+ if(planGap(today,p.start)>PLAN_WX_DAYS)return;
+ const l=lakeByKey(p.lakes[0].key);if(!l)return;
+ const put=h=>{const el=document.querySelector(`[data-planwx="${esc(p.id)}"]`);if(el)el.innerHTML=h};
+ const kept=wxSaved(l),fresh=kept&&Date.now()-kept.got<WX_FRESH;
+ if(kept)put(planWeatherMarkup(p,kept,!fresh));
+ if(fresh)return;
+ if(p._wx&&Date.now()-p._wx<60000){if(!kept)put(planRow("🌤️",t("planWx"),t("planWxNone")));return}
+ Object.defineProperty(p,"_wx",{value:Date.now(),writable:true,configurable:true,enumerable:false});
+ weatherForLake(l).then(w=>put(planWeatherMarkup(p,w,false))).catch(()=>{if(!kept)put(planRow("🌤️",t("planWx"),t("planWxNone")))});
+}
+function planText(p){
+ const out=[t("planTextTitle")+" "+planRange(p.start,p.end,true)];
+ p.lakes.forEach(x=>{
+  const l=lakeByKey(x.key);out.push("",x.name||"");if(!l)return;
+  const a=planLaunch(l),k=planPark(l);
+  if(a)out.push(planLaunchName(a.x)+": "+planMapsUrl(a.x));
+  if(k)out.push(parkFullName(k.x)+", "+kmLabel(k.km));
+  out.push(lakeShareUrl(l));
+ });
+ return out.join("\n");
+}
+async function sharePlan(p){
+ const text=planText(p),native=nativeBridge("shareText");
+ if(native){try{native.postMessage({text});return}catch(e){}}
+ try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text);toast(t("shareCopied"))}catch(e){toast(t("shareFail"))}
+}
+/* A plan put back in the form. again: a new plan with fresh dates. */
+function planEdit(p,again){
+ const f=planNewForm();
+ Object.assign(f,{from:p.from,km:PLAN_KM.includes(p.km)?p.km:50,sp:p.sp||"",launch:!!p.launch,camp:!!p.camp,picks:p.lakes.slice()});
+ if(!again)Object.assign(f,{id:p.id,start:p.start,end:p.end});
+ planForm=f;planFormOpen=true;planStep="form";renderTrips();window.scrollTo({top:0});
+}
+function wirePlanCards(root){
+ const on=(k,fn)=>root.querySelectorAll(`[data-plan${k}]`).forEach(b=>{const p=plans.find(x=>String(x.id)===b.dataset["plan"+k]);if(p)b.onclick=()=>fn(p,b)});
+ on("open",p=>{planCardOpen=p.id;renderTrips()});
+ on("edit",p=>planEdit(p));on("again",p=>planEdit(p,true));on("send",p=>sharePlan(p));
+ on("chk",p=>{planChkOpen=planChkOpen===p.id?null:p.id;renderTrips()});
+ on("del",p=>askFirst(t("planDelAsk"),[planRange(p.start,p.end,true)],t("delete"),()=>{plans=plans.filter(x=>x!==p);savePlans();renderTrips();toast(t("planDeleted"))}));
+ on("start",(p,b)=>{const l=lakeByKey(b.dataset.lake);if(!l)return;startTrip(l,p.checklist);renderTrips()});
+ root.querySelectorAll("[data-plansee]").forEach(b=>b.onclick=()=>{const l=lakeByKey(b.dataset.plansee);if(l)detail(l)});
+ root.querySelectorAll("[data-plantick]").forEach(b=>b.onchange=()=>{
+  const p=plans.find(x=>String(x.id)===b.dataset.plantick),i=p&&p.checklist.find(x=>String(x.id)===b.dataset.item);
+  if(!i)return;
+  i.done=b.checked;savePlans();b.closest(".checkItem").classList.toggle("done",i.done);
+  const n=root.querySelector(`[data-planchk="${esc(p.id)}"]`);if(n)n.textContent=t("planOf").replace("{a}",p.checklist.filter(x=>x.done).length).replace("{b}",p.checklist.length);
+ });
+ const add=$("planItemAdd"),inp=$("planItem");
+ if(add){
+  const go=()=>{const label=inp.value.trim(),p=plans.find(x=>x.id===planChkOpen);if(!label||!p)return;
+   p.checklist.push({id:p.checklist.reduce((m,i)=>Math.max(m,Number(i.id)||0),0)+1,label,done:false});savePlans();renderTrips()};
+  add.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+ }
+}
+function renderPlans(){
+ const el=$("planView"),past=$("planPast"),today=planISO(new Date());
+ document.body.classList.toggle("planPicking",planStep==="lakes");
+ if(planStep==="lakes"){past.innerHTML="";el.innerHTML=planResultsMarkup();return wirePlanResults()}
+ /* A redraw caused by data landing must not take the keyboard away. */
+ if(el.contains(document.activeElement)&&document.activeElement.matches("#planFrom,#planItem,input[type=date]")&&document.activeElement.value)return;
+ const next=plans.filter(p=>p.end>=today).sort((a,b)=>a.start.localeCompare(b.start)||a.id-b.id),old=plans.filter(p=>p.end<today).sort((a,b)=>b.start.localeCompare(a.start));
+ if(next.length&&!next.some(p=>p.id===planCardOpen))planCardOpen=next[0].id;
+ const form=planFormOpen||!next.length;
+ if(form&&!planForm)planForm=planNewForm();
+ el.innerHTML=(form?planFormMarkup():"")+(next.length&&!(form&&planForm.id)?`<div class="sectiontitle"><h3>${t(next.length===1?"planNext":"planNextMany")}</h3></div><div class="results">${next.map(p=>planCard(p,today)).join("")}</div>${form?"":`<button type="button" class="planLight wide" id="planAnother">${t("planAnother")}</button>`}`:"");
+ past.innerHTML=old.length?`<div class="sectiontitle"><h3>${t("planPastTitle")}</h3><span>${old.length}</span></div><div class="results">${old.map(planPastCard).join("")}</div>`:"";
+ if(form)wirePlanForm();
+ wirePlanCards(el);wirePlanCards(past);
+ const an=$("planAnother");if(an)an.onclick=()=>{planForm=planNewForm();planFormOpen=true;renderTrips();window.scrollTo({top:0})};
+ const shown=next.find(p=>p.id===planCardOpen);if(shown&&!(form&&planForm.id))wirePlanWeather(shown);
+}
+
 function renderTrips(){
+ renderPlans();
  $("listTitle").textContent=t("myFishingTrips");$("count").textContent=`${trips.length} ${t("tripsCount")}`;markerLayer.clearLayers();
  $("results").innerHTML=trips.length?trips.map(tr=>{
   const done=(tr.checklist||[]).filter(i=>i.done).length,total=(tr.checklist||[]).length;
-  return `<article class="record tripcard" data-trip="${tr.id}"><div class="topline"><div>
+  return `<article class="record tripcard" data-trip="${esc(tr.id)}"><div class="topline"><div>
    <h4>${esc(tr.lakeName)}</h4>
    <div class="species">${tr.ended?t("completedTrip"):t("activeTrip")}</div></div>
    <span class="pill">${tr.catches.length} ${tr.catches.length===1?t("catchOne"):t("catchMany")}</span></div>
@@ -4624,9 +5221,9 @@ function renderTrips(){
    ${total&&!tr.ended?`<span>✅ ${done}/${total}</span>`:""}</div>
    ${confirmTripId===tr.id
     ?`<div class="confirmRow"><span class="confirmAsk">${t("deleteTripAsk")}</span>
-       <button data-tripdelyes="${tr.id}" class="dangerBtn">${t("delete")}</button>
-       <button data-tripdelno="${tr.id}" class="secondaryAction">${t("cancel")}</button></div>`
-    :`<button data-tripdel="${tr.id}" class="deleteTripCard">${t("deleteTrip")}</button>`}
+       <button data-tripdelyes="${esc(tr.id)}" class="dangerBtn">${t("delete")}</button>
+       <button data-tripdelno="${esc(tr.id)}" class="secondaryAction">${t("cancel")}</button></div>`
+    :`<button data-tripdel="${esc(tr.id)}" class="deleteTripCard">${t("deleteTrip")}</button>`}
    </article>`;
  }).join(""):`<div class="record empty">${t("noTripsYet")}</div>`;
  /* The card opens the trip, so every control inside it has to stop the click
@@ -4647,7 +5244,7 @@ function renderTrips(){
  });
 }
 
-function locate(after){
+function locate(after,failed){
  const nativeLoc=nativeBridge("requestLocation");
  if(!nativeLoc&&!navigator.geolocation)return toast(t("noLocDevice"));
  $("count").textContent=t("findingLocation");
@@ -4672,6 +5269,8 @@ function locate(after){
   if(after)after();else apply();
  }
  function onLocateFailed(denied){
+  /* a caller with its own answer to "no position" gets to give it */
+  if(failed)return failed(denied);
   // Falling back rather than dead-ending. apply() ignores the distance filter
   // when there is no position, so this runs the search province-wide instead
   // of leaving the person looking at a stale screen and a toast.
@@ -5393,6 +5992,7 @@ function setView(v){
     body.campMode is what hides the lake half -- see styles.css. */
  const camp=v==="explore"&&exploreMode==="camping";
  document.body.classList.toggle("campMode",camp);
+ if(v!=="trips")document.body.classList.remove("planPicking");
  /* "filtering" compacts the lake panel while a lake search is active. It
     must not carry over and hide the Camping panel's heading; render() sets
     it again as soon as the lake half is redrawn. */
@@ -5606,6 +6206,8 @@ const nativeBridge=k=>window.webkit&&window.webkit.messageHandlers&&window.webki
    nothing. */
 const DURABLE_KEYS=["sksl-trips","sksl-favorites","sksl-recent","sksl-review-asked",
  "sksl-spots","sksl-spots-shown","sksl-saved-trails","sksl-trails-shown","sksl-trail",
+ /* planned trips */
+ "sksl-plans",
  /* parks starred in Camping */
  "sksl-fav-parks"];
 const SAVED_AT_KEY="sksl-saved-at";
@@ -5726,6 +6328,7 @@ async function restoreDurable(){
    if(fileNewer){try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}}
    reloadDurableState();
    migrateTrips();
+   plans=readPlans();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
@@ -5743,13 +6346,17 @@ async function restoreDurable(){
 
 window.__nativeBackupFailed=()=>toast(t("backupFailed"));
 
-function exportMyData(){
+async function exportMyData(){
+ /* photos first: they are read from where they are kept */
+ const photos=await photosForBackup();
  const payload={app:"Saskatchewan Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
   trips:storedJSON("sksl-trips",[]),
   favorites:storedJSON("sksl-favorites",[]),
   recent:storedJSON("sksl-recent",[]),
   spots:savedSpots,spotsShown:shownSpotIds,savedTrails:savedTrails,trailsShown:shownTrailIds,
+  plans:storedJSON("sksl-plans",[]),
   favParks:storedJSON("sksl-fav-parks",[])};
+ if(Object.keys(photos).length)payload.photos=photos;
  const json=JSON.stringify(payload,null,2);
  const filename="saskatchewan-stocked-lakes-backup.json";
 
@@ -5770,16 +6377,35 @@ function exportMyData(){
 
 /* A backup replaces what is on the device, so it asks first, with the counts
    side by side. Nothing to lose on this device: nothing to ask. */
+/* A backup is a file from outside the app. Before anything is written, every
+   list in it must hold what the app would have put there, and every id must
+   be a plain number or a short plain word, since ids end up in the page. */
+function backupOk(d){
+ const obj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+ const idOk=v=>(typeof v==="number"&&isFinite(v))||(typeof v==="string"&&/^[\w.-]{1,64}$/.test(v));
+ const ids=(v,depth)=>{
+  if(depth>12)return false;
+  if(Array.isArray(v))return v.every(x=>ids(x,depth+1));
+  if(obj(v))return Object.keys(v).every(k=>(k==="id"?idOk(v[k]):ids(v[k],depth+1)));
+  return true;
+ };
+ const list=(v,each)=>v==null||(Array.isArray(v)&&v.every(each));
+ const text=x=>typeof x==="string";
+ return obj(d)&&ids(d,0)
+  &&list(d.trips,tr=>obj(tr)&&idOk(tr.id)&&list(tr.catches,obj)&&list(tr.checklist,obj))
+  &&list(d.favorites,text)&&list(d.recent,text)&&list(d.trails,obj)&&list(d.savedTrails,obj)&&list(d.plans,obj)
+  &&(d.spots==null||(obj(d.spots)&&Object.values(d.spots).every(x=>list(x,obj))));
+}
 function importMyData(file){
  const r=new FileReader();
  r.onload=()=>{
   let d=null;
   try{d=JSON.parse(r.result)}catch(e){}
-  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","savedTrails","favParks"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
+  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","savedTrails","favParks","plans"].some(k=>d[k]&&typeof d[k]==="object")||!backupOk(d))return toast(t("restoreBad"));
   const spotsIn=o=>Object.values(o&&typeof o==="object"?o:{}).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
   const len=x=>Array.isArray(x)?x.length:0;
   const here=[trips.length,favoriteKeys.size,spotsIn(savedSpots)];
-  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size)return restoreMyData(d);
+  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size&&!plans.length)return restoreMyData(d);
   const line=(key,c)=>t(key).replace("{t}",num(c[0])).replace("{l}",num(c[1])).replace("{s}",num(c[2]));
   askFirst(t("restoreAsk"),[t("restoreBody"),line("restoreHas",[len(d.trips),len(d.favorites),spotsIn(d.spots)]),line("restoreHere",here)],t("restoreYes"),()=>restoreMyData(d));
  };
@@ -5810,15 +6436,25 @@ function restoreMyData(d){
    /* Saved parks: only when the backup carries them, so a backup made before
       v8c leaves the parks already saved on this phone alone. */
    if(Array.isArray(d.favParks))localStorage.setItem("sksl-fav-parks",JSON.stringify(d.favParks.filter(x=>typeof x==="string")));
+   /* Plans: a backup made before this version leaves the ones on this phone alone. */
+   if(Array.isArray(d.plans))localStorage.setItem("sksl-plans",JSON.stringify(d.plans.filter(planValid)));
    unsavedStore={};
-   persistDurable();
+   /* memory first; the Documents file is written only once that has worked */
    reloadDurableState();
    migrateTrips();
+   plans=readPlans();planForm=null;planStep="form";planFound=null;planFormOpen=false;
+   persistDurable();
+   photosAfterRestore(d);
    apply();toast(t("restoreDone"));
   }catch(e){
-   /* no room for it: put everything back rather than leave half of each */
+   /* put everything back, in storage and in memory, rather than leave half of each */
    for(const k of DURABLE_KEYS){try{if(before[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(_){}}
-   toast(t("storageFull"));
+   try{
+   reloadDurableState();
+   migrateTrips();
+   plans=readPlans();planForm=null;planStep="form";planFound=null;planFormOpen=false;
+   apply()}catch(_){}
+   toast(t(e&&(e.name==="QuotaExceededError"||e.code===22)?"storageFull":"restoreBad"));
   }
 }
 
